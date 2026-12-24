@@ -6,13 +6,10 @@ import numpy as np
 import pandas as pd
 
 FOCUS_INDICATORS = [
-    "v2xel_frefair",
-    "v2x_freexp_altinf",
-    "v2x_frassoc_thick",
-    "v2mecenefm",
+    "v2csprtcpt",
     "v2juhcind",
-    "v2csprtc",
-    "v2psopp",
+    "v2mecenefm",
+    "v2psoppaut",
 ]
 
 def detect_version(filename: str) -> str:
@@ -39,7 +36,8 @@ def audit_file(path: Path, chunksize: int = 250_000):
     country_id_col = "country_id" if "country_id" in hdr_set else None
     year_col = next((c for c in ("year", "historical_year", "historical_date") if c in hdr_set), None)
     coder_col = next((c for c in ("coder_id", "historical_coder_id", "coder") if c in hdr_set), None)
-    rel_col = next((c for c in ("reliability", "coder_reliability", "weight") if c in hdr_set), None)
+    conf_cols = [f"{c}_conf" for c in FOCUS_INDICATORS if f"{c}_conf" in hdr_set]
+    rel_col = ";".join(conf_cols) if conf_cols else ""
     ind_cols = [c for c in FOCUS_INDICATORS if c in hdr_set]
 
     if year_col is None or coder_col is None:
@@ -50,7 +48,7 @@ def audit_file(path: Path, chunksize: int = 250_000):
             "cols": len(hdr),
         }
 
-    usecols = [c for c in [country_col, country_id_col, year_col, coder_col, rel_col] + ind_cols if c]
+    usecols = [c for c in [country_col, country_id_col, year_col, coder_col] + ind_cols + conf_cols if c]
     usecols = list(dict.fromkeys(usecols))
 
     yearly_coders = {}
@@ -84,8 +82,8 @@ def audit_file(path: Path, chunksize: int = 250_000):
             yearly_rows[yi] = yearly_rows.get(yi, 0) + len(grp)
             yearly_coders.setdefault(yi, set()).update(grp[coder_col].dropna().tolist())
 
-        if rel_col:
-            rv = pd.to_numeric(grp[rel_col], errors="coerce").dropna() if False else pd.to_numeric(sub[rel_col], errors="coerce").dropna()
+        if conf_cols:
+            rv = pd.concat([pd.to_numeric(sub[c], errors="coerce") for c in conf_cols], ignore_index=True).dropna()
             if not rv.empty:
                 rel_vals.append(rv.to_numpy(dtype=float))
 
