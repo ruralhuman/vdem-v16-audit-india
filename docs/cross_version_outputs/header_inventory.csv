@@ -1,0 +1,13 @@
+version,filename,rel_path,size_mb,n_cols,has_all_core,present_core,missing_core
+v5,V-Dem-DS-CY-v5.csv,"vdem-archive/extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/V-Dem-DS-CY-v5.csv",278.8,2097,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v6.2,V-Dem-DS-CY-v6.2.csv,vdem-archive/extracted/Country_Year_V-Dem_CSV_v6.2/Country_Year_V-Dem_CSV_v6.2/V-Dem-DS-CY-v6.2.csv,372.8,2483,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v7.1,V-Dem-DS-CY-v7.1.csv,vdem-archive/extracted/Country_Year_V-Dem_CSV_v7.1/Country_Year_V-Dem_CSV_v7.1/V-Dem-DS-CY-v7.1.csv,448.5,3153,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v8,V-Dem-CY-Core-v8.csv,vdem-archive/extracted/Country_Year_V-Dem_Core_CSV_v8/Country_Year_V-Dem_Core_CSV_v8/V-Dem-CY-Core-v8.csv,422.7,2021,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v9,V-Dem-CY-Core-v9.csv,vdem-archive/extracted/Country_Year_V-Dem_Core_CSV_v9/Country_Year_V-Dem_Core_CSV_v9/V-Dem-CY-Core-v9.csv,173.1,1730,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v10,V-Dem-CY-Core-v10.csv,vdem-archive/extracted/Country_Year_V-Dem_Core_CSV_v10/Country_Year_V-Dem_Core_CSV_v10/V-Dem-CY-Core-v10.csv,182.1,1817,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v11.1,V-Dem-CY-Core-v11.1.csv,vdem-archive/extracted/Country_Year_V-Dem_Core_CSV_v11.1/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem-CY-Core-v11.1.csv,184.6,1818,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v12,V-Dem-CY-Core-v12.csv,vdem-archive/extracted/Country_Year_V-Dem_Core_CSV_v12/Country_Year_V-Dem_Core_CSV_v12/V-Dem-CY-Core-v12.csv,186.6,1818,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v13,V-Dem-CY-Core-v13.csv,vdem-archive/extracted/V-Dem-CY-Core_csv_v13/V-Dem-CY-Core-v13.csv,192.0,1818,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v14,V-Dem-CY-Core-v14.csv,vdem-archive/extracted/V-Dem-CY-Core-v14_csv/V-Dem-CY-Core-v14.csv,193.6,1818,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v15,V-Dem-CY-Core-v15.csv,vdem-archive/extracted/V-Dem-CY-Core-v15_csv/V-Dem-CY-Core-v15.csv,194.7,1818,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
+v16,V-Dem-CY-Full+Others-v16.csv,vdem-v16-cross-model-audit-Qwen4-35B-A3B-MLX/V-Dem-CY-Full+Others-v16.csv,387.5,4618,True,"country_name,year,v2x_polyarchy,v2x_libdem,v2x_partipdem,v2x_delibdem,v2x_egaldem",
