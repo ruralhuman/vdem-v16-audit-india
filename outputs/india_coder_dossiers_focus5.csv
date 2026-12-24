@@ -1,0 +1,44 @@
+coder_id,cohort,bridge_type,n_other_countries,other_countries,score_late,conf_late,score_early,delta,indicator
+77283,Post-2005 (2005+ Only),India-Only,0.0,,0.0,0.9,1.0,-1.0,v2elfrfair
+97391,Post-2005 (2005+ Only),India-Only,0.0,,0.0,0.75,3.0,-3.0,v2elfrfair
+69699,Post-2005 (2005+ Only),India-Only,0.0,,1.0,1.0,1.0,0.0,v2elfrfair
+15097,Post-2005 (2005+ Only),India-Only,0.0,,2.0,0.85,4.0,-2.0,v2elfrfair
+16643,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,BGD(55y),2.0,1.0,2.0,0.0,v2elfrfair
+13691,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,LKA(126y),3.0,0.95,3.0,0.0,v2elfrfair
+23870,Legacy (Pre-2005),True Bridge (>=2 yrs),1.0,NPL(125y),3.0,1.0,4.0,-1.0,v2elfrfair
+32627,Legacy (Pre-2005),India-Only,0.0,,3.0,0.7,4.0,-1.0,v2elfrfair
+45251,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,MDV(126y),3.0,0.85,3.0,0.0,v2elfrfair
+82101,Legacy (Pre-2005),True Bridge (>=2 yrs),1.0,NPL(126y),3.0,0.8,3.0,0.0,v2elfrfair
+6355,Post-2005 (2005+ Only),India-Only,0.0,,4.0,1.0,4.0,0.0,v2elfrfair
+46147,Legacy (Pre-2005),True Bridge (>=2 yrs),2.0,"MDV(126y), LKA(21y)",4.0,0.95,4.0,0.0,v2elfrfair
+55934,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,PAK(21y),4.0,0.85,4.0,0.0,v2elfrfair
+79299,Post-2005 (2005+ Only),India-Only,0.0,,4.0,1.0,4.0,0.0,v2elfrfair
+46147,Legacy (Pre-2005),True Bridge (>=2 yrs),2.0,"MDV(126y), LKA(21y)",0.0,1.0,4.0,-4.0,v2elembaut
+69699,Post-2005 (2005+ Only),India-Only,0.0,,0.0,1.0,2.0,-2.0,v2elembaut
+97391,Post-2005 (2005+ Only),India-Only,0.0,,0.0,1.0,2.0,-2.0,v2elembaut
+13691,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,LKA(126y),1.0,0.95,4.0,-3.0,v2elembaut
+15097,Post-2005 (2005+ Only),India-Only,0.0,,1.0,0.85,3.0,-2.0,v2elembaut
+16643,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,BGD(55y),1.0,1.0,1.0,0.0,v2elembaut
+77283,Post-2005 (2005+ Only),India-Only,0.0,,1.0,1.0,2.0,-1.0,v2elembaut
+32627,Legacy (Pre-2005),India-Only,0.0,,2.0,0.8,4.0,-2.0,v2elembaut
+45251,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,MDV(126y),2.0,0.85,4.0,-2.0,v2elembaut
+79299,Post-2005 (2005+ Only),India-Only,0.0,,3.0,1.0,3.0,0.0,v2elembaut
+6355,Post-2005 (2005+ Only),India-Only,0.0,,4.0,1.0,4.0,0.0,v2elembaut
+25343,Legacy (Pre-2005),India-Only,0.0,,0.0,0.8,4.0,-4.0,v2mecenefm
+69699,Post-2005 (2005+ Only),India-Only,0.0,,0.0,0.95,3.0,-3.0,v2mecenefm
+32627,Legacy (Pre-2005),India-Only,0.0,,1.0,0.85,4.0,-3.0,v2mecenefm
+97391,Post-2005 (2005+ Only),India-Only,0.0,,1.0,0.9,3.0,-2.0,v2mecenefm
+13691,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,LKA(126y),2.0,0.95,3.0,-1.0,v2mecenefm
+16643,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,BGD(55y),2.0,1.0,2.0,0.0,v2mecenefm
+46147,Legacy (Pre-2005),True Bridge (>=2 yrs),2.0,"MDV(126y), LKA(21y)",3.0,0.95,4.0,-1.0,v2mecenefm
+77283,Post-2005 (2005+ Only),India-Only,0.0,,3.0,1.0,3.0,0.0,v2mecenefm
+69699,Post-2005 (2005+ Only),India-Only,0.0,,1.0,1.0,3.0,-2.0,v2cltrnslw
+97391,Post-2005 (2005+ Only),India-Only,0.0,,1.0,0.7,2.0,-1.0,v2cltrnslw
+15097,Post-2005 (2005+ Only),India-Only,0.0,,2.0,0.9,3.0,-1.0,v2cltrnslw
+46147,Legacy (Pre-2005),True Bridge (>=2 yrs),2.0,"MDV(126y), LKA(21y)",2.0,0.95,3.0,-1.0,v2cltrnslw
+13691,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,LKA(126y),4.0,0.95,4.0,0.0,v2cltrnslw
+77283,Post-2005 (2005+ Only),India-Only,0.0,,0.0,0.95,3.0,-3.0,v2juhcind
+40837,Post-2005 (2005+ Only),India-Only,0.0,,1.0,0.9,3.0,-2.0,v2juhcind
+46147,Legacy (Pre-2005),True Bridge (>=2 yrs),2.0,"MDV(126y), LKA(21y)",2.0,0.95,2.0,0.0,v2juhcind
+13691,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,LKA(126y),3.0,0.95,3.0,0.0,v2juhcind
+16643,Post-2005 (2005+ Only),True Bridge (>=2 yrs),1.0,BGD(55y),3.0,1.0,3.0,0.0,v2juhcind

@@ -1,0 +1,8 @@
+49c84f0b85687481963c329bc33486c1cc011ee0727f9f445dca5b5f214fba60  V-Dem-Coder-Level-v16_csv.zip	https://www.v-dem.net/media/datasets/V-Dem-Coder-Level-v16_csv.zip
+4fcd51c81923f11c23f01a2d43918712aeeffc6f04947e4cfc415c9c2f345cf7  V-Dem-CY-FullOthers-v16_csv.zip https://v-dem.net/media/datasets/V-Dem-CY-FullOthers-v16_csv.zip
+a6db175da3f797bb991558d67952b93021c7cfe9ffe38a3c17cb1202e4e2035c  Coder-Level-Dataset-v16.csv
+d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994  V-Dem-CY-Full+Others-v16.csv
+c7f08526b909b4a0cd3e01138c195dd855021b5f75a76402d2276503dce8b42d  VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf
+
+
+

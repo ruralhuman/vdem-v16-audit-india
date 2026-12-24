@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this audit repository, scripts, or prompt guide, please cite it as below."
+type: software
+title: "V-Dem v16 Cross-Model Methodological Audit (India Stress Test)"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: "CC-BY-SA-4.0"
+repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"
+url: "https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/"
+abstract: "Open-science methodological audit scripts, cross-model LLM replication prompt guide, and derived summary tables for the Varieties of Democracy (V-Dem) v16 dataset using India (country_id = 39) as a stress test."
+authors:
+  - family-names: "Kumar"
+    given-names: "Ajay"
+    address: "Münster"
+    country: "DE"
+identifiers:
+  - type: other
+    value: "ISSN 3056-6541"
+    description: "mutursprache publication ISSN"
+references:
+  - type: dataset
+    title: "V-Dem [Country-Year/Country-Date/Coder-Level] Dataset v16"
+    authors:
+      - family-names: "Coppedge"
+        given-names: "Michael"
+      - family-names: "Gerring"
+        given-names: "John"
+      - family-names: "Knutsen"
+        given-names: "Carl Henrik"
+      - family-names: "Lindberg"
+        given-names: "Staffan I."
+      - family-names: "Teorell"
+        given-names: "Jan"
+    year: 2026
+    doi: "10.23696/vdemds26"
+    license: "CC-BY-SA-4.0"

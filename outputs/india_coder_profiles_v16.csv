@@ -1,0 +1,34 @@
+coder_id,cohort,min_yr,max_yr,n_yrs_total,n_yrs_pre2005,coded_2024_2025,bridge_type,n_other_countries,max_other_yrs,other_countries
+3045,Post-2005 (2005+ Only),2005,2020,16,0,False,India-Only,0,0,
+4919,Legacy (Pre-2005),1900,2012,113,105,False,India-Only,0,0,
+6355,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+13691,Post-2005 (2005+ Only),2005,2025,21,0,True,True Bridge (>=2 yrs),1,126,LKA(126y)
+15097,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+16643,Post-2005 (2005+ Only),2005,2025,21,0,True,True Bridge (>=2 yrs),1,55,BGD(55y)
+20565,Legacy (Pre-2005),1920,2012,73,65,False,India-Only,0,0,
+21318,Post-2005 (2005+ Only),2005,2022,18,0,False,True Bridge (>=2 yrs),2,123,"NPL(123y), BTN(18y)"
+23870,Legacy (Pre-2005),1900,2024,125,105,True,True Bridge (>=2 yrs),1,125,NPL(125y)
+25343,Legacy (Pre-2005),1900,2025,126,105,True,India-Only,0,0,
+26159,Legacy (Pre-2005),1900,2014,55,45,False,True Bridge (>=2 yrs),1,55,BGD(55y)
+28932,Legacy (Pre-2005),1900,2018,119,105,False,India-Only,0,0,
+32627,Legacy (Pre-2005),1900,2025,126,105,True,India-Only,0,0,
+34666,Post-2005 (2005+ Only),2005,2018,14,0,False,True Bridge (>=2 yrs),1,14,GRC(14y)
+40837,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+42362,Post-2005 (2005+ Only),2005,2022,18,0,False,India-Only,0,0,
+45251,Post-2005 (2005+ Only),2005,2025,21,0,True,True Bridge (>=2 yrs),1,126,MDV(126y)
+46147,Legacy (Pre-2005),1906,2025,120,99,True,True Bridge (>=2 yrs),2,126,"MDV(126y), LKA(21y)"
+55934,Post-2005 (2005+ Only),2005,2024,20,0,True,True Bridge (>=2 yrs),1,21,PAK(21y)
+57754,Post-2005 (2005+ Only),2005,2023,19,0,False,India-Only,0,0,
+63016,Post-2005 (2005+ Only),2005,2018,14,0,False,India-Only,0,0,
+65104,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+66793,Legacy (Pre-2005),1900,2014,115,105,False,India-Only,0,0,
+67568,Legacy (Pre-2005),1900,2012,113,105,False,India-Only,0,0,
+69699,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+77283,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+79299,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+82101,Legacy (Pre-2005),1906,2024,119,99,True,True Bridge (>=2 yrs),1,126,NPL(126y)
+91735,Post-2005 (2005+ Only),2005,2024,20,0,True,India-Only,0,0,
+91892,Post-2005 (2005+ Only),2005,2024,20,0,True,India-Only,0,0,
+97391,Post-2005 (2005+ Only),2005,2025,21,0,True,India-Only,0,0,
+97395,Post-2005 (2005+ Only),2005,2023,19,0,False,India-Only,0,0,
+99020,Legacy (Pre-2005),1900,2014,55,45,False,True Bridge (>=2 yrs),3,113,"RUS(113y), PRK(81y), BGD(55y)"

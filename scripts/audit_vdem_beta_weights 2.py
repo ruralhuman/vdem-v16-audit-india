@@ -1,0 +1,63 @@
+import pandas as pd
+import numpy as np
+from scipy import stats
+
+ind = pd.read_csv("india_coder_level_2012_2025.csv", low_memory=False)
+prof = pd.read_csv("india_coder_profiles_v16.csv")
+
+if "year" not in ind.columns:
+    ind["year"] = pd.to_numeric(ind["historical_date"].astype(str).str[:4], errors="coerce")
+if "historical_date" in ind.columns:
+    ind = ind.sort_values("historical_date")
+
+cy = ind.groupby(["coder_id", "year"], as_index=False).last().merge(prof, on="coder_id", how="left")
+beta_cols = [c for c in cy.columns if c.endswith("_beta")]
+indicators = [c[:-5] for c in beta_cols if c[:-5] in cy.columns]
+
+print(f"Found {len(indicators)} indicators with *_beta IRT reliability weights.\n")
+
+# 1. Bridge vs. India-Only *_beta summary + correlation between raw score and *_beta
+rows = []
+for v in sorted(indicators):
+    yr = 2024 if (v.startswith("v2el") and v != "v2elembaut") else 2025
+    sub = cy[(cy["year"] == yr) & cy[v].notna() & cy[f"{v}_beta"].notna()].copy()
+    if len(sub) < 3:
+        continue
+    br = sub[sub["bridge_type"].str.startswith("True Bridge", na=False)]
+    io = sub[sub["bridge_type"] == "India-Only"]
+    rho, pval = stats.spearmanr(sub[v], sub[f"{v}_beta"]) if sub[v].nunique() > 1 else (np.nan, np.nan)
+    b_wmean = (sub[v] * sub[f"{v}_beta"]).sum() / sub[f"{v}_beta"].sum() if sub[f"{v}_beta"].sum() > 0 else np.nan
+    rows.append({
+        "indicator": v, "yr": yr, "n": len(sub),
+        "raw_mean": round(sub[v].mean(), 2),
+        "beta_wmean": round(b_wmean, 2),
+        "bridge_beta": round(br[f"{v}_beta"].mean(), 2) if len(br) else np.nan,
+        "indonly_beta": round(io[f"{v}_beta"].mean(), 2) if len(io) else np.nan,
+        "beta_gap_br_io": round(br[f"{v}_beta"].mean() - io[f"{v}_beta"].mean(), 2) if (len(br) and len(io)) else np.nan,
+        "rho_score_beta": round(rho, 3) if pd.notna(rho) else np.nan,
+        "p_val": round(pval, 4) if pd.notna(pval) else np.nan
+    })
+
+summary = pd.DataFrame(rows)
+print("=== TEST 5A: IRT RELIABILITY WEIGHTS (*_beta) — BRIDGE vs. INDIA-ONLY (2024/25) ===")
+print(summary.to_string(index=False))
+summary.to_csv("india_coder_beta_weights_summary.csv", index=False)
+
+# 2. Individual coder *_beta weights on the 5 focus indicators
+focus = ["v2elfrfair", "v2elembaut", "v2mecenefm", "v2cltrnslw", "v2juhcind"]
+dossier_out = []
+print("\n=== TEST 5B: INDIVIDUAL CODER SCORES & IRT *_beta WEIGHTS (FOCUS 5) ===")
+for v in focus:
+    if f"{v}_beta" not in cy.columns:
+        continue
+    yr = 2024 if v == "v2elfrfair" else 2025
+    sub = cy[(cy["year"] == yr) & cy[v].notna()][
+        ["coder_id", "cohort", "bridge_type", v, f"{v}_beta", "other_countries"]
+    ].rename(columns={v: "score", f"{v}_beta": "beta"}).sort_values(["score", "beta"], ascending=[True, False])
+    sub["indicator"] = v
+    dossier_out.append(sub)
+    print(f"\n--- {v} ({yr}, n={len(sub)}) ---")
+    print(sub[["coder_id", "cohort", "bridge_type", "score", "beta", "other_countries"]].to_string(index=False))
+
+pd.concat(dossier_out, ignore_index=True).to_csv("india_coder_beta_dossiers_focus5.csv", index=False)
+print("\nExported: india_coder_beta_weights_summary.csv & india_coder_beta_dossiers_focus5.csv")
