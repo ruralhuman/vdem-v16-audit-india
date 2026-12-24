@@ -45,6 +45,15 @@ cols_to_load = sorted(list(set(c for c in REQUESTED_COLS if c in header)))
 print(f"Loading {len(cols_to_load)} columns from {CSV_PATH}...")
 df = pd.read_csv(CSV_PATH, usecols=cols_to_load, low_memory=False)
 
+
+def get_india_year_row(ts_df, target_year):
+    rows = ts_df[ts_df["year"] == target_year]
+    if rows.empty:
+        print(f"WARNING: No India row found for year {target_year}; skipping baseline lookup.")
+        return None
+    return rows.iloc[0]
+
+
 # ==============================================================================
 # TEST 1: POPULATION-SCALE PENALTY TEST (Latest available population + 2025 scores)
 # ==============================================================================
@@ -77,7 +86,10 @@ if "e_gdppc" in df.columns:
     df25 = df25.merge(latest_gdp, on="country_name", how="left")
 
 # Test across (A) All 2025 countries, and (B) Countries with v2x_polyarchy >= 0.35 (competitive/electoral systems)
-test_metrics = ["v2elpeace", "v2elintim", "v2elvotbuy", "v2elirreg", "v2xel_frefair", "v2x_polyarchy", "v2x_libdem", "v2x_electoral_integrity"]
+test_metrics = [
+    "v2elpeace", "v2elintim", "v2elvotbuy", "v2elirreg",
+    "v2xel_frefair", "v2x_polyarchy", "v2x_libdem", "v2x_electoral_integrity"
+]
 for label, sub in [("ALL 2025 COUNTRIES", df25), ("ELECTORAL/COMPETITIVE (EDI >= 0.35)", df25[df25["v2x_polyarchy"] >= 0.35])]:
     print(f"\n--- Subset: {label} (n={len(sub)}) ---")
     for m in test_metrics:
@@ -133,8 +145,9 @@ print("\n" + "="*75)
 print("TEST 3: INDIA'S 23 UNCONVERGED v16 VARIABLES & GLOBAL LOW-CODER AUDIT")
 print("="*75)
 
-ind_25 = ind_ts[ind_ts["year"] == 2025].iloc[0]
-ind_13 = ind_ts[ind_ts["year"] == 2013].iloc[0]
+ind_13 = get_india_year_row(ind_ts, 2013)
+ind_14 = get_india_year_row(ind_ts, 2014)
+
 unconv_rows = []
 for v in UNCONVERGED_V16:
     if v in ind_ts.columns:
@@ -146,12 +159,19 @@ for v in UNCONVERGED_V16:
         last_val = sub[v].iloc[-1] if len(sub) else np.nan
         last_nr = sub[nr_col].dropna().iloc[-1] if (nr_col in sub.columns and len(sub[nr_col].dropna())) else np.nan
         last_sd = sub[sd_col].dropna().iloc[-1] if (sd_col in sub.columns and len(sub[sd_col].dropna())) else np.nan
-        val_13 = ind_13[v] if pd.notna(ind_13[v]) else np.nan
+
+        use_2014_ref = v.startswith("v2el") and v != "v2elembaut" and ind_14 is not None
+        ref_row = ind_14 if use_2014_ref else ind_13
+        val_ref = ref_row[v] if (ref_row is not None and pd.notna(ref_row[v])) else np.nan
+
         unconv_rows.append({
-            "variable": v, "latest_yr": last_yr, "india_2013": round(val_13, 3) if pd.notna(val_13) else np.nan,
+            "variable": v,
+            "latest_yr": last_yr,
+            "india_ref_yr": 2014 if use_2014_ref else 2013,
+            "india_ref_val": round(val_ref, 3) if pd.notna(val_ref) else np.nan,
             "india_latest": round(last_val, 3) if pd.notna(last_val) else np.nan,
             "latest_nr": int(last_nr) if pd.notna(last_nr) else np.nan,
-            "latest_sd": round(last_sd, 3) if pd.notna(last_sd) else np.nan
+            "latest_sd": round(last_sd, 3) if pd.notna(last_sd) else np.nan,
         })
 unconv_df = pd.DataFrame(unconv_rows)
 print(unconv_df.to_string(index=False))
