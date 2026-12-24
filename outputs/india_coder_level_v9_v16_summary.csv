@@ -1,0 +1,10 @@
+version,file,status,india_rows,year_min,year_max,unique_coders_total,avg_coders_per_year,coder_col,rel_col,rel_mean,rel_p10,rel_p50,focus_indicators_found
+9,Coder-Level-Dataset-v9.csv,ok,2187,1789,2018,39,8.67,coder_id,,,,,2
+15,Coder-Level-Dataset-v15.csv,ok,5547,1789,2024,40,11.15,coder_id,,,,,2
+16,Coder-Level-Dataset-v16.csv,ok,6434,1789,2025,40,12.93,coder_id,,,,,2
+12,Coder-Level-Dataset-v12.csv,ok,4430,1789,2021,32,13.07,coder_id,,,,,2
+13,Coder-Level-Dataset-v13.csv,ok,7211,1789,2022,47,15.99,coder_id,,,,,2
+14,Coder-Level-Dataset-v14.csv,ok,6786,1789,2023,40,13.8,coder_id,,,,,2
+11.1,Coder-Level-Dataset-v11.1.csv,ok,4280,1789,2020,32,12.54,coder_id,,,,,2
+10,Coder-Level-Dataset-v10.csv,ok,2576,1789,2019,41,10.16,coder_id,,,,,2
+11,Coder-Level-Dataset-v11.csv,ok,4280,1789,2020,32,12.54,coder_id,,,,,2

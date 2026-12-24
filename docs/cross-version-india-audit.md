@@ -76,3 +76,20 @@ Comparing `v16` against the earliest available archive release for each overlapp
    git commit -m "feat: add cross-version India V-Dem audit (v5-v16) script and report"
    git push origin main
    ```
+   ## External Archive Cross-Version Audit (v5–v16, Dec 2026)
+
+- **Archive & Integrity**: 36 CSVs (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level on `4tbSuperDrive`, verified against `vdem-archive/SHA256SUMS.txt` with overlapping sub-releases (`v11`/`v11.1`, `v6`/`v6.1`/`v6.2`, `v7`/`v7.1`) retained in `header_inventory.csv`.
+- **Layer A (Country-Year Drift)**: Refreshed `header_inventory.csv` (37 releases), `india_anchor_matrix.csv` (62 rows), `india_component_decomp.csv` (18 rows), and `india_retroactive_drift.csv` (26 rows).
+- **Layer B (Coder-Level India, `country_id = 39`, 1789–terminal year)**:
+  - `v9` (`2018`): 2,187 rows, 39 unique coders (8.67/yr)
+  - `v10` (`2019`): 2,576 rows, 41 unique coders (10.16/yr)
+  - `v11` (`2020`): 4,280 rows, 32 unique coders (12.54/yr)
+  - `v11.1` (`2020`): 4,280 rows, 32 unique coders (12.54/yr)
+  - `v12` (`2021`): 4,430 rows, 32 unique coders (13.07/yr)
+  - `v13` (`2022`): 7,211 rows, 47 unique coders (15.99/yr)
+  - `v14` (`2023`): 6,786 rows, 40 unique coders (13.80/yr)
+  - `v15` (`2024`): 5,547 rows, 40 unique coders (11.15/yr)
+  - `v16` (`2025`): 6,434 rows, 40 unique coders (12.93/yr)
+  - *Caveat*: Reliability columns (`rel_col` / `rel_mean` / `rel_p10` / `rel_p50`) were not populated in this pass and should be verified against coder-level reliability fields before publication.
+- **Layer C (`Other` Schemas)**: Inventoried in `outputs/layer_c_other_check.csv`; flag `V-Dem-DS-CY+Others-v6.csv` for manual schema inspection.
+- **Figures**: `images/fig2_india_component_decomp.png` and `images/fig3_india_coder_spread.png` generated; `fig1_india_country_year_drift.png` pending column-name alignment in `make_audit_figures.py`.
