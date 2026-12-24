@@ -1,0 +1,78 @@
+# Cross-Version Longitudinal Audit — India in V-Dem (`v5`–`v16`)
+
+**Repository:** `ruralhuman/vdem-v16-audit-india`
+**Unit of analysis:** India (`v2x_polyarchy` and its five constituent sub-components)
+**Replication script:** `scripts/audit_vdem_cross_version_india.py`
+**Date:** 2026-12-24
+
+## 1. Archive & Schema Inventory
+
+Eleven historical Country-Year CSVs (`v5`–`v15`) were extracted from official V-Dem archive bundles into `vdem-archive/extracted/` and paired with the local `V-Dem-CY-Full+Others-v16.csv` baseline. Every archive contained all seven target columns (`country_name`, `year`, `v2x_polyarchy`, `v2x_libdem`, `v2x_partipdem`, `v2x_delibdem`, `v2x_egaldem`) with zero missing core columns.
+
+* **Archive naming quirk noted:** `Country-Year_V-Dem_CSV_4.zip` extracts `V-Dem-DS-CY-v5.csv` (278.8 MB).
+
+## 2. Key Findings
+
+### A. Retroactive Downward Drift on Fixed Historical Years (`v2x_polyarchy`)
+
+Because V-Dem re-estimates the entire historical time series on each annual release, holding a past year constant isolates **release-to-release revision drift** from contemporaneous events on the ground.
+
+| Anchor Year | Earliest Release (Score / Rank) | `v16` (Score / Rank) | Cumulative Shift (`v16 − earliest`) | Largest Single-Step Drop | Breached Prior 68% HPD? | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| **2014** | `v7.1`: `0.6987` (`59/174`) | `0.6170` (`73/179`) | **`-0.0817`** | `v12 → v13`: `-0.0430` | `False` | 
+| **2019** | `v10`: `0.5070` (`89/179`) | `0.4300` (`105/179`) | **`-0.0770`** | `v10 → v11.1`: `-0.0310` | `False` | 
+| **2020** | `v11.1`: `0.4500` (`101/179`) | `0.3900` (`111/179`) | **`-0.0600`** | `v11.1 → v12`: `-0.0350` | `False` | 
+| **2022** | `v13`: `0.3990` (`107/179`) | `0.3840` (`110/179`) | **`-0.0150`** | `v13 → v14`: `-0.0140` | `False` | 
+| **2024** | `v15`: `0.3980` (`105/179`) | `0.3810` (`107/179`) | **`-0.0170`** | `v15 → v16`: `-0.0170` | `False` | 
+
+**Takeaway:** Every single step-to-step revision remained inside the prior release's 68% HPD uncertainty band (`~0.10–0.14` points wide), yet cumulative point-estimate drift moved India's 2014 rank from `59/174` to `73/179`.
+
+### B. Unidirectional Revision Asymmetry (`2000–2025`)
+
+Comparing `v16` against the earliest available archive release for each overlapping year (`2000–2024`, `n = 25`):
+
+* **Mean delta:** `-0.0448`
+
+* **Min delta:** `-0.1085` (**2016**, `0.6325` in `v7.1` → `0.5240` in `v16`)
+
+* **Max delta:** `-0.0030` (**2023**, `0.3770` in `v14` → `0.3740` in `v16`)
+
+* **Sign distribution:** **25 of 25** overlapping years revised downward (zero upward revisions).
+
+### C. Sub-Component Decomposition of Three Largest Jumps
+
+| Year & Transition | `v2x_polyarchy` | `v2x_frassoc_thick` | `v2xel_frefair` | `v2x_freexp_altinf` | `v2x_elecoff` | `v2x_suffr` | 
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
+| **2014 (`v12 → v13`)** | `-0.0430` | `-0.0190` | **`-0.0530`** | `-0.0290` | `0.0000` | `0.0000` | 
+| **2020 (`v11.1 → v12`)** | `-0.0350` | **`+0.0220`** | `-0.0480` | **`-0.0840`** | `0.0000` | `0.0000` | 
+| **2024 (`v15 → v16`)** | `-0.0170` | `-0.0230` | **`-0.0240`** | `-0.0160` | `0.0000` | `0.0000` | 
+
+**Takeaway:** Factual/institutional anchors (`v2x_elecoff = 0.9960`, `v2x_suffr = 1.0000`) did not move at all. All retroactive drift originated in the three expert-coded sub-components (`v2xel_frefair`, `v2x_freexp_altinf`, `v2x_frassoc_thick`), including **opposing-sign revisions** in 2020 (`+0.0220` association vs. `-0.0840` media/alt-info).
+
+## 3. Methodological Limitations & Caveats
+
+1. **Vintage confounding in `earliest_v`:** `v16_minus_earliest` compares `v16` against different starting releases (`v5.0` for 2010–2012, `v6.2` for 2013, `v7.1` for 2014–2016, up to `v15.0` for 2024). The replication script also emits a fixed-vintage `v16_minus_v10` column for common years.
+
+2. **Non-identifiability from Country-Year CSVs alone:** Aggregate CSVs show *which* sub-components moved, not whether the shift came from newly recruited coder panels, threshold/DIF re-estimation, prior changes (`U(-6, 6)` → `N(0, 6)` in `v15 → v16`), or posterior draw aggregation.
+
+3. **HPD check nuance:** `outside_prev_hpd` checks whether the new point estimate falls outside the *prior* release's 68% HPD interval (`lo`, `hi`); it is a shock flag, not a formal equivalence test.
+
+## 4. How to Reproduce & Publish
+
+1. **Run the script from your repository root:**
+
+   ```bash
+   python3 scripts/audit_vdem_cross_version_india.py \
+     --archive-dir "$PWD/vdem-archive/extracted" \
+     --v16-csv "<path-to-V-Dem-CY-Full+Others-v16.csv>" \
+     --out-dir "$PWD/docs/cross_version_outputs"
+   ```
+
+2. **Commit only the code, report, and small summary CSVs** (keep raw `vdem-archive/` ZIPs/CSVs ignored):
+
+   ```bash
+   echo "vdem-archive/" >> .gitignore
+   git add .gitignore scripts/audit_vdem_cross_version_india.py docs/cross-version-india-audit.md docs/cross_version_outputs/
+   git commit -m "feat: add cross-version India V-Dem audit (v5-v16) script and report"
+   git push origin main
+   ```
