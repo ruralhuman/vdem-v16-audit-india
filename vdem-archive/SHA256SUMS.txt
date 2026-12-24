@@ -1,0 +1,22 @@
+2a1b1d791d35764bf40be160c0d8501cc5371d62d478d0663592e052e8989d62  ./Country-Year_V-Dem_CSV_4.zip
+4ceb00f6f95fa1ba6abaaaef76578463794562ac8a409eeafcd29aadb7c98335  ./Country_Year_V-Dem_CSV_v6.2.zip
+11f09a58a401bb5c6e50429cccdb99de4e753a0ed3b3a89b37b06dfdbae530e2  ./Country_Year_V-Dem_CSV_v7.1.zip
+629fc95ca6db20cc57149e2d8bf50faa97bb7c0b1616a43cedac5c95328db024  ./Country_Year_V-Dem_Core_CSV_v10.zip
+4a7f719eac56d535c7cbc71f9e502eda0e3caaf08eabcc93e248f0f78d354bd3  ./Country_Year_V-Dem_Core_CSV_v11.1.zip
+331a1a91494ee4a58e2da49ed0c08aae5cc15dd107ffb2477b0d1307fa405c3c  ./Country_Year_V-Dem_Core_CSV_v12.zip
+473df3dc3c71445a6540d07cd86ef5d7526de5c28b47acbf1b426ea7c7fdb1bd  ./Country_Year_V-Dem_Core_CSV_v8.zip
+861aca0aef1b08374fc48fa858bd0ce37b9aab19b5f5249b2129210e572c8ee5  ./Country_Year_V-Dem_Core_CSV_v9.zip
+6bf73aa29897618af9a70fa790726bc2a009a8e9f908147a5a9fc5a00dc0f299  ./V-Dem-CY-Core-v14_csv.zip
+bd6430d6b78785c7422acee7d75bef1b852f2ce1baa5f673ae40ffca64ffe51b  ./V-Dem-CY-Core-v15_csv.zip
+5d35c1c5d7bd1d1e87884f616795e237229ef9a7888dbd5929dd12e75b89a899  ./V-Dem-CY-Core_csv_v13.zip
+57349d588c0396530275391400dff72b42158d4d1721c6215f93bf90044d7cd5  extracted/Country_Year_V-Dem_CSV_v6.2/Country_Year_V-Dem_CSV_v6.2/V-Dem-DS-CY-v6.2.csv
+0f657768e056349463b4f66c5233e68d309c3034e8f7cb59fc063e1901190d20  extracted/Country_Year_V-Dem_CSV_v7.1/Country_Year_V-Dem_CSV_v7.1/V-Dem-DS-CY-v7.1.csv
+45ccc8791ed1c228a35dd7c9d7590dd4344c6a7944c7bdf1d49ac59bddd44fda  extracted/Country_Year_V-Dem_Core_CSV_v10/Country_Year_V-Dem_Core_CSV_v10/V-Dem-CY-Core-v10.csv
+3201fdc451fb624439df90c59a5803c46bdd2358688963f94613accfe45c1fd5  extracted/Country_Year_V-Dem_Core_CSV_v11.1/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem-CY-Core-v11.1.csv
+eec0fe4dfbe6a5e34609182fdca57065666a157bbee5d5f08a38f68c350e15d8  extracted/Country_Year_V-Dem_Core_CSV_v12/Country_Year_V-Dem_Core_CSV_v12/V-Dem-CY-Core-v12.csv
+37836dd9b394c111b692fb3922ca7a022d05273c593c974d57f58b359d4a6421  extracted/Country_Year_V-Dem_Core_CSV_v8/Country_Year_V-Dem_Core_CSV_v8/V-Dem-CY-Core-v8.csv
+f73d5dc7d901709764289976634aebec2b416975b8977b315c4b53f3e77e7574  extracted/Country_Year_V-Dem_Core_CSV_v9/Country_Year_V-Dem_Core_CSV_v9/V-Dem-CY-Core-v9.csv
+de1bc4ebf0e8b9c6993109509f53a60e81ef7cdc74a2ea9928f45637544e1299  extracted/V-Dem-CY-Core-v14_csv/V-Dem-CY-Core-v14.csv
+cddf8f43ad4b453bd0ad24fae713438302a9b7727b45c8e49e3edc6ed01cb7f2  extracted/V-Dem-CY-Core-v15_csv/V-Dem-CY-Core-v15.csv
+7b1530998e01432b7e16996f8595069b792990a639a2ad282e05397edbfea186  extracted/V-Dem-CY-Core_csv_v13/V-Dem-CY-Core-v13.csv
+8d2aa21e083af54b8df2d06705e416f3c5fadb53375d524810143f3686da0431  extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/V-Dem-DS-CY-v5.csv

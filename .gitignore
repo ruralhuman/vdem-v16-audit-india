@@ -5,3 +5,7 @@ __pycache__/
 !outputs/*.csv
 *.zip
 .DS_Store
+# Local V-Dem archives and model audit data (keep checksum manifest tracked)
+vdem-archive/*
+!vdem-archive/SHA256SUMS.txt
+vdem-v16-cross-model-audit-Qwen4-35B-A3B-MLX/
