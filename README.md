@@ -83,6 +83,20 @@ Open-science replication repository for the methodological audit of the **Variet
 
 | Figure | Paper | Summary |
 | :--- | :--- | :--- |
+| ![WP1 Flaw 01](images/wp1_flaw_01.png) | WP1 | Explainer card for Flaw 1 |
+| ![WP1 Flaw 02](images/wp1_flaw_02.png) | WP1 | Explainer card for Flaw 2 |
+| ![WP1 Flaw 03](images/wp1_flaw_03.png) | WP1 | Explainer card for Flaw 3 |
+| ![WP1 Flaw 04](images/wp1_flaw_04.png) | WP1 | Explainer card for Flaw 4 |
+| ![WP1 Flaw 05](images/wp1_flaw_05.png) | WP1 | Explainer card for Flaw 5 |
+| ![WP1 Flaw 06](images/wp1_flaw_06.png) | WP1 | Explainer card for Flaw 6 |
+| ![WP1 Flaw 07](images/wp1_flaw_07.png) | WP1 | Explainer card for Flaw 7 |
+| ![WP1 Flaw 08](images/wp1_flaw_08.png) | WP1 | Explainer card for Flaw 8 |
+| ![WP1 Flaw 09](images/wp1_flaw_09.png) | WP1 | Explainer card for Flaw 9 |
+| ![WP1 Flaw 10](images/wp1_flaw_10.png) | WP1 | Explainer card for Flaw 10 |
+| ![WP1 Flaw 11](images/wp1_flaw_11.png) | WP1 | Explainer card for Flaw 11 |
+| ![WP1 Flaw 12](images/wp1_flaw_12.png) | WP1 | Explainer card for Flaw 12 |
+| ![WP1 Flaw 13](images/wp1_flaw_13.png) | WP1 | Explainer card for Flaw 13 |
+| ![WP1 Flaw 14](images/wp1_flaw_14.png) | WP1 | Explainer card for Flaw 14 |
 | ![WP1 Fig 1](images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png) | WP1 | India V-Dem scores vs. WGI alongside coder-deficit indicators |
 | ![WP1 Fig 2](images/wp1_fig2_partial_residuals_pop_gdp.png) | WP1 | Partial residuals controlling for population and GDP |
 | ![WP1 Fig 3](images/wp1_fig3_ranks_85_120_hpd_overlap.png) | WP1 | Rank comparison across 85–120 with 68% HPD uncertainty overlap |
