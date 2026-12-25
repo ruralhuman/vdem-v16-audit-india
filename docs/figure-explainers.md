@@ -20,7 +20,7 @@ Non-expert, publication-ready walkthroughs for all nine quantitative figures in 
 
 ## WP1 Fig 1 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
 
-![WP1 Fig 1](../images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.jpg)
+![WP1 Fig 1](../images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
 
 This figure pairs two side-by-side charts to make a single core argument: **V-Dem’s steep downgrade of India does not match other major governance benchmarks (Panel A), and that downgrade happens inside a global system where a large share of countries are rated by very small expert panels (Panel B).**
 
@@ -66,7 +66,7 @@ Panel B zooms out from India to ask a **sample-size / staffing question** across
 
 ## WP1 Fig 2 — Partial Residuals for Population & GDP
 
-![WP1 Fig 2](../images/wp1_fig2_partial_residuals_pop_gdp.jpg)
+![WP1 Fig 2](../images/wp1_fig2_partial_residuals_pop_gdp.png)
 
 This figure tests whether a country’s **population size** is associated with lower V-Dem scores *after* accounting for how rich the country is (GDP per capita). In plain terms, it asks: **do bigger countries get penalized on V-Dem scores even when you compare them to countries at the same income level?**
 
@@ -101,7 +101,7 @@ Each dot is a country. Both axes use **residuals**—meaning “what is left ove
 
 ## WP1 Fig 3 — League-Table Ranks & 68% HPD Overlap
 
-![WP1 Fig 3](../images/wp1_fig3_ranks_85_120_hpd_overlap.jpg)
+![WP1 Fig 3](../images/wp1_fig3_ranks_85_120_hpd_overlap.png)
 
 This chart makes a simple point about **false precision**: a single headline rank (like **#106**) looks exact, yet once you plot each country’s uncertainty range, India sits inside a wide statistical tie band.
 
