@@ -46,6 +46,9 @@ python3 scripts/audit_vdem_cross_version_india.py \
   --archive-dir ./vdem-archive/extracted \
   --v16-csv ./V-Dem-CY-Full+Others-v16.csv \
   --out-dir ./docs/cross_version_outputs
+# Reconcile v5-v16 inventory, HPD scoping, and v11.1 deduplication
+python3 scripts/vdem_v5_v16_audit.py --archive-dir ./vdem-archive/extracted --out-dir ./outputs
+python3 scripts/reconcile_audit_nuances.py --outputs-dir ./outputs --readme ./README.md
 ```
 
 ## Cross-Model LLM Benchmarking
@@ -67,6 +70,8 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf
 │   └── VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf
 ├── docs/
+│   ├── coder-77283-diagnostic-appendix.md        # Reconciled Coder 77283 appendix
+│   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
 │   ├── cross-version-india-audit.md              # Cross-version v5-v16 longitudinal audit report
 │   ├── figure-explainers.md                      # Companion Markdown figure explainers
 │   ├── NOTES.md                                  # Workspace & build notes
@@ -83,8 +88,18 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── audit_vdem_v16_deep.py                    # Population-scale correlations, benchmarks & low-coder audit
 │   ├── audit_vdem_coder_level.py                 # Chunked coder-level extract, turnover & LOCO leverage
 │   ├── audit_vdem_coder_cohorts_confidence.py    # Cohort classification, bridge footprint & confidence audit
-│   └── audit_vdem_beta_weights.py                # IRT *_beta reliability weights & focus-5 dossiers
+│   ├── audit_vdem_beta_weights.py                # IRT *_beta reliability weights & focus-5 dossiers
+│   ├── vdem_v5_v16_audit.py                      # Recursive v5-v16 inventory, drift, HPD & beta audit
+│   ├── reconcile_audit_nuances.py                # HPD scoping, v11.1 dupe flagging & README policy sync
+│   └── update_repo_and_appendices.py             # README tree/command sync & appendix generator
 ├── outputs/
+│   ├── audit_summary.json                        # Raw v5-v16 scan & SHA-256 duplicate log
+│   ├── audit_summary_clean.json                  # Deduplicated manifest & v5-baseline summary
+│   ├── inventory_manifest.csv                    # Raw 36-member archive inventory
+│   ├── inventory_manifest_clean.csv              # Manifest with slice_tier & duplicate_of flags
+│   ├── coder_beta_summary.csv                    # Per-coder-version *_beta constancy summary
+│   ├── cy_hpd_breaches.csv                       # Consecutive-version HPD breach counts
+│   ├── cy_retroactive_drift.csv                  # Overlapping-year drift vs. earliest release
 │   ├── india_coder_level_v9_v16_summary.csv      # v9-v16 coder panel & *_conf summary
 │   ├── india_coder_level_yearly_counts.csv       # Yearly India coder-date counts
 │   ├── india_coder_level_indicator_spread.csv    # 1789-2025 spread (1789-1799: 2 indicators, v9-v16)
@@ -97,31 +112,7 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── vdem_2025_top15_populous.csv              # Top-15 populous countries export
 │   └── layer_c_other_check.csv                   # Legacy archive delimiter & schema check
 └── images/
-    ├── README.md                                 # Descriptions & provenance for all figures
-    ├── wp1_flaw_01.png                           # White Paper I flaw explainer 1
-    ├── wp1_flaw_02.png                           # White Paper I flaw explainer 2
-    ├── wp1_flaw_03.png                           # White Paper I flaw explainer 3
-    ├── wp1_flaw_04.png                           # White Paper I flaw explainer 4
-    ├── wp1_flaw_05.png                           # White Paper I flaw explainer 5
-    ├── wp1_flaw_06.png                           # White Paper I flaw explainer 6
-    ├── wp1_flaw_07.png                           # White Paper I flaw explainer 7
-    ├── wp1_flaw_08.png                           # White Paper I flaw explainer 8
-    ├── wp1_flaw_09.png                           # White Paper I flaw explainer 9
-    ├── wp1_flaw_10.png                           # White Paper I flaw explainer 10
-    ├── wp1_flaw_11.png                           # White Paper I flaw explainer 11
-    ├── wp1_flaw_12.png                           # White Paper I flaw explainer 12
-    ├── wp1_flaw_13.png                           # White Paper I flaw explainer 13
-    ├── wp1_flaw_14.png                           # White Paper I flaw explainer 14
-    ├── wp1_fig1_india_vdem_vs_wgi_coder_deficits.png # WP1: V-Dem vs. WGI & coder deficits
-    ├── wp1_fig2_partial_residuals_pop_gdp.png    # WP1: Partial residuals (pop & GDP)
-    ├── wp1_fig3_ranks_85_120_hpd_overlap.png     # WP1: Ranks 85-120 & 68% HPD overlap
-    ├── wp1_fig4_bridge_vs_india_only_coders.png  # WP1: Bridge vs. India-only coders
-    ├── wp1_fig5_attrition_bias_and_polarization.png # WP1: Attrition bias & polarization
-    ├── wp1_fig6_multiplicative_drag_and_nr.png   # WP1: Multiplicative drag & nr context
-    ├── wp2_fig1_india_country_year_drift.png     # WP2: Country-year retroactive drift
-    ├── wp2_fig2_india_component_decomp.png       # WP2: Sub-component jump decomposition
-    ├── wp2_fig3_india_coder_spread.png           # WP2: Coder-level dispersion series
-    └── wp2_flaws_six_panel_20261224.jpeg         # White Paper II six-panel infographic
+    └── README.md                                 # Descriptions & provenance for all figures
 ```
 
 > Private local run logs and raw V-Dem archive bundles (`vdem-archive/`) are excluded from Git tracking.
