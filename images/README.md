@@ -1,5 +1,7 @@
 # Audit Figures & Explainers
 
+**License:** All images in this directory are released under **CC BY-SA 4.0** (attribute Ajay Kumar / mutursprache.de and V-Dem v16, DOI: `10.23696/vdemds26`), provided no third-party non-CC-BY-SA assets are embedded.
+
 Visual assets used in White Paper I (V-Dem v16 single-release audit) and White Paper II (V-Dem v5–v16 longitudinal audit).
 
 ## White Paper I — Methodological Flaw Explainers (`wp1_flaw_01`–`wp1_flaw_14`)
@@ -33,4 +35,4 @@ Visual assets used in White Paper I (V-Dem v16 single-release audit) and White P
 * `wp2_fig1_india_country_year_drift.png` — Cross-version retroactive drift for India country-year series.
 * `wp2_fig2_india_component_decomp.png` — Sub-component decomposition of major release transitions.
 * `wp2_fig3_india_coder_spread.png` — Cross-version coder-level dispersion for India.
-* `wp2_flaws_six_panel_20261224.jpeg` — Six-panel infographic summarizing White Paper II longitudinal patterns (CC BY-SA 4.0).
+* `wp2_flaws_six_panel_20261224.jpeg` — Six-panel infographic summarizing White Paper II longitudinal patterns.
