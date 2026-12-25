@@ -77,3 +77,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 1. **Script / Metric Layer:** Verify whether raw CSV/stdout checksums match first; discrepancies here usually reflect cohort filtering or missing-value handling rather than model reasoning.
 2. **Interpretation Layer:** Check whether the model keeps the *rank vs. regime-label* distinction intact and notes within-stayer declines alongside selective attrition.
 3. **Counterargument Handling:** Note whether the model steelmans V-Dem's defenses (e.g., PSQ confidentiality, WGI scope) or adopts one-sided advocacy.
+
+## Visual Caveat Reference
+
+When grading model responses on chart interpretation, check against [`docs/figure-explainers.md`](./docs/figure-explainers.md) and `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf` (dual y-axes, `nr < 5` thin-panel flags, raw coder means vs. IRT scores, and 68% HPD overlap).

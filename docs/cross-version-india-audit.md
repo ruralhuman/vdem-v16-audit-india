@@ -1,5 +1,7 @@
 # Cross-Version Longitudinal Audit — India in V-Dem (`v5`–`v16`)
 
+> Companion visual guide: See [`docs/figure-explainers.md`](./figure-explainers.md) and `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf` for non-expert chart walkthroughs, axis caveats, and raw-vs.-IRT notes.
+
 **Repository:** `ruralhuman/vdem-v16-audit-india`
 **Unit of analysis:** India (`v2x_polyarchy` and its five constituent sub-components)
 **Replication script:** `scripts/audit_vdem_cross_version_india.py`
