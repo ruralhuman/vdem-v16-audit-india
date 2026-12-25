@@ -78,7 +78,7 @@ Comparing `v16` against the earliest available archive release for each overlapp
    ```
    ## External Archive Cross-Version Audit (v5–v16, Dec 2026)
 
-- **Archive & Integrity**: 36 CSVs (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level on `4tbSuperDrive`, verified against `vdem-archive/SHA256SUMS.txt` with overlapping sub-releases (`v11`/`v11.1`, `v6`/`v6.1`/`v6.2`, `v7`/`v7.1`) retained in `header_inventory.csv`.
+- **Archive & Integrity**: 36 CSVs (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level on `<external-archive>`, verified against `vdem-archive/SHA256SUMS.txt` with overlapping sub-releases (`v11`/`v11.1`, `v6`/`v6.1`/`v6.2`, `v7`/`v7.1`) retained in `header_inventory.csv`.
 - **Layer A (Country-Year Drift)**: Refreshed `header_inventory.csv` (37 releases), `india_anchor_matrix.csv` (62 rows), `india_component_decomp.csv` (18 rows), and `india_retroactive_drift.csv` (26 rows).
 - **Layer B (Coder-Level India, `country_id = 39`, 1789–terminal year)**:
   - `v9` (`2018`): 2,187 rows, 39 unique coders (8.67/yr)
