@@ -13,6 +13,8 @@ Open-science replication repository for the methodological audit of the **Variet
 
 * **Second White Paper (v5–v16 Longitudinal Audit, Dec 2026):** *When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)* — audits 36 official V-Dem CSV archives (~23.9 GB) across Layers A–C (unidirectional retroactive downward drift, sub-component decomposition, `v9–v16` coder-level churn and `*_conf` reliability, and legacy archive/schema quirks), with a public-explainer companion appendix (`Appendix A`).
 
+* **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.2.0) (release `v1.2.0`, checksummed in `RELEASE_SHA256SUMS.txt`) and [`docs/figure-explainers.md`](./docs/figure-explainers.md) — non-expert walkthroughs, caveats, and raw-vs.-IRT notes for all nine WP1/WP2 quantitative figures.
+
 ## Exact Source Version & Data Handling
 
 To ensure everyone tests against the same version of the underlying records without bloating Git history with multi-hundred-MB archives:
