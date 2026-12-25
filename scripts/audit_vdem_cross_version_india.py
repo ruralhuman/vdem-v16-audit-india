@@ -158,10 +158,23 @@ def build_component_decomp(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.Dat
     loaded = {}
     for vk, path in sources:
         vnum = version_float(vk)
-        hdr = set(pd.read_csv(path, nrows=0).columns)
-        cols = ["country_name", "year"] + [c for c in POLY_COMPONENTS if c in hdr]
-        df = pd.read_csv(path, usecols=cols, low_memory=False)
-        loaded[vnum] = df[df["country_name"] == "India"].set_index("year")
+        try:
+            hdr = set(pd.read_csv(path, nrows=0).columns)
+        except Exception as exc:
+            print(f'[WARN] Skipping unreadable CSV {path}: {exc}')
+            continue
+        if not {'country_name', 'year'}.issubset(hdr):
+            continue
+        cols = ['country_name', 'year'] + [c for c in POLY_COMPONENTS if c in hdr]
+        try:
+            df = pd.read_csv(path, usecols=cols, low_memory=False)
+        except Exception as exc:
+            print(f'[WARN] Skipping mismatched CSV {path}: {exc}')
+            continue
+        ind = df[df['country_name'] == 'India'].copy()
+        if ind.empty:
+            continue
+        loaded[vnum] = ind.drop_duplicates(subset=['year'], keep='last').set_index('year')
 
     rows = []
     for yr, v_old, v_new in DECOMP_CHECKS:

@@ -34,39 +34,187 @@ bd6430d6b78785c7422acee7d75bef1b852f2ce1baa5f673ae40ffca64ffe51b  ./V-Dem-CY-Cor
 67a1cdf36b6cb778a78c89a944fd47de711a3053e976d5ee765405979076385a  ./V-Dem-Coder-Level-v15_csv.zip
 49c84f0b85687481963c329bc33486c1cc011ee0727f9f445dca5b5f214fba60  ./V-Dem-Coder-Level-v16_csv.zip
 166c035f9a581f6e7ab8d821474e32af115af6c75e9d2216e75be3ae5592815e  ./V-Dem-coder-level_csv_v13.zip
-5366f2e44e1a89a9b8a20f771ef8e68fe5d713854293316884b035dbd6daf2bf  extracted/Coder_Level_V-Dem_CSV_v10/Coder-Level-Dataset-v10.csv
-060a47b8afef054f9b11af9b90b2c0313e39968690a2c79be3d83fdffeeabc48  extracted/Coder_Level_V-Dem_CSV_v11.1/Coder-Level-Dataset-v11.1.csv
-060a47b8afef054f9b11af9b90b2c0313e39968690a2c79be3d83fdffeeabc48  extracted/Coder_Level_V-Dem_CSV_v11/Coder-Level-Dataset-v11.csv
-92badaece287f704a6046fe639587dcc8484609bf2e41de74317bf234510d242  extracted/Coder_Level_V-Dem_CSV_v12/Coder-Level-Dataset-v12.csv
-1bd3d27efff7a33356157eefd417264fa35b90f675fa4928999223d5e2f49dfb  extracted/Coder_Level_V-Dem_CSV_v9/Coder-Level-Dataset-v9.csv
-8d2aa21e083af54b8df2d06705e416f3c5fadb53375d524810143f3686da0431  extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/V-Dem-DS-CY-v5.csv
-8e2c50636a18402f38f108f87d22236e95c04d08627c8e11c7b99aa931d35ad9  extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/V-Dem-DS-CY+Others-v5.csv
-57349d588c0396530275391400dff72b42158d4d1721c6215f93bf90044d7cd5  extracted/Country_Year_V-Dem_CSV_v6.2/V-Dem-DS-CY-v6.2.csv
-0f657768e056349463b4f66c5233e68d309c3034e8f7cb59fc063e1901190d20  extracted/Country_Year_V-Dem_CSV_v7.1/V-Dem-DS-CY-v7.1.csv
-246d17beeb5af414496c51bd9ba560c50818b566ffbef4e8370770cbefb8daae  extracted/Country_Year_V-Dem_CSV_v8/V-Dem-CY-v8.csv
-45ccc8791ed1c228a35dd7c9d7590dd4344c6a7944c7bdf1d49ac59bddd44fda  extracted/Country_Year_V-Dem_Core_CSV_v10/V-Dem-CY-Core-v10.csv
-3201fdc451fb624439df90c59a5803c46bdd2358688963f94613accfe45c1fd5  extracted/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem-CY-Core-v11.1.csv
-eec0fe4dfbe6a5e34609182fdca57065666a157bbee5d5f08a38f68c350e15d8  extracted/Country_Year_V-Dem_Core_CSV_v12/V-Dem-CY-Core-v12.csv
-37836dd9b394c111b692fb3922ca7a022d05273c593c974d57f58b359d4a6421  extracted/Country_Year_V-Dem_Core_CSV_v8/V-Dem-CY-Core-v8.csv
-f73d5dc7d901709764289976634aebec2b416975b8977b315c4b53f3e77e7574  extracted/Country_Year_V-Dem_Core_CSV_v9/V-Dem-CY-Core-v9.csv
-e00fc282a5aeef40d5b18015a16a6c75868afbf642fdf4d0a138d9cb670cd1aa  extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/V-Dem-CY-Full+Others-v10.csv
-2917b05d0fad5cf133d7606bd57bcfaf85be1c595b0b65a48a57c7c706bc3595  extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/V-Dem-CY-Full+Others-v11.1.csv
-d9540e1fea3392bfe7fe18f8cc2f7013c461d6707a8d125fd94c65872c980b2f  extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/V-Dem-CY-Full+Others-v11.csv
-ee6c33cc95b52bff4c1a2725fcae25dd8ac962eb69ea201ddb3c99159181eb1b  extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/V-Dem-CY-Full+Others-v9.csv
-75a3a45b9e0b66bca1386b20a43dd4ec295ae398312743229afea65fd257f874  extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/V-Dem-CY-Full+Others-v12.csv
-09409e6d5e75a882e2fe0a2d5cc255178741f27bb96fc69390c8652eb65544ae  extracted/Country_Year_V-Dem_other_CSV_v6.1/V-Dem-DS-CY+Others-v6.1.csv
-9d81c099dd6cc539c732a1d6e09f15bcb05b0d86c47294c981b5dfbd41f8c4b9  extracted/Country_Year_V-Dem_other_CSV_v6.2/V-Dem-DS-CY+Others-v6.2.csv
-2d08a4c0408c3e4e0bbb6a3ae19c4e71b9c79fbe27dfc32b1e8981363dad9b17  extracted/Country_Year_V-Dem_other_CSV_v6/V-Dem-DS-CY+Others-v6.csv
-988d51b33eed8ea5f3002b7ab3777c04015d932c5b54b9b5c75d52220f981d9d  extracted/Country_Year_V-Dem_other_CSV_v7.1/V-Dem-DS-CY+Others-v7.1.csv
-e250864568f79fe0133eecadb9b85ed95c853b6720ae354a89a22de19d6ddd25  extracted/Country_Year_V-Dem_other_CSV_v7/V-Dem-DS-CY+Others-v7.csv
-de1bc4ebf0e8b9c6993109509f53a60e81ef7cdc74a2ea9928f45637544e1299  extracted/V-Dem-CY-Core-v14_csv/V-Dem-CY-Core-v14.csv
-cddf8f43ad4b453bd0ad24fae713438302a9b7727b45c8e49e3edc6ed01cb7f2  extracted/V-Dem-CY-Core-v15_csv/V-Dem-CY-Core-v15.csv
-7b1530998e01432b7e16996f8595069b792990a639a2ad282e05397edbfea186  extracted/V-Dem-CY-Core_csv_v13/V-Dem-CY-Core-v13.csv
-439e10781272597d645df1dd44a5434771ec32657d46b6266f2232fce27ece3c  extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/V-Dem-CY-Full+Others-v14.csv
-27ddb23eb44581406588786216a86a865df96a37ba1ad94ca4da761bc9dc1886  extracted/V-Dem-CY-FullOthers-v15_csv/V-Dem-CY-Full+Others-v15.csv
-d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994  extracted/V-Dem-CY-FullOthers-v16_csv/V-Dem-CY-Full+Others-v16.csv
-3b30d515e9d92a901ef886d3c904c5a2c4c1457befb4864bf5c307b2543f3c80  extracted/V-Dem-CY-FullOthers_csv_v13/V-Dem-CY-Full+Others-v13.csv
-254d836b5d452d36d4294c83e9b65a6f98ae07ec1dfe334f22a8b5f82da8c1cf  extracted/V-Dem-Coder-Level-Dataset-v14_csv/Coder-Level-Dataset-v14.csv
-e75541c8ba49faec8341eb2548c3f76735534bebf61f8abcf9d0d587dc148aac  extracted/V-Dem-Coder-Level-v15_csv/Coder-Level-Dataset-v15.csv
-a6db175da3f797bb991558d67952b93021c7cfe9ffe38a3c17cb1202e4e2035c  extracted/V-Dem-Coder-Level-v16_csv/Coder-Level-Dataset-v16.csv
-98f0705ea0bdb00645229eb245766a76e172eeaa2c49d142b69ec7bb791cd633  extracted/V-Dem-coder-level_csv_v13/Coder-Level-Dataset-v13.csv
+5366f2e44e1a89a9b8a20f771ef8e68fe5d713854293316884b035dbd6daf2bf  ./extracted/Coder_Level_V-Dem_CSV_v10/Coder-Level-Dataset-v10.csv
+6c696c697e42b00639e3bdde1b6e8127edb7d1b072ad08ee5ec8b77c1cf441af  ./extracted/Coder_Level_V-Dem_CSV_v10/V-Dem Cautionary Notes v10.pdf
+283a1695e9cea9d570f313bea4207cdedb7869dfa0814a06675a90826a2e4873  ./extracted/Coder_Level_V-Dem_CSV_v10/V-Dem Codebook v10.pdf
+ca334e8a363fd5c9ce555f2b4f976879ad6a9615b668ea0191e247ec836e69bd  ./extracted/Coder_Level_V-Dem_CSV_v10/V-Dem Suggested Citation v10.pdf
+ae36e3e1d15e4787ccf7f3b1134d3e477d5c95d9471fe6292a957d8567778473  ./extracted/Coder_Level_V-Dem_CSV_v10/What's New.pdf
+060a47b8afef054f9b11af9b90b2c0313e39968690a2c79be3d83fdffeeabc48  ./extracted/Coder_Level_V-Dem_CSV_v11.1/Coder-Level-Dataset-v11.1.csv
+bf575b0c194daa476dad7b3b9311083da1394d74fb6b941ac3eeefe152d0715c  ./extracted/Coder_Level_V-Dem_CSV_v11.1/V-Dem Cautionary Notes v11.1.pdf
+92a021837692675bea3f7c8f0231263d9adcdd044880ebe8b2835c7eb36a5066  ./extracted/Coder_Level_V-Dem_CSV_v11.1/V-Dem Codebook v11.1.pdf
+e79083ad3f304c2dd7638c2dbafe6a34da590a699c86a00ac7ceca46034630cc  ./extracted/Coder_Level_V-Dem_CSV_v11.1/V-Dem Suggested Citation v11.1.pdf
+cce7b68f91f3d7f5401cb78e03797f1a1119b9295640aa7aae5a146bdb099cc1  ./extracted/Coder_Level_V-Dem_CSV_v11.1/What's New v11.1.pdf
+060a47b8afef054f9b11af9b90b2c0313e39968690a2c79be3d83fdffeeabc48  ./extracted/Coder_Level_V-Dem_CSV_v11/Coder-Level-Dataset-v11.csv
+bf575b0c194daa476dad7b3b9311083da1394d74fb6b941ac3eeefe152d0715c  ./extracted/Coder_Level_V-Dem_CSV_v11/V-Dem Cautionary Notes v11.pdf
+b1b29804985852ff4f0e8823e9ee7164bf5ca28623fe48508c5a9b9e0d4a088d  ./extracted/Coder_Level_V-Dem_CSV_v11/V-Dem Codebook v11.pdf
+62c2911a93b560ade69ad1408be2c6c8c84da3365ca5e0d7497ac72865d7aef0  ./extracted/Coder_Level_V-Dem_CSV_v11/V-Dem Suggested Citation v11.pdf
+111d6f4ad5723801ae4b92713b16d32af1d004d886f36daf58f29c0faace8598  ./extracted/Coder_Level_V-Dem_CSV_v11/What's New v11.pdf
+92badaece287f704a6046fe639587dcc8484609bf2e41de74317bf234510d242  ./extracted/Coder_Level_V-Dem_CSV_v12/Coder-Level-Dataset-v12.csv
+afa231d89dd9bdbf7787d0bfb491502e775b1cee55c6f8005119bc92826250c9  ./extracted/Coder_Level_V-Dem_CSV_v12/V-Dem Cautionary Notes v12.pdf
+0997d9276424e721ecc19fc41c0ea24f756a060b5ccfaf909ef0bb508c5fa86a  ./extracted/Coder_Level_V-Dem_CSV_v12/V-Dem Codebook v12.pdf
+8ed011c86970a34b4a85d2f64d8677e5365cb782a7b9d6b2984c273390540f36  ./extracted/Coder_Level_V-Dem_CSV_v12/V-Dem Suggested Citation v12.pdf
+c5f870c472768b9330adca05d828f95edaea9962365da571e07df25bfa5c4c4b  ./extracted/Coder_Level_V-Dem_CSV_v12/What's New v12.pdf
+1bd3d27efff7a33356157eefd417264fa35b90f675fa4928999223d5e2f49dfb  ./extracted/Coder_Level_V-Dem_CSV_v9/Coder-Level-Dataset-v9.csv
+a7c8eb71898890c509f45253e06c9b80dd75ec31094480632d565c47b3edc1e0  ./extracted/Coder_Level_V-Dem_CSV_v9/V-Dem Cautionary Notes v9.pdf
+21238c667772cfd5fbb1a01961c2baf08359d5523c18e40b6fd9369338ca6a2e  ./extracted/Coder_Level_V-Dem_CSV_v9/V-Dem Codebook v9.pdf
+138990cd6b476a496b3b55e5f5c583fce663563d5dc793bd27d23f0c36a264ad  ./extracted/Coder_Level_V-Dem_CSV_v9/V-Dem Suggested Citation v9.pdf
+3772122815c084d5965706248b3e4e33993dd3e71d7014ef321e47f912a3e9c8  ./extracted/Coder_Level_V-Dem_CSV_v9/What's New.pdf
+f1b810c8b54de0fab6e3c5d36eea8d3790252cff3626f891fed5c1517751a6ad  ./extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/Codebook_v5.pdf
+7eaf034cd92f80b8e323af28c595e66c71560a1ee64c4102b84db9d237238eb0  ./extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/File to report errors.xlsx
+1050382257de2e5188658d162b62bf86d510e3d73ec0352b49f7e396b3d0e74c  ./extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/How to Cite.pdf
+4e1a3a5556455f11a85083fe992c579d766f9110813a78cd2acae0a6df8f7d64  ./extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/Project Documentation.pdf
+8d2aa21e083af54b8df2d06705e416f3c5fadb53375d524810143f3686da0431  ./extracted/Country-Year_V-Dem_CSV_4/Country-Year, V-Dem, CSV/V-Dem-DS-CY-v5.csv
+f1b810c8b54de0fab6e3c5d36eea8d3790252cff3626f891fed5c1517751a6ad  ./extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/Codebook_v5.pdf
+7eaf034cd92f80b8e323af28c595e66c71560a1ee64c4102b84db9d237238eb0  ./extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/File to report errors.xlsx
+1050382257de2e5188658d162b62bf86d510e3d73ec0352b49f7e396b3d0e74c  ./extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/How to Cite.pdf
+4e1a3a5556455f11a85083fe992c579d766f9110813a78cd2acae0a6df8f7d64  ./extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/Project Documentation.pdf
+8e2c50636a18402f38f108f87d22236e95c04d08627c8e11c7b99aa931d35ad9  ./extracted/Country-Year_V-Dem_other_CVS_7/Country-Year, V-Dem + other, CVS/V-Dem-DS-CY+Others-v5.csv
+62939ae934538ff2f3d33137b673d06e86931f929674dfb028d868b2b775b48e  ./extracted/Country_Year_V-Dem_CSV_v6.2/Codebookv6.pdf
+039263d974d1b331b700f468e2cee5110875edbb97b77539ccc2b511b950c90e  ./extracted/Country_Year_V-Dem_CSV_v6.2/File to report errors.xlsx
+6f28992924689893b124819595b6342b96881cf30794024931f167adea521d61  ./extracted/Country_Year_V-Dem_CSV_v6.2/How to Cite.pdf
+377b7d7ed8e15fc876da3cb3c64a41feb2282714060f2806dd3f507f0e4fde6f  ./extracted/Country_Year_V-Dem_CSV_v6.2/Project Documentation.pdf
+57349d588c0396530275391400dff72b42158d4d1721c6215f93bf90044d7cd5  ./extracted/Country_Year_V-Dem_CSV_v6.2/V-Dem-DS-CY-v6.2.csv
+f6c424abb5839e291a66349dafa902be5cba78a78102e45903069f5d257d1a7d  ./extracted/Country_Year_V-Dem_CSV_v6.2/What's New.pdf
+3326b4b2adea6bc0ca8487e5b82e953c8eb0da6bd46c2c5c1b74f755c05f3d78  ./extracted/Country_Year_V-Dem_CSV_v7.1/Codebook_v7.1.pdf
+2c305c0b2e7553003d2e1b14fb8a9905dc769373736589c9b58fc8b9d9f9ee2f  ./extracted/Country_Year_V-Dem_CSV_v7.1/How to Cite v7.1.pdf
+5708e69c46628860ab996c856c9d1ab2c95cc9690a33ba75892262fcf8a44d68  ./extracted/Country_Year_V-Dem_CSV_v7.1/List of Relevant V-Dem Project Documents.pdf
+0f657768e056349463b4f66c5233e68d309c3034e8f7cb59fc063e1901190d20  ./extracted/Country_Year_V-Dem_CSV_v7.1/V-Dem-DS-CY-v7.1.csv
+be3e63c5368243f20975efab04c076dc262663c18ecb5cedf8bde1d5fb69318a  ./extracted/Country_Year_V-Dem_CSV_v7.1/What's new v7.1 and Cautionary Notes.pdf
+fb421a171abf6f417db7e986753b2dd03d651fa1617e983025b9f162cdcb9158  ./extracted/Country_Year_V-Dem_CSV_v8/Cautionary_notes_v8.pdf
+ab0850c96db102e5ed08529d48a088b186832874187c1382f7f120f84c46b4aa  ./extracted/Country_Year_V-Dem_CSV_v8/Suggested_citation_v8.pdf
+6c76f398e9403d74d56c4a901efb530a1a197f0901ad0c4d8ff1ca56939d5755  ./extracted/Country_Year_V-Dem_CSV_v8/V-Dem Codebook V8.pdf
+246d17beeb5af414496c51bd9ba560c50818b566ffbef4e8370770cbefb8daae  ./extracted/Country_Year_V-Dem_CSV_v8/V-Dem-CY-v8.csv
+bbc6f2a2b75a399776457f6965aba3007c04b8bd4518d06b840167d3b8b5fe47  ./extracted/Country_Year_V-Dem_CSV_v8/What's_new_v8.pdf
+6c696c697e42b00639e3bdde1b6e8127edb7d1b072ad08ee5ec8b77c1cf441af  ./extracted/Country_Year_V-Dem_Core_CSV_v10/V-Dem Cautionary Notes v10.pdf
+283a1695e9cea9d570f313bea4207cdedb7869dfa0814a06675a90826a2e4873  ./extracted/Country_Year_V-Dem_Core_CSV_v10/V-Dem Codebook v10.pdf
+ca334e8a363fd5c9ce555f2b4f976879ad6a9615b668ea0191e247ec836e69bd  ./extracted/Country_Year_V-Dem_Core_CSV_v10/V-Dem Suggested Citation v10.pdf
+45ccc8791ed1c228a35dd7c9d7590dd4344c6a7944c7bdf1d49ac59bddd44fda  ./extracted/Country_Year_V-Dem_Core_CSV_v10/V-Dem-CY-Core-v10.csv
+ae36e3e1d15e4787ccf7f3b1134d3e477d5c95d9471fe6292a957d8567778473  ./extracted/Country_Year_V-Dem_Core_CSV_v10/What's New.pdf
+bf575b0c194daa476dad7b3b9311083da1394d74fb6b941ac3eeefe152d0715c  ./extracted/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem Cautionary Notes v11.1.pdf
+92a021837692675bea3f7c8f0231263d9adcdd044880ebe8b2835c7eb36a5066  ./extracted/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem Codebook v11.1.pdf
+e79083ad3f304c2dd7638c2dbafe6a34da590a699c86a00ac7ceca46034630cc  ./extracted/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem Suggested Citation v11.1.pdf
+3201fdc451fb624439df90c59a5803c46bdd2358688963f94613accfe45c1fd5  ./extracted/Country_Year_V-Dem_Core_CSV_v11.1/V-Dem-CY-Core-v11.1.csv
+cce7b68f91f3d7f5401cb78e03797f1a1119b9295640aa7aae5a146bdb099cc1  ./extracted/Country_Year_V-Dem_Core_CSV_v11.1/What's New v11.1.pdf
+afa231d89dd9bdbf7787d0bfb491502e775b1cee55c6f8005119bc92826250c9  ./extracted/Country_Year_V-Dem_Core_CSV_v12/V-Dem Cautionary Notes v12.pdf
+0997d9276424e721ecc19fc41c0ea24f756a060b5ccfaf909ef0bb508c5fa86a  ./extracted/Country_Year_V-Dem_Core_CSV_v12/V-Dem Codebook v12.pdf
+8ed011c86970a34b4a85d2f64d8677e5365cb782a7b9d6b2984c273390540f36  ./extracted/Country_Year_V-Dem_Core_CSV_v12/V-Dem Suggested Citation v12.pdf
+eec0fe4dfbe6a5e34609182fdca57065666a157bbee5d5f08a38f68c350e15d8  ./extracted/Country_Year_V-Dem_Core_CSV_v12/V-Dem-CY-Core-v12.csv
+c5f870c472768b9330adca05d828f95edaea9962365da571e07df25bfa5c4c4b  ./extracted/Country_Year_V-Dem_Core_CSV_v12/What's New v12.pdf
+fb421a171abf6f417db7e986753b2dd03d651fa1617e983025b9f162cdcb9158  ./extracted/Country_Year_V-Dem_Core_CSV_v8/Cautionary_notes_v8.pdf
+ab0850c96db102e5ed08529d48a088b186832874187c1382f7f120f84c46b4aa  ./extracted/Country_Year_V-Dem_Core_CSV_v8/Suggested_citation_v8.pdf
+6c76f398e9403d74d56c4a901efb530a1a197f0901ad0c4d8ff1ca56939d5755  ./extracted/Country_Year_V-Dem_Core_CSV_v8/V-Dem Codebook V8.pdf
+37836dd9b394c111b692fb3922ca7a022d05273c593c974d57f58b359d4a6421  ./extracted/Country_Year_V-Dem_Core_CSV_v8/V-Dem-CY-Core-v8.csv
+bbc6f2a2b75a399776457f6965aba3007c04b8bd4518d06b840167d3b8b5fe47  ./extracted/Country_Year_V-Dem_Core_CSV_v8/What's_new_v8.pdf
+a7c8eb71898890c509f45253e06c9b80dd75ec31094480632d565c47b3edc1e0  ./extracted/Country_Year_V-Dem_Core_CSV_v9/V-Dem Cautionary Notes v9.pdf
+21238c667772cfd5fbb1a01961c2baf08359d5523c18e40b6fd9369338ca6a2e  ./extracted/Country_Year_V-Dem_Core_CSV_v9/V-Dem Codebook v9.pdf
+138990cd6b476a496b3b55e5f5c583fce663563d5dc793bd27d23f0c36a264ad  ./extracted/Country_Year_V-Dem_Core_CSV_v9/V-Dem Suggested Citation v9.pdf
+f73d5dc7d901709764289976634aebec2b416975b8977b315c4b53f3e77e7574  ./extracted/Country_Year_V-Dem_Core_CSV_v9/V-Dem-CY-Core-v9.csv
+3772122815c084d5965706248b3e4e33993dd3e71d7014ef321e47f912a3e9c8  ./extracted/Country_Year_V-Dem_Core_CSV_v9/What's New.pdf
+6c696c697e42b00639e3bdde1b6e8127edb7d1b072ad08ee5ec8b77c1cf441af  ./extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/V-Dem Cautionary Notes v10.pdf
+283a1695e9cea9d570f313bea4207cdedb7869dfa0814a06675a90826a2e4873  ./extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/V-Dem Codebook v10.pdf
+ca334e8a363fd5c9ce555f2b4f976879ad6a9615b668ea0191e247ec836e69bd  ./extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/V-Dem Suggested Citation v10.pdf
+e00fc282a5aeef40d5b18015a16a6c75868afbf642fdf4d0a138d9cb670cd1aa  ./extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/V-Dem-CY-Full+Others-v10.csv
+ae36e3e1d15e4787ccf7f3b1134d3e477d5c95d9471fe6292a957d8567778473  ./extracted/Country_Year_V-Dem_Full_others_CSV_v10/Country_Year_V-Dem_Full+others_CSV_v10/What's New.pdf
+bf575b0c194daa476dad7b3b9311083da1394d74fb6b941ac3eeefe152d0715c  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/V-Dem Cautionary Notes v11.1.pdf
+92a021837692675bea3f7c8f0231263d9adcdd044880ebe8b2835c7eb36a5066  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/V-Dem Codebook v11.1.pdf
+e79083ad3f304c2dd7638c2dbafe6a34da590a699c86a00ac7ceca46034630cc  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/V-Dem Suggested Citation v11.1.pdf
+2917b05d0fad5cf133d7606bd57bcfaf85be1c595b0b65a48a57c7c706bc3595  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/V-Dem-CY-Full+Others-v11.1.csv
+cce7b68f91f3d7f5401cb78e03797f1a1119b9295640aa7aae5a146bdb099cc1  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11.1/Country_Year_V-Dem_Full+others_CSV_v11.1/What's New v11.1.pdf
+bf575b0c194daa476dad7b3b9311083da1394d74fb6b941ac3eeefe152d0715c  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/V-Dem Cautionary Notes v11.pdf
+b1b29804985852ff4f0e8823e9ee7164bf5ca28623fe48508c5a9b9e0d4a088d  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/V-Dem Codebook v11.pdf
+62c2911a93b560ade69ad1408be2c6c8c84da3365ca5e0d7497ac72865d7aef0  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/V-Dem Suggested Citation v11.pdf
+d9540e1fea3392bfe7fe18f8cc2f7013c461d6707a8d125fd94c65872c980b2f  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/V-Dem-CY-Full+Others-v11.csv
+111d6f4ad5723801ae4b92713b16d32af1d004d886f36daf58f29c0faace8598  ./extracted/Country_Year_V-Dem_Full_others_CSV_v11/Country_Year_V-Dem_Full+others_CSV_v11/What's New v11.pdf
+a7c8eb71898890c509f45253e06c9b80dd75ec31094480632d565c47b3edc1e0  ./extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/V-Dem Cautionary Notes v9.pdf
+21238c667772cfd5fbb1a01961c2baf08359d5523c18e40b6fd9369338ca6a2e  ./extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/V-Dem Codebook v9.pdf
+138990cd6b476a496b3b55e5f5c583fce663563d5dc793bd27d23f0c36a264ad  ./extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/V-Dem Suggested Citation v9.pdf
+ee6c33cc95b52bff4c1a2725fcae25dd8ac962eb69ea201ddb3c99159181eb1b  ./extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/V-Dem-CY-Full+Others-v9.csv
+3772122815c084d5965706248b3e4e33993dd3e71d7014ef321e47f912a3e9c8  ./extracted/Country_Year_V-Dem_Full_others_CSV_v9/Country_Year_V-Dem_Full+others_CSV_v9/What's New.pdf
+afa231d89dd9bdbf7787d0bfb491502e775b1cee55c6f8005119bc92826250c9  ./extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/V-Dem Cautionary Notes v12.pdf
+0997d9276424e721ecc19fc41c0ea24f756a060b5ccfaf909ef0bb508c5fa86a  ./extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/V-Dem Codebook v12.pdf
+8ed011c86970a34b4a85d2f64d8677e5365cb782a7b9d6b2984c273390540f36  ./extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/V-Dem Suggested Citation v12.pdf
+75a3a45b9e0b66bca1386b20a43dd4ec295ae398312743229afea65fd257f874  ./extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/V-Dem-CY-Full+Others-v12.csv
+c5f870c472768b9330adca05d828f95edaea9962365da571e07df25bfa5c4c4b  ./extracted/Country_Year_V-Dem_Fullothers_CSV_v12/Country_Year_V-Dem_Full+others_CSV_v12/What's New v12.pdf
+72eca1ed962eb5a0c43640a626c0a141c946c5fbc90d1b9c0ab291a0dedfee9e  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/Codebook_6.pdf
+7eaf034cd92f80b8e323af28c595e66c71560a1ee64c4102b84db9d237238eb0  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/File to report errors.xlsx
+993abf6e3f37b6da5c3a3b011f4159447205985493304e5e88e2ccfd7a10d181  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/How to Cite.pdf
+2ec971344e0d8023f0e1700b3431a769f97a7fe086e0ce189b5b3ded7ebeea20  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/Project Documentation.pdf
+09409e6d5e75a882e2fe0a2d5cc255178741f27bb96fc69390c8652eb65544ae  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/V-Dem-DS-CY+Others-v6.1.csv
+9ed7472b2dc5c22e0c9f65a309372825c22477cf17b5082a729b5500a0dcc607  ./extracted/Country_Year_V-Dem_other_CSV_v6.1/What's New.pdf
+62939ae934538ff2f3d33137b673d06e86931f929674dfb028d868b2b775b48e  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/Codebookv6.pdf
+039263d974d1b331b700f468e2cee5110875edbb97b77539ccc2b511b950c90e  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/File to report errors.xlsx
+6f28992924689893b124819595b6342b96881cf30794024931f167adea521d61  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/How to Cite.pdf
+377b7d7ed8e15fc876da3cb3c64a41feb2282714060f2806dd3f507f0e4fde6f  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/Project Documentation.pdf
+9d81c099dd6cc539c732a1d6e09f15bcb05b0d86c47294c981b5dfbd41f8c4b9  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/V-Dem-DS-CY+Others-v6.2.csv
+f6c424abb5839e291a66349dafa902be5cba78a78102e45903069f5d257d1a7d  ./extracted/Country_Year_V-Dem_other_CSV_v6.2/What's New.pdf
+3a3501fc2ccd46d5bdc1c3711dce4d5d2a131da6ccf1cab7d414cc9237590c9a  ./extracted/Country_Year_V-Dem_other_CSV_v6/Codebook v6.pdf
+7eaf034cd92f80b8e323af28c595e66c71560a1ee64c4102b84db9d237238eb0  ./extracted/Country_Year_V-Dem_other_CSV_v6/File to report errors.xlsx
+0a45c6c78bf6294ee39e30e9ee70f725993b7e9c402e016bb06315a9fcc3b4aa  ./extracted/Country_Year_V-Dem_other_CSV_v6/How to Cite.pdf
+c0e0e486c964618cf43f1fcaa21e5205b42fee60e2b1c4bdfab8d8349f4afc7b  ./extracted/Country_Year_V-Dem_other_CSV_v6/Project Documentation.pdf
+2d08a4c0408c3e4e0bbb6a3ae19c4e71b9c79fbe27dfc32b1e8981363dad9b17  ./extracted/Country_Year_V-Dem_other_CSV_v6/V-Dem-DS-CY+Others-v6.csv
+9ed7472b2dc5c22e0c9f65a309372825c22477cf17b5082a729b5500a0dcc607  ./extracted/Country_Year_V-Dem_other_CSV_v6/What's New.pdf
+3326b4b2adea6bc0ca8487e5b82e953c8eb0da6bd46c2c5c1b74f755c05f3d78  ./extracted/Country_Year_V-Dem_other_CSV_v7.1/Codebook_v7.1.pdf
+2c305c0b2e7553003d2e1b14fb8a9905dc769373736589c9b58fc8b9d9f9ee2f  ./extracted/Country_Year_V-Dem_other_CSV_v7.1/How to Cite v7.1.pdf
+5708e69c46628860ab996c856c9d1ab2c95cc9690a33ba75892262fcf8a44d68  ./extracted/Country_Year_V-Dem_other_CSV_v7.1/List of Relevant V-Dem Project Documents.pdf
+988d51b33eed8ea5f3002b7ab3777c04015d932c5b54b9b5c75d52220f981d9d  ./extracted/Country_Year_V-Dem_other_CSV_v7.1/V-Dem-DS-CY+Others-v7.1.csv
+be3e63c5368243f20975efab04c076dc262663c18ecb5cedf8bde1d5fb69318a  ./extracted/Country_Year_V-Dem_other_CSV_v7.1/What's new v7.1 and Cautionary Notes.pdf
+78688eb51d7f940ba53c872f5da5486bd74c3c62219c062f130e6c81e21c0900  ./extracted/Country_Year_V-Dem_other_CSV_v7/Codebook_7.pdf
+75839385ea25aeb98ecf03a5b586f6dd2c267c2bab7c3b87ab4a0a86a97edfcb  ./extracted/Country_Year_V-Dem_other_CSV_v7/How to Cite v7.pdf
+f4ad23541d2ea6643117808e9bbf03a250a7a2374d5cd0b2e682446ba983cf57  ./extracted/Country_Year_V-Dem_other_CSV_v7/List of Relevant V-Dem Project Documents.pdf
+e250864568f79fe0133eecadb9b85ed95c853b6720ae354a89a22de19d6ddd25  ./extracted/Country_Year_V-Dem_other_CSV_v7/V-Dem-DS-CY+Others-v7.csv
+1db688555feba1bfcfdb1ab0f57c49ca4be492b43521a5019c172d2577d47147  ./extracted/Country_Year_V-Dem_other_CSV_v7/What's new log and Cautionary Notes.pdf
+de1bc4ebf0e8b9c6993109509f53a60e81ef7cdc74a2ea9928f45637544e1299  ./extracted/V-Dem-CY-Core-v14_csv/V-Dem-CY-Core-v14.csv
+7432e82d854379b4dd8c520df023f92028a739e46b16f47198a479a224dc78e4  ./extracted/V-Dem-CY-Core-v14_csv/cautionary_notes.pdf
+34d273974b293fb6f6eefd9055de4430ddfc4b895b5614015d66bbd8e265f116  ./extracted/V-Dem-CY-Core-v14_csv/codebook.pdf
+8d043d1823b6582c8c5940329bcd4ca6465bd45559d6570e34c5e041fcfb9368  ./extracted/V-Dem-CY-Core-v14_csv/suggested_citation.pdf
+7dcfb973cd11c84534ff2723e0378d3e86c1823bcbb8126b0095a19a62bfcc22  ./extracted/V-Dem-CY-Core-v14_csv/whats_new.pdf
+cddf8f43ad4b453bd0ad24fae713438302a9b7727b45c8e49e3edc6ed01cb7f2  ./extracted/V-Dem-CY-Core-v15_csv/V-Dem-CY-Core-v15.csv
+176ce214693bfc03073fc5ed221cc6240125d15730af1ba402a5f5136fedf3b5  ./extracted/V-Dem-CY-Core-v15_csv/cautionary_notes.pdf
+2cc3da9b641bbca47d75524555c3631bc4585d18d61cbb003061a0aad4863175  ./extracted/V-Dem-CY-Core-v15_csv/codebook.pdf
+1480b2d549d13e589eb3ab5da9ec78cb71353eee0cb0ce80569fdbfd98b78d73  ./extracted/V-Dem-CY-Core-v15_csv/suggested_citation.pdf
+9546c02b8743c3060942240a18e1a5aa71e84ad1635d87d7109ba769b82db37e  ./extracted/V-Dem-CY-Core-v15_csv/whats_new.pdf
+7b1530998e01432b7e16996f8595069b792990a639a2ad282e05397edbfea186  ./extracted/V-Dem-CY-Core_csv_v13/V-Dem-CY-Core-v13.csv
+72bdc220d5ac259ba5cad4eb98882077b696ccd0ced277772c1e2a0ca89fbdf1  ./extracted/V-Dem-CY-Core_csv_v13/cautionary_notes_v13.pdf
+dbbb16ef33c46843ff86728d56a4dde033a1683552dbc4ec700ddf75f9a5976a  ./extracted/V-Dem-CY-Core_csv_v13/codebook_v13.pdf
+99bd809bdb9ded66dd223dd00a0f2d508143afd0f19a1de3da38b40c8ecf9aaa  ./extracted/V-Dem-CY-Core_csv_v13/suggested_citation_v13.pdf
+7d40caaceaf8190a7b0af36f6df7f9077e8ef3c2baac87c76502f8979709ab8b  ./extracted/V-Dem-CY-Core_csv_v13/whats_new_v13.pdf
+439e10781272597d645df1dd44a5434771ec32657d46b6266f2232fce27ece3c  ./extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/V-Dem-CY-Full+Others-v14.csv
+a627e1926f9b5ef646f8f9b1db1e9abb36cc9b622f806b5820e910fd73a21a6e  ./extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/cautionary_notes.pdf
+d1e2436e63d0cf3b26a00271a0243ec50c9f869430628a51246dd775def7ff6a  ./extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/codebook.pdf
+8d043d1823b6582c8c5940329bcd4ca6465bd45559d6570e34c5e041fcfb9368  ./extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/suggested_citation.pdf
+7dcfb973cd11c84534ff2723e0378d3e86c1823bcbb8126b0095a19a62bfcc22  ./extracted/V-Dem-CY-FullOthers-v14_csv_YyKfizl/whats_new.pdf
+27ddb23eb44581406588786216a86a865df96a37ba1ad94ca4da761bc9dc1886  ./extracted/V-Dem-CY-FullOthers-v15_csv/V-Dem-CY-Full+Others-v15.csv
+176ce214693bfc03073fc5ed221cc6240125d15730af1ba402a5f5136fedf3b5  ./extracted/V-Dem-CY-FullOthers-v15_csv/cautionary_notes.pdf
+2cc3da9b641bbca47d75524555c3631bc4585d18d61cbb003061a0aad4863175  ./extracted/V-Dem-CY-FullOthers-v15_csv/codebook.pdf
+1480b2d549d13e589eb3ab5da9ec78cb71353eee0cb0ce80569fdbfd98b78d73  ./extracted/V-Dem-CY-FullOthers-v15_csv/suggested_citation.pdf
+9546c02b8743c3060942240a18e1a5aa71e84ad1635d87d7109ba769b82db37e  ./extracted/V-Dem-CY-FullOthers-v15_csv/whats_new.pdf
+d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994  ./extracted/V-Dem-CY-FullOthers-v16_csv/V-Dem-CY-Full+Others-v16.csv
+5727d82d5f81fb9894ecf37c4ab5c6ebabb5047b96559fe468f3d3fb1a5069c0  ./extracted/V-Dem-CY-FullOthers-v16_csv/cautionary_notes.pdf
+d3c4130e1042b0ab37365658d7444444cdc5847fc8d9491cf5e08d5ffd4ac8d4  ./extracted/V-Dem-CY-FullOthers-v16_csv/codebook.pdf
+eb35e94ce180b5fe742568f7eddc9465e4f41fb0458c764df6055d1069879dcb  ./extracted/V-Dem-CY-FullOthers-v16_csv/suggested_citation.pdf
+b194cf933a8e6fbe09456923cbde6c2a0a42eaaa9631c17505fee794642ce14d  ./extracted/V-Dem-CY-FullOthers-v16_csv/whats_new.pdf
+3b30d515e9d92a901ef886d3c904c5a2c4c1457befb4864bf5c307b2543f3c80  ./extracted/V-Dem-CY-FullOthers_csv_v13/V-Dem-CY-Full+Others-v13.csv
+72bdc220d5ac259ba5cad4eb98882077b696ccd0ced277772c1e2a0ca89fbdf1  ./extracted/V-Dem-CY-FullOthers_csv_v13/cautionary_notes_v13.pdf
+dbbb16ef33c46843ff86728d56a4dde033a1683552dbc4ec700ddf75f9a5976a  ./extracted/V-Dem-CY-FullOthers_csv_v13/codebook_v13.pdf
+99bd809bdb9ded66dd223dd00a0f2d508143afd0f19a1de3da38b40c8ecf9aaa  ./extracted/V-Dem-CY-FullOthers_csv_v13/suggested_citation_v13.pdf
+7d40caaceaf8190a7b0af36f6df7f9077e8ef3c2baac87c76502f8979709ab8b  ./extracted/V-Dem-CY-FullOthers_csv_v13/whats_new_v13.pdf
+254d836b5d452d36d4294c83e9b65a6f98ae07ec1dfe334f22a8b5f82da8c1cf  ./extracted/V-Dem-Coder-Level-Dataset-v14_csv/Coder-Level-Dataset-v14.csv
+a627e1926f9b5ef646f8f9b1db1e9abb36cc9b622f806b5820e910fd73a21a6e  ./extracted/V-Dem-Coder-Level-Dataset-v14_csv/cautionary_notes.pdf
+d1e2436e63d0cf3b26a00271a0243ec50c9f869430628a51246dd775def7ff6a  ./extracted/V-Dem-Coder-Level-Dataset-v14_csv/codebook.pdf
+8d043d1823b6582c8c5940329bcd4ca6465bd45559d6570e34c5e041fcfb9368  ./extracted/V-Dem-Coder-Level-Dataset-v14_csv/suggested_citation.pdf
+7dcfb973cd11c84534ff2723e0378d3e86c1823bcbb8126b0095a19a62bfcc22  ./extracted/V-Dem-Coder-Level-Dataset-v14_csv/whats_new.pdf
+e75541c8ba49faec8341eb2548c3f76735534bebf61f8abcf9d0d587dc148aac  ./extracted/V-Dem-Coder-Level-v15_csv/Coder-Level-Dataset-v15.csv
+176ce214693bfc03073fc5ed221cc6240125d15730af1ba402a5f5136fedf3b5  ./extracted/V-Dem-Coder-Level-v15_csv/cautionary_notes.pdf
+2cc3da9b641bbca47d75524555c3631bc4585d18d61cbb003061a0aad4863175  ./extracted/V-Dem-Coder-Level-v15_csv/codebook.pdf
+1480b2d549d13e589eb3ab5da9ec78cb71353eee0cb0ce80569fdbfd98b78d73  ./extracted/V-Dem-Coder-Level-v15_csv/suggested_citation.pdf
+9546c02b8743c3060942240a18e1a5aa71e84ad1635d87d7109ba769b82db37e  ./extracted/V-Dem-Coder-Level-v15_csv/whats_new.pdf
+a6db175da3f797bb991558d67952b93021c7cfe9ffe38a3c17cb1202e4e2035c  ./extracted/V-Dem-Coder-Level-v16_csv/Coder-Level-Dataset-v16.csv
+5727d82d5f81fb9894ecf37c4ab5c6ebabb5047b96559fe468f3d3fb1a5069c0  ./extracted/V-Dem-Coder-Level-v16_csv/cautionary_notes.pdf
+d3c4130e1042b0ab37365658d7444444cdc5847fc8d9491cf5e08d5ffd4ac8d4  ./extracted/V-Dem-Coder-Level-v16_csv/codebook.pdf
+eb35e94ce180b5fe742568f7eddc9465e4f41fb0458c764df6055d1069879dcb  ./extracted/V-Dem-Coder-Level-v16_csv/suggested_citation.pdf
+b194cf933a8e6fbe09456923cbde6c2a0a42eaaa9631c17505fee794642ce14d  ./extracted/V-Dem-Coder-Level-v16_csv/whats_new.pdf
+98f0705ea0bdb00645229eb245766a76e172eeaa2c49d142b69ec7bb791cd633  ./extracted/V-Dem-coder-level_csv_v13/Coder-Level-Dataset-v13.csv
+72bdc220d5ac259ba5cad4eb98882077b696ccd0ced277772c1e2a0ca89fbdf1  ./extracted/V-Dem-coder-level_csv_v13/cautionary_notes_v13.pdf
+dbbb16ef33c46843ff86728d56a4dde033a1683552dbc4ec700ddf75f9a5976a  ./extracted/V-Dem-coder-level_csv_v13/codebook_v13.pdf
+99bd809bdb9ded66dd223dd00a0f2d508143afd0f19a1de3da38b40c8ecf9aaa  ./extracted/V-Dem-coder-level_csv_v13/suggested_citation_v13.pdf
+7d40caaceaf8190a7b0af36f6df7f9077e8ef3c2baac87c76502f8979709ab8b  ./extracted/V-Dem-coder-level_csv_v13/whats_new_v13.pdf

@@ -71,3 +71,5 @@ This audit pipeline and white paper were directed, executed locally against offi
 ## License & Attribution
 
 Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**, matching V-Dem's ShareAlike obligation. When adapting or redistributing derivative works, attribute both the V-Dem Institute (Coppedge et al., 2026; DOI: `10.23696/vdemds26`) and Ajay Kumar (2026), note modifications, and keep the CC BY-SA 4.0 license.
+
+> Canonical workspace: `/Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo` (iCloud mirror removed; archive checksums in `vdem-archive/SHA256SUMS.txt`).
