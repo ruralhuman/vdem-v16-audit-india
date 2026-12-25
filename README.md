@@ -11,6 +11,8 @@ Open-science replication repository for the methodological audit of the **Variet
 
 * **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.2.0/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf)
 
+- **Coder 77283 Diagnostic Appendix (with plain-English explainer):** [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md)
+
 ## Exact Source Version & Data Handling
 
 To ensure everyone tests against the same version of the underlying records without bloating Git history with multi-hundred-MB archives:

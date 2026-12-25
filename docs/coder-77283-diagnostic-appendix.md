@@ -19,3 +19,14 @@
 ## 4. Discrimination Parameters (`*_beta`) & Concentration
 - **v16 reference values:** `v2juhcind_beta = 0.077`, `v2exrescon_beta = 0.103`, `v2elfrfair_beta = 0.190` (vs. coder `91735` `v2juhcind_beta = 3.185` in `v16`).
 - **Framing:** Keep all commentary strictly at IRT discrimination and effective-weight concentration—no manual or intentional down-weighting claim.
+
+<!-- CODER_77283_EXPLAINER_START -->
+## 5. Plain-English Explainer (For Non-Experts)
+
+> Think of V-Dem's score for India as a group mixtape made from several experts. Coder `77283` is the rater who stayed locked at the basement (`0`) on courts and executive checks for a decade while most peers sat higher. Rather than a secret manual veto, V-Dem's math applies automatic "volume knobs" (`*_beta`) based on model fit—turning `77283` way down (`0.077`) while giving high-discrimination raters like `91735` much more headroom (`3.185`). And because some numbers come from filtered slices or extract-level notes rather than a fresh byte-for-byte reprint, it's a diagnostic clue about how the model behaves, not a verdict on a person.
+
+- **Smoke alarm vs. panel:** A decade-long `0` alongside higher peer ratings flags a persistent outlier, not automatic proof of bad faith or a clean bill of health.
+- **Volume knobs, not a gag order (`*_beta`):** IRT discrimination adjusts effective weight automatically during model fitting rather than acting as a manual editor's mute button.
+- **Confidence ≠ accuracy (`*_conf`):** High self-reported certainty (~`0.884`) measures conviction, not agreement with peers or latent truth.
+- **Receipt stub vs. full ledger:** Filtered slice counts (such as `v15`'s `55`-row summary slice vs. `v16`'s `259` rows) need explicit scope labels before they are read as full-panel totals.
+<!-- CODER_77283_EXPLAINER_END -->
