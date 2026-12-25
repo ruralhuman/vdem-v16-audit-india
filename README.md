@@ -50,6 +50,21 @@ Open-science replication repository for the methodological audit of the **Variet
 │   ├── vdem_2025_top15_populous.csv              # Top-15 populous countries export
 │   └── layer_c_other_check.csv                   # Legacy archive delimiter & schema check
 └── images/
+    ├── README.md                                   # Descriptions & provenance for all figures/explainers
+    ├── wp1_flaw_01.png                             # White Paper I flaw explainer 1
+    ├── wp1_flaw_02.png                             # White Paper I flaw explainer 2
+    ├── wp1_flaw_03.png                             # White Paper I flaw explainer 3
+    ├── wp1_flaw_04.png                             # White Paper I flaw explainer 4
+    ├── wp1_flaw_05.png                             # White Paper I flaw explainer 5
+    ├── wp1_flaw_06.png                             # White Paper I flaw explainer 6
+    ├── wp1_flaw_07.png                             # White Paper I flaw explainer 7
+    ├── wp1_flaw_08.png                             # White Paper I flaw explainer 8
+    ├── wp1_flaw_09.png                             # White Paper I flaw explainer 9
+    ├── wp1_flaw_10.png                             # White Paper I flaw explainer 10
+    ├── wp1_flaw_11.png                             # White Paper I flaw explainer 11
+    ├── wp1_flaw_12.png                             # White Paper I flaw explainer 12
+    ├── wp1_flaw_13.png                             # White Paper I flaw explainer 13
+    ├── wp1_flaw_14.png                             # White Paper I flaw explainer 14
     ├── wp1_fig1_india_vdem_vs_wgi_coder_deficits.png
     ├── wp1_fig2_partial_residuals_pop_gdp.png
     ├── wp1_fig3_ranks_85_120_hpd_overlap.png
@@ -58,7 +73,8 @@ Open-science replication repository for the methodological audit of the **Variet
     ├── wp1_fig6_multiplicative_drag_and_nr.png
     ├── wp2_fig1_india_country_year_drift.png
     ├── wp2_fig2_india_component_decomp.png
-    └── wp2_fig3_india_coder_spread.png
+    ├── wp2_fig3_india_coder_spread.png
+    └── wp2_flaws_six_panel_20261224.jpeg           # White Paper II six-panel infographic
 ```
 
 > Private local run logs and raw V-Dem archive bundles (`vdem-archive/`) are excluded from Git tracking.
