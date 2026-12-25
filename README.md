@@ -127,7 +127,7 @@ This audit pipeline and white papers were directed, executed locally against off
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-24},
-  url         = {https://github.com/ruralhuman/vdem-v16-audit-india},
+  url         = {https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/},
   note        = {Second White Paper; companion to White Paper I; licensed under CC BY-SA 4.0}
 }
 ```
