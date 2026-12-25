@@ -437,3 +437,7 @@ For detailed non-expert walkthroughs and inline embeds of the WP1 and WP2 quanti
 - **Slice tiers:** `inventory_manifest_clean.csv` classifies each file into `cy_full_others`, `cy_core`, `cy_other`, or `coder_level`.
 - **Deduplication:** Exact SHA-256 duplicates (such as `Coder-Level-Dataset-v11.1.csv` matching `v11.csv`) are flagged with `is_duplicate=True` and excluded from `baseline_eligible` summaries.
 <!-- VDEM_BASELINE_POLICY_END -->
+
+<!-- VDEM_ERRATA_2025_V2MECENEFM_START -->
+> **Errata (2025 `v2mecenefm` unit & phrasing):** In `india_coder_level_2012_2025.csv`, 2025 `v2mecenefm` contains **16 non-null country-date rows** (`4` each at `0.0, 1.0, 2.0, 3.0`) across **8 unique coders** (paired `YYYY-01-01` / `YYYY-12-31` rows). WP1's `n=8` (`2-2-2-2`) reflects unique coders rather than raw rows, and "zero consensus" is best read as high/uniform dispersion across `0–3` rather than zero statistical information.
+<!-- VDEM_ERRATA_2025_V2MECENEFM_END -->
