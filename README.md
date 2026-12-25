@@ -56,6 +56,8 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 
 ## Figure Explainers
 
+Companion Markdown source: [`docs/figure-explainers.md`](./docs/figure-explainers.md) | Release PDF: `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`.
+
 Detailed, non-expert walkthroughs for every quantitative figure from White Paper I (V-Dem v16 single-release audit) and White Paper II (V-Dem v5–v16 longitudinal audit). Each entry embeds the figure inline, translates the variable codes and statistical axes into plain language, explains how the visual patterns fit together, and flags the limits of what the chart can prove.
 
 ### WP1 Fig 1 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
@@ -151,11 +153,19 @@ This long-horizon line chart tracks **inter-coder disagreement** (`Mean Std Dev`
 ```text
 .
 ├── README.md                                     # Project overview, setup, and licensing
+├── CITATION.cff                                  # Citation metadata manifest
 ├── PromptGuide.md                                # Gated 6-prompt cross-model replication guide
 ├── requirements.txt                              # Python package dependencies
 ├── SHA256SUMS.txt                                # Release artifact checksum manifest
+├── releases/
+│   ├── RELEASE_SHA256SUMS.txt                    # Release PDF checksum manifest
+│   ├── VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf
+│   ├── VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf
+│   └── VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf
 ├── docs/
 │   ├── cross-version-india-audit.md              # Cross-version v5-v16 longitudinal audit report
+│   ├── figure-explainers.md                      # Companion Markdown figure explainers
+│   ├── NOTES.md                                  # Workspace & build notes
 │   └── cross_version_outputs/
 │       ├── archive_full_inventory.csv            # 36-CSV archive inventory
 │       ├── header_inventory.csv                  # 37-release header & column audit
