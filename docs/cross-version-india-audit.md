@@ -92,4 +92,4 @@ Comparing `v16` against the earliest available archive release for each overlapp
   - `v16` (`2025`): 6,434 rows, 40 unique coders (12.93/yr)
   - **Reliability (`*_conf`)**: Populated across `v9–v16` (`v2csprtcpt_conf;v2juhcind_conf;v2mecenefm_conf;v2psoppaut_conf`, 4 focus indicators). `v11` and `v11.1` share an identical SHA-256 hash.
 - **Layer C (`Other` Schemas)**: Inventoried in `outputs/layer_c_other_check.csv`; flag `V-Dem-DS-CY+Others-v6.csv` for manual schema inspection.
-- **Figures**: `images/fig1_india_country_year_drift.png`, `images/fig2_india_component_decomp.png`, and `images/fig3_india_coder_spread.png` generated and verified.
+- **Figures**: `images/wp2_fig1_india_country_year_drift.png`, `images/wp2_fig2_india_component_decomp.png`, and `images/wp2_fig3_india_coder_spread.png` generated and verified.
