@@ -48,11 +48,11 @@ Open-science replication repository for the methodological audit of the **Variet
 │   ├── vdem_2025_top15_populous.csv              # Top-15 populous countries export
 │   └── layer_c_other_check.csv                   # Legacy archive delimiter & schema check
 └── images/
-    ├── wp1_fig1_india_vdem_vs_wgi_coder_deficits.jpg
-    ├── wp1_fig2_partial_residuals_pop_gdp.jpg
-    ├── wp1_fig3_ranks_85_120_hpd_overlap.jpg
+    ├── wp1_fig1_india_vdem_vs_wgi_coder_deficits.png
+    ├── wp1_fig2_partial_residuals_pop_gdp.png
+    ├── wp1_fig3_ranks_85_120_hpd_overlap.png
     ├── wp1_fig4_bridge_vs_india_only_coders.png
-    ├── wp1_fig5_attrition_bias_and_polarization.jpg
+    ├── wp1_fig5_attrition_bias_and_polarization.png
     ├── wp1_fig6_multiplicative_drag_and_nr.png
     ├── wp2_fig1_india_country_year_drift.png
     ├── wp2_fig2_india_component_decomp.png
