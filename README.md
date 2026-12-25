@@ -83,6 +83,15 @@ Open-science replication repository for the methodological audit of the **Variet
 
 | Figure | Paper | Summary |
 | :--- | :--- | :--- |
+| ![WP1 Fig 1](images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png) | WP1 | India V-Dem scores vs. WGI alongside coder-deficit indicators |
+| ![WP1 Fig 2](images/wp1_fig2_partial_residuals_pop_gdp.png) | WP1 | Partial residuals controlling for population and GDP |
+| ![WP1 Fig 3](images/wp1_fig3_ranks_85_120_hpd_overlap.png) | WP1 | Rank comparison across 85–120 with 68% HPD uncertainty overlap |
+| ![WP1 Fig 4](images/wp1_fig4_bridge_vs_india_only_coders.png) | WP1 | Bridge coders vs. India-only coders comparison |
+| ![WP1 Fig 5](images/wp1_fig5_attrition_bias_and_polarization.png) | WP1 | Coder attrition bias and polarization diagnostics |
+| ![WP1 Fig 6](images/wp1_fig6_multiplicative_drag_and_nr.png) | WP1 | Multiplicative aggregation drag and coder-count (`nr`) context |
+| ![WP2 Fig 1](images/wp2_fig1_india_country_year_drift.png) | WP2 | Cross-version retroactive drift for India country-year series |
+| ![WP2 Fig 2](images/wp2_fig2_india_component_decomp.png) | WP2 | Sub-component decomposition of major release transitions |
+| ![WP2 Fig 3](images/wp2_fig3_india_coder_spread.png) | WP2 | Cross-version coder-level dispersion for India |
 | ![WP1 Flaw 01](images/wp1_flaw_01.png) | WP1 | Explainer card for Flaw 1 |
 | ![WP1 Flaw 02](images/wp1_flaw_02.png) | WP1 | Explainer card for Flaw 2 |
 | ![WP1 Flaw 03](images/wp1_flaw_03.png) | WP1 | Explainer card for Flaw 3 |
@@ -97,16 +106,7 @@ Open-science replication repository for the methodological audit of the **Variet
 | ![WP1 Flaw 12](images/wp1_flaw_12.png) | WP1 | Explainer card for Flaw 12 |
 | ![WP1 Flaw 13](images/wp1_flaw_13.png) | WP1 | Explainer card for Flaw 13 |
 | ![WP1 Flaw 14](images/wp1_flaw_14.png) | WP1 | Explainer card for Flaw 14 |
-| ![WP1 Fig 1](images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png) | WP1 | India V-Dem scores vs. WGI alongside coder-deficit indicators |
-| ![WP1 Fig 2](images/wp1_fig2_partial_residuals_pop_gdp.png) | WP1 | Partial residuals controlling for population and GDP |
-| ![WP1 Fig 3](images/wp1_fig3_ranks_85_120_hpd_overlap.png) | WP1 | Rank comparison across 85–120 with 68% HPD uncertainty overlap |
-| ![WP1 Fig 4](images/wp1_fig4_bridge_vs_india_only_coders.png) | WP1 | Bridge coders vs. India-only coders comparison |
-| ![WP1 Fig 5](images/wp1_fig5_attrition_bias_and_polarization.png) | WP1 | Coder attrition bias and polarization diagnostics |
-| ![WP1 Fig 6](images/wp1_fig6_multiplicative_drag_and_nr.png) | WP1 | Multiplicative aggregation drag and coder-count (`nr`) context |
-| ![WP2 Fig 1](images/wp2_fig1_india_country_year_drift.png) | WP2 | Cross-version retroactive drift for India country-year series |
-| ![WP2 Fig 2](images/wp2_fig2_india_component_decomp.png) | WP2 | Sub-component decomposition of major release transitions |
-| ![WP2 Fig 3](images/wp2_fig3_india_coder_spread.png) | WP2 | Cross-version coder-level dispersion for India |
-| ![WP2 Six-Panel Infographic](images/wp2_flaws_six_panel_20261224.jpeg) | WP2 | Six-panel infographic summarizing WP2 longitudinal patterns |
+| ![WP2 Appendix Six-Panel Infographic](images/wp2_flaws_six_panel_20261224.jpeg) | WP2 (Appendix A) | Six-panel infographic summarizing WP2 longitudinal patterns |
 
 ## Exact Source Version & Data Handling
 
