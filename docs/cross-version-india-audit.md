@@ -4,10 +4,11 @@
 **Unit of analysis:** India (`v2x_polyarchy` and its five constituent sub-components)
 **Replication script:** `scripts/audit_vdem_cross_version_india.py`
 **Date:** 2026-12-24
+**Companion article:** [When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)](https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/)
 
 ## 1. Archive & Schema Inventory
 
-Eleven historical Country-Year CSVs (`v5`–`v15`) were extracted from official V-Dem archive bundles into `vdem-archive/extracted/` and paired with the local `V-Dem-CY-Full+Others-v16.csv` baseline. Every archive contained all seven target columns (`country_name`, `year`, `v2x_polyarchy`, `v2x_libdem`, `v2x_partipdem`, `v2x_delibdem`, `v2x_egaldem`) with zero missing core columns.
+Historical Country-Year CSVs (`v5`–`v15`, within the 36-CSV / 37-release cross-version inventory) were extracted from official V-Dem archive bundles into `vdem-archive/extracted/` and paired with the local `V-Dem-CY-Full+Others-v16.csv` baseline. Every archive contained all seven target columns (`country_name`, `year`, `v2x_polyarchy`, `v2x_libdem`, `v2x_partipdem`, `v2x_delibdem`, `v2x_egaldem`) with zero missing core columns.
 
 * **Archive naming quirk noted:** `Country-Year_V-Dem_CSV_4.zip` extracts `V-Dem-DS-CY-v5.csv` (278.8 MB).
 
@@ -93,3 +94,8 @@ Comparing `v16` against the earliest available archive release for each overlapp
   - **Reliability (`*_conf`)**: Populated across `v9–v16` (`v2csprtcpt_conf;v2juhcind_conf;v2mecenefm_conf;v2psoppaut_conf`, 4 focus indicators). `v11` and `v11.1` share an identical SHA-256 hash.
 - **Layer C (`Other` Schemas)**: Inventoried in `outputs/layer_c_other_check.csv`; flag `V-Dem-DS-CY+Others-v6.csv` for manual schema inspection.
 - **Figures**: `images/wp2_fig1_india_country_year_drift.png`, `images/wp2_fig2_india_component_decomp.png`, and `images/wp2_fig3_india_coder_spread.png` generated and verified.
+
+### Coverage & Schema Note: `outputs/india_coder_level_indicator_spread.csv`
+* **Observed span:** 7,529 rows from `1789` to `2025` (`year`), including 198 rows in `1789–1799` (134 non-null cells in the 1780s; 1,340 in the 1790s).
+* **1789–1799 slice:** Restricted to 2 indicators (`v2csprtcpt`, `v2psoppaut`) across 9 releases (`v9.0`–`v16.0`, including `v11.1`), with 11 rows per `(indicator, version)` pair.
+* **Decade plateaus:** Flat counts reflect fixed indicator-by-release grids (180 rows/decade in `1790–1890`; 390 in `1930–1990`) before expanding in `2000–2019` (555 in 2000s; 715 in 2010s).

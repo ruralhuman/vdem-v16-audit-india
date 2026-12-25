@@ -7,6 +7,8 @@ Open-science replication repository for the methodological audit of the **Variet
 
 * **Companion Article:** [India Ranked #106? Why V-Dem's Democracy Score Fails Basic Measurement Science](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/) (*mutursprache.de*, ISSN `3056-6541`)
 
+* **White Paper II Article:** [When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)](https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/) (*mutursprache.de*, ISSN `3056-6541`)
+
 * **Published White Paper I (57-page PDF):** `VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf` (host/release separately or via GitHub Releases if large)
 
 * **Second White Paper (v5–v16 Longitudinal Audit, Dec 2026):** *When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)* — audits 36 official V-Dem CSV archives (~23.9 GB) across Layers A–C (unidirectional retroactive downward drift, sub-component decomposition, `v9–v16` coder-level churn and `*_conf` reliability, and legacy archive/schema quirks), with a public-explainer companion appendix (`Appendix A`).
@@ -38,7 +40,7 @@ Open-science replication repository for the methodological audit of the **Variet
 ├── outputs/
 │   ├── india_coder_level_v9_v16_summary.csv      # v9-v16 coder panel & *_conf summary
 │   ├── india_coder_level_yearly_counts.csv       # Yearly India coder-date counts
-│   ├── india_coder_level_indicator_spread.csv    # 1789-2025 inter-coder dispersion
+│   ├── india_coder_level_indicator_spread.csv    # 1789-2025 spread (1789-1799: 2 indicators, v9-v16)
 │   ├── india_coder_level_2012_2025.csv           # v16 modern India coder-level extract
 │   ├── india_2010_2025_audit.csv                 # 2010-2025 India trajectory audit
 │   ├── india_2010_2025_benchmarks.csv            # External benchmark comparisons
@@ -73,7 +75,7 @@ To ensure everyone tests against the same version of the underlying records with
 
 4. **Longitudinal Archive (`v5–v16`, Second White Paper):** 36 official CSV files (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level slices maintained outside Git tracking (`vdem-archive/`).
 
-5. **Checksum Pinning & Schema Notes:** After downloading from V-Dem, verify byte-for-byte parity against `SHA256SUMS.txt` and `vdem-archive/SHA256SUMS.txt` (excluding macOS `.DS_Store` and `._*` files). Note that `v11` and `v11.1` India coder-level slices share an identical SHA-256 hash, `Country-Year_V-Dem_CSV_4.zip` unpacks `v5`, and `V-Dem-DS-CY+Others-v6.csv` uses semicolon delimiters (`sep=";"`).
+5. **Checksum Pinning & Schema Notes:** After downloading from V-Dem, verify byte-for-byte parity against `SHA256SUMS.txt` and `vdem-archive/SHA256SUMS.txt` (excluding macOS `.DS_Store` and `._*` files). Note that `v11` and `v11.1` India coder-level slices share an identical SHA-256 hash, `Country-Year_V-Dem_CSV_4.zip` unpacks `v5`, and `V-Dem-DS-CY+Others-v6.csv` uses semicolon delimiters (`sep=";"`). `outputs/india_coder_level_indicator_spread.csv` spans `1789–2025` (7,529 rows), with `1789–1799` restricted to `v2csprtcpt` and `v2psoppaut` across `v9.0–v16.0` (11 rows per pair) so flat decade counts are not misread as archive corruption.
 
 ## Quick Start
 

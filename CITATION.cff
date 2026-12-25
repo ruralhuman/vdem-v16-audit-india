@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "If you use this audit repository, scripts, or prompt guide, please cite it as below."
 type: software
 title: "V-Dem v16 Cross-Model Methodological Audit (India Stress Test)"
-version: "1.0.0"
-date-released: "2026-12-23"
+version: "1.1.0"
+date-released: "2026-12-24"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"
-url: "https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/"
+url: "https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/"
 abstract: "Open-science methodological audit scripts, cross-model LLM replication prompt guide, and derived summary tables for the Varieties of Democracy (V-Dem) v16 dataset using India (country_id = 39) as a stress test."
 authors:
   - family-names: "Kumar"
@@ -18,6 +18,14 @@ identifiers:
     value: "ISSN 3056-6541"
     description: "mutursprache publication ISSN"
 references:
+  - type: report
+    title: "When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)"
+    authors:
+      - family-names: "Kumar"
+        given-names: "Ajay"
+    year: 2026
+    url: "https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/"
+    license: "CC-BY-SA-4.0"
   - type: dataset
     title: "V-Dem [Country-Year/Country-Date/Coder-Level] Dataset v16"
     authors:
