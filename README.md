@@ -5,15 +5,11 @@
 
 Open-science replication repository for the methodological audit of the **Varieties of Democracy (V-Dem) v16** release (March 2026; DOI: `10.23696/vdemds26`), using the **Republic of India (`country_id == 39`, `country_text_id = IND`)** as a stress test and providing a gated prompt workflow for cross-model LLM comparison against **Google Gemini 4 Neon**.
 
-* **Companion Article:** [India Ranked #106? Why V-Dem's Democracy Score Fails Basic Measurement Science](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/) (*mutursprache.de*, ISSN `3056-6541`)
+* **Published White Paper I (v16 Longitudinal Audit, Dec 2026):** [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf)
 
-* **White Paper II Article:** [When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)](https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/) (*mutursprache.de*, ISSN `3056-6541`)
+* **Published White Paper (v5–v16 Longitudinal Audit, Dec 2026):** [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf)
 
-* **Published White Paper I (57-page PDF):** `VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf` (host/release separately or via GitHub Releases if large)
-
-* **Second White Paper (v5–v16 Longitudinal Audit, Dec 2026):** *When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)* — audits 36 official V-Dem CSV archives (~23.9 GB) across Layers A–C (unidirectional retroactive downward drift, sub-component decomposition, `v9–v16` coder-level churn and `*_conf` reliability, and legacy archive/schema quirks), with a public-explainer companion appendix (`Appendix A`).
-
-* **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.2.0) (release `v1.2.0`, checksummed in `RELEASE_SHA256SUMS.txt`) and [`docs/figure-explainers.md`](./docs/figure-explainers.md) — non-expert walkthroughs, caveats, and raw-vs.-IRT notes for all nine WP1/WP2 quantitative figures.
+* **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.2.0/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf)
 
 ## Exact Source Version & Data Handling
 
