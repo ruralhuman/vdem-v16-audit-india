@@ -50,31 +50,31 @@ Open-science replication repository for the methodological audit of the **Variet
 │   ├── vdem_2025_top15_populous.csv              # Top-15 populous countries export
 │   └── layer_c_other_check.csv                   # Legacy archive delimiter & schema check
 └── images/
-    ├── README.md                                   # Descriptions & provenance for all figures/explainers
-    ├── wp1_flaw_01.png                             # White Paper I flaw explainer 1
-    ├── wp1_flaw_02.png                             # White Paper I flaw explainer 2
-    ├── wp1_flaw_03.png                             # White Paper I flaw explainer 3
-    ├── wp1_flaw_04.png                             # White Paper I flaw explainer 4
-    ├── wp1_flaw_05.png                             # White Paper I flaw explainer 5
-    ├── wp1_flaw_06.png                             # White Paper I flaw explainer 6
-    ├── wp1_flaw_07.png                             # White Paper I flaw explainer 7
-    ├── wp1_flaw_08.png                             # White Paper I flaw explainer 8
-    ├── wp1_flaw_09.png                             # White Paper I flaw explainer 9
-    ├── wp1_flaw_10.png                             # White Paper I flaw explainer 10
-    ├── wp1_flaw_11.png                             # White Paper I flaw explainer 11
-    ├── wp1_flaw_12.png                             # White Paper I flaw explainer 12
-    ├── wp1_flaw_13.png                             # White Paper I flaw explainer 13
-    ├── wp1_flaw_14.png                             # White Paper I flaw explainer 14
+    ├── README.md                                 # Descriptions & provenance for all figures
+    ├── wp1_flaw_01.png                           # White Paper I flaw explainer 1
+    ├── wp1_flaw_02.png                           # White Paper I flaw explainer 2
+    ├── wp1_flaw_03.png                           # White Paper I flaw explainer 3
+    ├── wp1_flaw_04.png                           # White Paper I flaw explainer 4
+    ├── wp1_flaw_05.png                           # White Paper I flaw explainer 5
+    ├── wp1_flaw_06.png                           # White Paper I flaw explainer 6
+    ├── wp1_flaw_07.png                           # White Paper I flaw explainer 7
+    ├── wp1_flaw_08.png                           # White Paper I flaw explainer 8
+    ├── wp1_flaw_09.png                           # White Paper I flaw explainer 9
+    ├── wp1_flaw_10.png                           # White Paper I flaw explainer 10
+    ├── wp1_flaw_11.png                           # White Paper I flaw explainer 11
+    ├── wp1_flaw_12.png                           # White Paper I flaw explainer 12
+    ├── wp1_flaw_13.png                           # White Paper I flaw explainer 13
+    ├── wp1_flaw_14.png                           # White Paper I flaw explainer 14
     ├── wp1_fig1_india_vdem_vs_wgi_coder_deficits.png # WP1: V-Dem vs. WGI & coder deficits
-    ├── wp1_fig2_partial_residuals_pop_gdp.png # WP1: Partial residuals (pop & GDP)
-    ├── wp1_fig3_ranks_85_120_hpd_overlap.png # WP1: Ranks 85–120 & 68% HPD overlap
-    ├── wp1_fig4_bridge_vs_india_only_coders.png # WP1: Bridge vs. India-only coders
+    ├── wp1_fig2_partial_residuals_pop_gdp.png    # WP1: Partial residuals (pop & GDP)
+    ├── wp1_fig3_ranks_85_120_hpd_overlap.png     # WP1: Ranks 85-120 & 68% HPD overlap
+    ├── wp1_fig4_bridge_vs_india_only_coders.png  # WP1: Bridge vs. India-only coders
     ├── wp1_fig5_attrition_bias_and_polarization.png # WP1: Attrition bias & polarization
-    ├── wp1_fig6_multiplicative_drag_and_nr.png # WP1: Multiplicative drag & nr context
-    ├── wp2_fig1_india_country_year_drift.png # WP2: Country-year retroactive drift
-    ├── wp2_fig2_india_component_decomp.png # WP2: Sub-component jump decomposition
-    ├── wp2_fig3_india_coder_spread.png # WP2: Coder-level dispersion series
-    └── wp2_flaws_six_panel_20261224.jpeg           # White Paper II six-panel infographic
+    ├── wp1_fig6_multiplicative_drag_and_nr.png   # WP1: Multiplicative drag & nr context
+    ├── wp2_fig1_india_country_year_drift.png     # WP2: Country-year retroactive drift
+    ├── wp2_fig2_india_component_decomp.png       # WP2: Sub-component jump decomposition
+    ├── wp2_fig3_india_coder_spread.png           # WP2: Coder-level dispersion series
+    └── wp2_flaws_six_panel_20261224.jpeg         # White Paper II six-panel infographic
 ```
 
 > Private local run logs and raw V-Dem archive bundles (`vdem-archive/`) are excluded from Git tracking.
