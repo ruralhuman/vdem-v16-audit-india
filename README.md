@@ -438,3 +438,11 @@ For detailed non-expert walkthroughs and inline embeds of the WP1 and WP2 quanti
 | ![WP1 Flaw 13](images/wp1_flaw_13.png) | WP1 | **Retroactive drift:** Later releases revising past years complicates certainty about historical turns. |
 | ![WP1 Flaw 14](images/wp1_flaw_14.png) | WP1 | **Narrative amplification:** Fragile index shifts often harden into unquestioned headlines and briefs. |
 | ![WP2 Appendix Six-Panel Infographic](images/wp2_flaws_six_panel_20261224.jpeg) | WP2 (Appendix A) | Six-panel infographic summarizing WP2 longitudinal patterns |
+
+<!-- VDEM_BASELINE_POLICY_START -->
+## Baseline & Slice Policy
+
+- **Earliest baseline:** `v5` (`V-Dem-DS-CY+Others-v5.csv`) is included alongside `v6–v16` for retroactive drift checks.
+- **Slice tiers:** `inventory_manifest_clean.csv` classifies each file into `cy_full_others`, `cy_core`, `cy_other`, or `coder_level`.
+- **Deduplication:** Exact SHA-256 duplicates (such as `Coder-Level-Dataset-v11.1.csv` matching `v11.csv`) are flagged with `is_duplicate=True` and excluded from `baseline_eligible` summaries.
+<!-- VDEM_BASELINE_POLICY_END -->

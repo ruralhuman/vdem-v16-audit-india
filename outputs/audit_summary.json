@@ -1,0 +1,31 @@
+{
+  "total_members_scanned": 36,
+  "cy_members": 27,
+  "coder_members": 9,
+  "exact_sha256_duplicates": [
+    {
+      "sha256": "060a47b8afef054f9b11af9b90b2c0313e39968690a2c79be3d83fdffeeabc48",
+      "first": "Coder-Level-Dataset-v11.csv::Coder-Level-Dataset-v11.csv",
+      "duplicate": "Coder-Level-Dataset-v11.1.csv::Coder-Level-Dataset-v11.1.csv"
+    }
+  ],
+  "versions_detected": [
+    "v10",
+    "v11",
+    "v11.1",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v5",
+    "v6",
+    "v6.1",
+    "v6.2",
+    "v7",
+    "v7.1",
+    "v8",
+    "v9"
+  ],
+  "note": "Coder *_beta values are IRT discrimination/reliability diagnostics, not proof of intentional bias."
+}
