@@ -56,7 +56,7 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 
 ## WP1 Fig 1 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
 
-![WP1 Fig 1](../images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
+![WP1 Fig 1](/images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
 
 This figure pairs two side-by-side charts to make a single core argument: **V-Dem’s steep downgrade of India does not match other major governance benchmarks (Panel A), and that downgrade happens inside a global system where a large share of countries are rated by very small expert panels (Panel B).**
 
@@ -102,7 +102,7 @@ Panel B zooms out from India to ask a **sample-size / staffing question** across
 
 ## WP1 Fig 2 — Partial Residuals for Population & GDP
 
-![WP1 Fig 2](../images/wp1_fig2_partial_residuals_pop_gdp.png)
+![WP1 Fig 2](/images/wp1_fig2_partial_residuals_pop_gdp.png)
 
 This figure tests whether a country’s **population size** is associated with lower V-Dem scores *after* accounting for how rich the country is (GDP per capita). In plain terms, it asks: **do bigger countries get penalized on V-Dem scores even when you compare them to countries at the same income level?**
 
@@ -137,7 +137,7 @@ Each dot is a country. Both axes use **residuals**—meaning “what is left ove
 
 ## WP1 Fig 3 — League-Table Ranks & 68% HPD Overlap
 
-![WP1 Fig 3](../images/wp1_fig3_ranks_85_120_hpd_overlap.png)
+![WP1 Fig 3](/images/wp1_fig3_ranks_85_120_hpd_overlap.png)
 
 This chart makes a simple point about **false precision**: a single headline rank (like **#106**) looks exact, yet once you plot each country’s uncertainty range, India sits inside a wide statistical tie band.
 
@@ -166,7 +166,7 @@ This chart makes a simple point about **false precision**: a single headline ran
 
 ## WP1 Fig 4 — Bridge vs. India-Only Coders
 
-![WP1 Fig 4](../images/wp1_fig4_bridge_vs_india_only_coders.png)
+![WP1 Fig 4](/images/wp1_fig4_bridge_vs_india_only_coders.png)
 
 This figure compares two groups of V-Dem experts who rated India on five core indicators: **Cross-Country Bridge Coders (South Asia)** (blue-slate bars, experts who also score neighboring countries to anchor scales) versus **India-Only Coders (Uncalibrated)** (red-rust bars, experts focused only on India). The central takeaway is that **who is on the panel—and how long they have been rating—strongly shapes both the level of India's scores and how sharply they appear to fall**.
 
@@ -201,7 +201,7 @@ Panel B tracks **average change among coders present across the window** (bars l
 
 ## WP1 Fig 5 — Selective Attrition Bias & Rating Polarization
 
-![WP1 Fig 5](../images/wp1_fig5_attrition_bias_and_polarization.png)
+![WP1 Fig 5](/images/wp1_fig5_attrition_bias_and_polarization.png)
 
 This figure pairs two diagnostics about the experts who rate India in V-Dem: **who left the panel over the last decade** (Panel A) and **how sharply the remaining experts disagree with one another** (Panel B).
 
@@ -232,7 +232,7 @@ Panel B shows **100% stacked bars** of how active India coders split across the 
 
 ## WP1 Fig 6 — Multiplicative Drag & Coder Attrition
 
-![WP1 Fig 6](../images/wp1_fig6_multiplicative_drag_and_nr.png)
+![WP1 Fig 6](/images/wp1_fig6_multiplicative_drag_and_nr.png)
 
 This figure connects **how V-Dem combines scores** (Panel A) to **how many experts are actually left doing the rating** (Panel B) for India from 2010 to 2025.
 
@@ -259,7 +259,7 @@ This figure connects **how V-Dem combines scores** (Panel A) to **how many exper
 
 ## WP2 Fig 1 — Country-Year Retroactive Drift (2000–2025)
 
-![WP2 Fig 1](../images/wp2_fig1_india_country_year_drift.png)
+![WP2 Fig 1](/images/wp2_fig1_india_country_year_drift.png)
 
 This chart shows **retroactive revision drift**—how much V-Dem’s latest release (`v16`) changed India’s past electoral democracy scores (`v2x_polyarchy`) compared to earlier releases.
 
@@ -280,7 +280,7 @@ This chart shows **retroactive revision drift**—how much V-Dem’s latest rele
 
 ## WP2 Fig 2 — Mean Sub-Component Delta Across Transition Checks
 
-![WP2 Fig 2](../images/wp2_fig2_india_component_decomp.png)
+![WP2 Fig 2](/images/wp2_fig2_india_component_decomp.png)
 
 This bar chart breaks down **which parts of V-Dem’s electoral-democracy score shifted** across the audited release transitions, with negative bars extending left from $0.00$.
 
@@ -296,7 +296,7 @@ This bar chart breaks down **which parts of V-Dem’s electoral-democracy score 
 
 ## WP2 Fig 3 — Inter-Coder Dispersion Over Time
 
-![WP2 Fig 3](../images/wp2_fig3_india_coder_spread.png)
+![WP2 Fig 3](/images/wp2_fig3_india_coder_spread.png)
 
 This line chart tracks **coder disagreement over time** (`Mean Std Dev`) for India across four focus indicators from roughly `1789` to `2025`: `v2csprtcpt` (blue, civil society participation), `v2juhcind` (orange, High Court independence), `v2mecenefm` (green, media censorship effort), and `v2psoppaut` (red, party/opposition autonomy).
 
