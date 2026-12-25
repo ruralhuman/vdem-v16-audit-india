@@ -5,13 +5,15 @@
 
 Open-science replication repository for the methodological audit of the **Varieties of Democracy (V-Dem) v16** release (March 2026; DOI: `10.23696/vdemds26`), using the **Republic of India (`country_id == 39`, `country_text_id = IND`)** as a stress test and providing a gated prompt workflow for cross-model LLM comparison against **Google Gemini 4 Neon**.
 
-* **Published White Paper I (v16 Longitudinal Audit, Dec 2026):** [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf)
+* **Published White Paper I (v16 Single-Release Audit, Dec 2026):** [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf)
 
-* **Published White Paper (v5–v16 Longitudinal Audit, Dec 2026):** [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf)
+* **Published White Paper II (v5–v16 Longitudinal Audit, Dec 2026):** [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf)
 
 * **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.2.0/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf)
 
 - **Coder 77283 Diagnostic Appendix (with plain-English explainer):** [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md)
+
+* **Release-tag note:** PDF binaries are attached to `v1.1.0` and `v1.2.0`; if you push `v1.2.1-reconciled`, treat it as a code, errata, and appendix freeze rather than a new PDF build.
 
 ## Exact Source Version & Data Handling
 
@@ -73,6 +75,9 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   └── VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf
 ├── docs/
 │   ├── coder-77283-diagnostic-appendix.md        # Reconciled Coder 77283 appendix
+│   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
+│   ├── cross_model_checks/
+│   │   └── grok/                                 # Secondary Grok cross-check CSVs & note
 │   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
 │   ├── cross-version-india-audit.md              # Cross-version v5-v16 longitudinal audit report
 │   ├── figure-explainers.md                      # Companion Markdown figure explainers
