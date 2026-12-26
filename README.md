@@ -618,7 +618,7 @@ This audit pipeline and white papers were directed, executed locally against off
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-26},
-  url         = {https://github.com/ruralhuman/vdem-v16-audit-india},
+  url         = {https://mutursprache.de/2026/from-academic-index-to-advocacy-megaphone-completing-the-v-dem-audit-trilogy-across-179-polities-and-ten-democracy-reports/},
   note        = {Open-Science Audit White Paper III; completes the V-Dem Audit Trilogy alongside White Papers I and II; licensed under CC BY-SA 4.0}
 }
 ```
