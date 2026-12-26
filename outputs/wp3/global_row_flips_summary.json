@@ -1,0 +1,23 @@
+{
+  "india_first_post2013_ea_year_by_vintage": {
+    "v8": null,
+    "v9": null,
+    "v10": null,
+    "v11": 2019,
+    "v12": 2019,
+    "v13": 2017,
+    "v14": 2017,
+    "v15": 2017,
+    "v16": 2017
+  },
+  "total_country_years_checked_2000_2023": 4278,
+  "total_tier_flips": 354,
+  "pct_cy_tier_flipped": 8.27,
+  "tier_downgrades": 191,
+  "tier_upgrades": 163,
+  "binary_dem_aut_flips_total": 187,
+  "binary_dem_to_aut_flips": 117,
+  "binary_aut_to_dem_flips": 70,
+  "unique_countries_with_any_flip": 82,
+  "unique_countries_with_binary_flip": 49
+}

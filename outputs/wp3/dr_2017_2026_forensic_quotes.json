@@ -1,0 +1,415 @@
+{
+  "2017": {
+    "disclaimer_quote": "",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 519,
+      "corrupted_sd_pages": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "ldi_71_text_hits": 0,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 44,
+          "line": "India 70 0.488 0.063 73 0.648 0.071 76 0.718 0.059 118 0.508 0.095 62 0.554 0.059 76 0.760 0.100"
+        },
+        {
+          "page": 46,
+          "line": "India 73 0.648 0.071 98 0.776 0.085 67 0.764 0.091 75 0.799 0.065"
+        },
+        {
+          "page": 48,
+          "line": "India 76 0.718 0.059 121 0.614 0.108 80 0.749 0.112 49 0.812 0.086"
+        },
+        {
+          "page": 51,
+          "line": "India 118 0.508 0.095 96 0.647 0.164 144 0.316 0.136 106 0.598 0.185"
+        },
+        {
+          "page": 52,
+          "line": "India 62 0.554 0.059 90 0.749 0.133 169 0 108 0.558 0.110 18 0.966 0.044"
+        },
+        {
+          "page": 54,
+          "line": "India 76 0.760 0.100 30 2.343 0.276 63 3.233 0.463 81 2.552 0.607 71 3.056 0.650 118 2.392 0.503"
+        }
+      ]
+    }
+  },
+  "2018": {
+    "disclaimer_quote": "The views and opinions expressed in this report are those of the authors and do not necessarily reflect an official position of the V-Dem project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 533,
+      "corrupted_sd_pages": [
+        72,
+        73,
+        76,
+        77,
+        80,
+        81,
+        84,
+        85,
+        88,
+        89,
+        92,
+        93
+      ],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [
+        {
+          "page": 70,
+          "snippet": "nt: A new Global Index, 1900-2012.\u201d World Development 94: 321-335 The Constitution of India 2017, \u00a7 124A. The Guardian. 2017. \u201cRomania\u2019s Corruption Fight is a Smokescreen to Weaken its Democracy"
+        }
+      ],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 56,
+          "line": "India -0.85 Greece 0.57"
+        },
+        {
+          "page": 72,
+          "line": "India 81 0.429 0.05 \uf0ab 82 0.571 0.07 \uf0ab 78 0.722 0.06 110 0.561 0.08 82 0.545 0.07 128 0.494 0.15 \uf0ab"
+        },
+        {
+          "page": 76,
+          "line": "India 82 0.571 0.07 \uf0ab 106 0.725 0.10 77 0.698 0.11 123 0.639 0.09 \uf0ab"
+        },
+        {
+          "page": 80,
+          "line": "India 78 0.722 0.06 122 0.614 0.10 78 0.715 0.11 74 0.749 0.10"
+        },
+        {
+          "page": 85,
+          "line": "India 110 0.561 0.08 77 0.732 0.13 132 0.375 0.16 107 0.593 0.19"
+        },
+        {
+          "page": 88,
+          "line": "India 82 0.545 0.07 122 0.638 0.17 177 0.000 0.00 83 0.779 0.079 16 0.980 0.020"
+        },
+        {
+          "page": 93,
+          "line": "India 128 0.494 0.15 \uf0ab 128 1.323 0.27 \uf0ab 59 3.225 0.37 134 1.713 0.45 \uf0ab 95 2.610 0.64 \uf0ab 157 1.227 0.45 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2019": {
+    "disclaimer_quote": "net/en/v-dem-institute/funders The views and opinions expressed in this report are those of the authors and do not necessarily reflect an official position of the V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [
+      "https://twitter.com/DanielleMuscato/status/1061506848111673344",
+      "https://www.vox.com/"
+    ],
+    "defects": {
+      "corrupted_sd_bug_rows": 993,
+      "corrupted_sd_pages": [
+        54,
+        55,
+        58,
+        59,
+        62,
+        63,
+        66,
+        67,
+        70,
+        71,
+        74,
+        75
+      ],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 54,
+          "line": "India 85 0.417 0.051 \uf0ab 87 0.557 0.066 \uf0ab 70 0.734 0.078  118 0.530 0.094  84 0.551 0.073  102 0.640 0.603 \uf0ab"
+        },
+        {
+          "page": 58,
+          "line": "India 88 0.557 0.066 \uf0ab 114 0.703 0.618  69 0.742 0.629  115 0.675 0.601 \uf0ab"
+        },
+        {
+          "page": 62,
+          "line": "India 70 0.734 0.078  100 0.718 0.605  88 0.669 0.638  66 0.759 0.645"
+        },
+        {
+          "page": 67,
+          "line": "India 118 0.530 0.094  71 0.739 0.707  145 0.322 0.642  80 0.698 0.689"
+        },
+        {
+          "page": 70,
+          "line": "India 84 0.551 0.073  114 0.668 0.701  156 0.000 0 105 0.686 0.101  28 0.963 0.046"
+        },
+        {
+          "page": 71,
+          "line": "India 84 0.551 0.073  114 0.668 0.701  156 0.000 0 105 0.686 0.101  28 0.963 0.046"
+        },
+        {
+          "page": 75,
+          "line": "India 102 0.640 0.603 \uf0ab 114 1.454 0.200 \uf0ab 33 3.534 0.319  113 2.059 0.437 \uf0ab 92 2.663 0.548 \uf0ab 105 2.723 0.380 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2020": {
+    "disclaimer_quote": "The views and opinions expressed in this report are those of the authors and do not necessarily reflect an official position of the V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 0,
+      "corrupted_sd_pages": [],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [
+        {
+          "page": 6,
+          "snippet": "c traits \u2013 accelerates in the world: \u2022 For the first time since 2001, autocracies are in the majority: 92 countries \u2013 home to 54% of the global population. \u2022 Almost 35% of the world\u2019s populat"
+        },
+        {
+          "page": 13,
+          "snippet": "ail. First Time Since 2001: A Majority of Countries are Autocracies \u2022 Autocracies are in the majority for the first time since 2001: 92 countries that are home to 54% of the global population"
+        }
+      ],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": []
+    }
+  },
+  "2021": {
+    "disclaimer_quote": "The views and opinions expressed in this report are those of the authors and do not necessarily reflect an official position of the V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [
+      "https://twitter.com/vdeminstitute",
+      "https://www.facebook.com/vdeminstitute/",
+      "https://www.opendemocracy.net/en/openindia/india-turning-colonial-era-laws-silence-journalists/",
+      "https://www.youtube.com/user/VDemProject"
+    ],
+    "defects": {
+      "corrupted_sd_bug_rows": 151,
+      "corrupted_sd_pages": [
+        34,
+        35
+      ],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [
+        {
+          "page": 16,
+          "snippet": "them; for a further eleven countries the index value would be between 0.005% and 0.01% greater (United Arab Emirates; Burma/Myanmar; Luxembourg; Croatia; United Kingd"
+        },
+        {
+          "page": 16,
+          "snippet": "opia; Burkina Faso). For all other countries, the difference is below 0.005%. 33 https://www.bbc.com/news/world-asia-52275993 34 https://www.reuters.com/article/us-bu"
+        }
+      ],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 35,
+          "line": "India 97 0.34 0.042 \uf0ab 101 0.45 0.055 \uf0ab 88 0.69 0.068 \uf0ab 124 0.48 0.088 91 0.54 0.06 126 0.51 0.628 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2022": {
+    "disclaimer_quote": "The views and opinions expressed in this report are those of the authors and do not necessarily reflect an official position of the V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 0,
+      "corrupted_sd_pages": [],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": []
+    }
+  },
+  "2023": {
+    "disclaimer_quote": "net/about/funders The Democracy Report is a signature publication of the V-Dem Institute and the views and opinions expressed herein do not reflect an official position of the larger V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 154,
+      "corrupted_sd_pages": [
+        44,
+        45
+      ],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 45,
+          "line": "India 97 0.31 0.039 \uf0ab 108 0.4 0.052 \uf0ab 90 0.69 0.066 123 0.48 0.093 73 0.57 0.054 95 0.64 0.626 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2024": {
+    "disclaimer_quote": "net/about/funders/ The Democracy Report is a signature publication of the V-Dem Institute and the views and opinions expressed herein do not reflect an official position of the larger V-Dem Project or the V-Dem Steering Committee.",
+    "activist_urls_sample": [
+      "https://www.justsecurity.org/85699/backsliding-georgias-crackdown-on-civil-society-may-be-just-a-start/",
+      "https://www.opendemocracy.net/en/openindia/india-turning-colonial-era-laws-silence-journalists/"
+    ],
+    "defects": {
+      "corrupted_sd_bug_rows": 0,
+      "corrupted_sd_pages": [],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [
+        {
+          "page": 25,
+          "snippet": "ics.18 The BJP government undermined the constitution\u2019s commitment to secularism by amending the Unlawful Activities (Prevention) Act (UAPA) in 2019. The Modi-led government also continues to suppress the freedom of religion righ"
+        }
+      ],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 46,
+          "line": "Weighed by population, but excluding India, it fell only 0.05, from 0.46"
+        },
+        {
+          "page": 63,
+          "line": "India 104 0.28 .033 \uf0ab 110 0.38 .045 \uf0ab 92 0.62 .068 \uf0ab 137 0.43 .088 103 0.51 .059 \uf0ab 101 0.61 .623 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2025": {
+    "disclaimer_quote": "net/about/funders/ DISCLAIMER: The views and opinions expressed in the Democracy Report do not reflect an official position of the larger V-Dem Project, the V-Dem Steering Committee, or the V-Dem Institute.",
+    "activist_urls_sample": [],
+    "defects": {
+      "corrupted_sd_bug_rows": 0,
+      "corrupted_sd_pages": [],
+      "ldi_71_text_hits": 1,
+      "decimal_0005_hits": [],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [
+        {
+          "page": 6,
+          "snippet": "rticularly steep decline. Autocracies and Democracies y The world has fewer democracies (N=88) than autocracies (N=91) for the first time in over 20 years. y Liberal democracies have become the least common regime type in the w"
+        }
+      ],
+      "inflated_language_copi_hits": [],
+      "clean_elections_flat_copi_hits": [],
+      "table5_reversal_copy_paste_check": [],
+      "india_appendix_lines": [
+        {
+          "page": 63,
+          "line": "India 100 0.29 0.036 \uf0ab 105 0.40 0.050 \uf0ab 92 0.64 0.067 \uf0ab 134 0.42 0.092 93 0.52 0.056 92 0.63 0.114 \uf0ab"
+        }
+      ]
+    }
+  },
+  "2026": {
+    "disclaimer_quote": "DISCLAIMER: The views and opinions expressed in the Democracy Report do not reflect an official position of the larger V-Dem Project, the V-Dem Steering Committee, or the V-Dem Institute.",
+    "activist_urls_sample": [
+      "https://bylinetimes.com/2026/01/22/trump-has-already-rigged-the-2028-presidential-election-us-defence-insider/",
+      "https://steadystate1.substack.com/p/accelerating-authoritarian-dynamics",
+      "https://www.trumpactiontracker.info/"
+    ],
+    "defects": {
+      "corrupted_sd_bug_rows": 0,
+      "corrupted_sd_pages": [],
+      "ldi_71_text_hits": 0,
+      "decimal_0005_hits": [
+        {
+          "page": 19,
+          "snippet": "he world population living in all \u201cstand-alone\u201d democratizers is only 0.005% \u2013 about 40 million people. We discuss democratizers in Section 4. In contrast, many of th"
+        },
+        {
+          "page": 28,
+          "snippet": "ll countries with a combined population of only 40 million, or a mere 0.005% of the world population. Figure 19 details the trajectories of the eight stand-alone demo"
+        }
+      ],
+      "india_124a_constitution_hits": [],
+      "india_defamation_sedition_hits": [],
+      "india_uapa_secularism_hits": [],
+      "autocracy_majority_headline_hits": [],
+      "inflated_language_copi_hits": [
+        {
+          "page": 42,
+          "snippet": "ticular aggregation procedures, lack of attention to uncertainty, and inflated language\u2014which lead to some interpretations that we do not endorse. To put it crudely, we find cer"
+        }
+      ],
+      "clean_elections_flat_copi_hits": [
+        {
+          "page": 43,
+          "snippet": "atic freedoms from within the political system. Yet, and notably, the flat trend for the Clean Elections index in Figure 1 suggests that such processes have not led to a significant decrease in"
+        }
+      ],
+      "table5_reversal_copy_paste_check": [
+        {
+          "page": 24,
+          "excerpt": "the opposition to Fidesz is organizing ahead of the April 2026 elec- tion.11 Hungary is an electoral autocracy since 2018. India\u2019s autocratization (since 2009) is a slow but systematic dis- mantling of democratic institutions. The ruling anti-pluralist, Hindu-nationalist Bharatiya Janata Party (BJP) and Prime Minister Modi\u2019s derailing of democracy include deteriorations in freedom of expression and independence of the media, harassments of journalists critical of the government, and attacks on civil society and the opposition.12 India is classified as an electoral autocracy since 2017. Mexico is a rare case of left-wing driven autocratization during the \u201cthird wave\u201d. The autocratic turn followed the 2018 election of An- dr\u00e9s Manuel L\u00f3pez Obrador and the National Regeneration Move- ment (MORENA). MORENA now controls the executive branch and holds a majority in the legislative. They have a"
+        },
+        {
+          "page": 30,
+          "excerpt": "election, whereafter democracy scores are holding steady suggest- ing that the country might be struggling to improve further. The Seychelles is a \u201cstar pupil\u201d of democratization of the last 25 years. It was a rather dismal electoral autocracy in 2012 but gradually transformed into a liberal democracy, the only one in Sub-Saharan Africa. The first peaceful transfer of power to opposition leader Wav- el Ramkalawan in 2020 sealed that status. The 2025 general elections concluded with yet another peaceful transfer of power to the oppo- sition and further improvements on the democracy scores. Timor-Leste has been in a democratization episode since the 1999 referendum that ended the Indonesian occupation. The first elected parliament and president took office in 2001 and 2002, respectively. In a record-setting, slow-motion process Timor-Leste has been con- sistently improving on democracy lev"
+        }
+      ],
+      "india_appendix_lines": [
+        {
+          "page": 49,
+          "line": "India 105 0.26 0.034 \uf0ab 106 0.38 0.046 \uf0ab 99 0.58 0.071 \uf0ab 138 0.41 0.091 83 0.54 0.052 100 0.57 0.119"
+        }
+      ]
+    }
+  }
+}

@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this audit repository, scripts, or prompt guide, please cite it as below."
+message: "If you use this audit repository, scripts, white papers, or prompt guide, please cite it as below."
 type: software
-title: "V-Dem v16 Cross-Model Methodological Audit (India Stress Test)"
-version: "1.1.0"
-date-released: "2026-12-24"
+title: "V-Dem Forensic Methodological Audit Trilogy (v5–v16 & 2017–2026 Democracy Reports)"
+version: "1.3.0"
+date-released: "2026-12-26"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"
 url: "https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/"
-abstract: "Open-science methodological audit scripts, cross-model LLM replication prompt guide, and derived summary tables for the Varieties of Democracy (V-Dem) v16 dataset using India (country_id = 39) as a stress test."
+abstract: "Open-science methodological audit scripts, cross-model LLM replication prompt guide, derived verification tables, and three companion white papers auditing V-Dem v5–v16 across India (country_id = 39), all 179 contemporary polities, and all ten V-Dem Annual Democracy Reports (2017–2026)."
 authors:
   - family-names: "Kumar"
     given-names: "Ajay"
@@ -19,6 +19,14 @@ identifiers:
     description: "mutursprache publication ISSN"
 references:
   - type: report
+    title: "From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem's Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities"
+    authors:
+      - family-names: "Kumar"
+        given-names: "Ajay"
+    year: 2026
+    url: "https://github.com/ruralhuman/vdem-v16-audit-india"
+    license: "CC-BY-SA-4.0"
+  - type: report
     title: "When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)"
     authors:
       - family-names: "Kumar"
@@ -26,8 +34,16 @@ references:
     year: 2026
     url: "https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/"
     license: "CC-BY-SA-4.0"
+  - type: report
+    title: "Measuring Democracy at Scale or Modeling Expert Consensus? A Forensic Methodological Audit of the Varieties of Democracy (V-Dem) v16 Dataset, Measurement Model, and Expert-Coding Pipeline Using India as a Stress Test"
+    authors:
+      - family-names: "Kumar"
+        given-names: "Ajay"
+    year: 2026
+    url: "https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/"
+    license: "CC-BY-SA-4.0"
   - type: dataset
-    title: "V-Dem [Country-Year/Country-Date/Coder-Level] Dataset v16"
+    title: "V-Dem [Country-Year/Country-Date/Coder-Level] Datasets v5–v16"
     authors:
       - family-names: "Coppedge"
         given-names: "Michael"

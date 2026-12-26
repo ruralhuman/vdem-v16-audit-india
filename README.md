@@ -7,9 +7,13 @@ Open-science replication repository for the methodological audit of the **Variet
 
 * **Published White Paper I (v16 Single-Release Audit, Dec 2026):** [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf)
 
-* **Published White Paper II (v5–v16 Longitudinal Audit, Dec 2026):** [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.1.0/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf)
+* **Published White Paper II (v5–v16 Longitudinal Audit, Dec 2026):** [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.0/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf)
+
+* **Published White Paper III (2017–2026 Democracy Reports & Global Audit, Dec 2026):** [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.0/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) ([summary](./docs/wp3-democracy-reports-global-audit.md))
 
 * **Figure Explainers Companion (11-page PDF & Markdown):** [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.2.0/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf)
+
+* **White Paper III Figure Explainers Companion (7-page PDF & Markdown):** [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.0/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) ([Markdown](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities))
 
 - **Coder 77283 Diagnostic Appendix (with plain-English explainer):** [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md)
 
@@ -63,63 +67,46 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 
 ```text
 .
-├── README.md                                     # Project overview, setup, and licensing
-├── CITATION.cff                                  # Citation metadata manifest
+├── README.md                                     # Project overview, setup, figure explainers & licensing
+├── CITATION.cff                                  # Citation metadata manifest (Trilogy v1.3.0)
 ├── PromptGuide.md                                # Gated 6-prompt cross-model replication guide
-├── requirements.txt                              # Python package dependencies
-├── SHA256SUMS.txt                                # Release artifact checksum manifest
+├── requirements.txt                              # Python package dependencies (WP1–WP3)
+├── SHA256SUMS.txt                                # Full artifact SHA-256 checksum manifest (WP1–WP3)
 ├── releases/
-│   ├── RELEASE_SHA256SUMS.txt                    # Release PDF checksum manifest
+│   ├── RELEASE_SHA256SUMS.txt                    # Release PDF SHA-256 checksum manifest
 │   ├── VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf
 │   ├── VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf
-│   └── VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf
+│   ├── VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf
+│   ├── VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf
+│   └── VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf
 ├── docs/
 │   ├── coder-77283-diagnostic-appendix.md        # Reconciled Coder 77283 appendix
 │   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
-│   ├── cross_model_checks/
-│   │   └── grok/                                 # Secondary Grok cross-check CSVs & note
-│   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
-│   ├── cross-version-india-audit.md              # Cross-version v5-v16 longitudinal audit report
-│   ├── figure-explainers.md                      # Companion Markdown figure explainers
+│   ├── cross-version-india-audit.md              # WP2 cross-version v5-v16 India audit report
+│   ├── wp3-democracy-reports-global-audit.md     # WP3 global & 10-year Democracy Reports summary
+│   ├── figure-explainers.md                      # Companion Markdown figure explainers (WP1–WP3, 15 figs)
 │   ├── NOTES.md                                  # Workspace & build notes
-│   └── cross_version_outputs/
-│       ├── archive_full_inventory.csv            # 36-CSV archive inventory
-│       ├── header_inventory.csv                  # 37-release header & column audit
-│       ├── india_anchor_matrix.csv               # 62 anchor-year transition & HPD checks
-│       ├── india_component_decomp.csv            # Sub-component decomposition of major jumps
-│       └── india_retroactive_drift.csv           # 2000-2025 retroactive drift series
+│   └── cross_version_outputs/                    # WP2 36-CSV inventory, anchor matrix & drift CSVs
 ├── scripts/
-│   ├── audit_vdem_cross_version_india.py         # Layer A/C cross-version v5-v16 audit script
-│   ├── audit_vdem_coder_level_v9_v16.py          # Layer B chunked v9-v16 coder-level audit
-│   ├── audit_vdem_v16.py                         # Baseline CY audit, HPD overlap, counterfactuals & peers
-│   ├── audit_vdem_v16_deep.py                    # Population-scale correlations, benchmarks & low-coder audit
-│   ├── audit_vdem_coder_level.py                 # Chunked coder-level extract, turnover & LOCO leverage
-│   ├── audit_vdem_coder_cohorts_confidence.py    # Cohort classification, bridge footprint & confidence audit
-│   ├── audit_vdem_beta_weights.py                # IRT *_beta reliability weights & focus-5 dossiers
-│   ├── vdem_v5_v16_audit.py                      # Recursive v5-v16 inventory, drift, HPD & beta audit
-│   ├── reconcile_audit_nuances.py                # HPD scoping, v11.1 dupe flagging & README policy sync
-│   └── update_repo_and_appendices.py             # README tree/command sync & appendix generator
+│   ├── audit_vdem_v16*.py / audit_vdem_coder*.py # WP1 single-vintage v16 audit suite
+│   ├── audit_vdem_cross_version_india.py         # WP2 Layer A/C cross-version v5-v16 audit
+│   ├── audit_vdem_coder_level_v9_v16.py          # WP2 Layer B chunked v9-v16 coder-level audit
+│   ├── wp3_global_retroactive_drift.py           # WP3 179-country retroactive drift (v5-v16)
+│   ├── wp3_row_vintage_flips.py                  # WP3 global RoW flips & erased autocracy majority
+│   ├── wp3_copi_sensitivity_matrix.py            # WP3 4-of-5 Co-PI dissent replication (v16)
+│   ├── wp3_global_coder_forensics*.py            # WP3 global Kish N_eff, bridges & 10-polity SD
+│   ├── wp3_pdf_report_forensics.py               # WP3 automated 10-year Democracy Report PDF audit
+│   ├── wp3_audit_dci_sd_bug_csv.py               # WP3 6-year Popoviciu DCI SD bug CSV audit
+│   ├── wp3_make_figures.py                       # WP3 6 publication figures (300 DPI)
+│   └── wp3_make_appendix_cards.py                # WP3 8 programmatic Appendix A infographic plates
 ├── outputs/
-│   ├── audit_summary.json                        # Raw v5-v16 scan & SHA-256 duplicate log
-│   ├── audit_summary_clean.json                  # Deduplicated manifest & v5-baseline summary
-│   ├── inventory_manifest.csv                    # Raw 36-member archive inventory
-│   ├── inventory_manifest_clean.csv              # Manifest with slice_tier & duplicate_of flags
-│   ├── coder_beta_summary.csv                    # Per-coder-version *_beta constancy summary
-│   ├── cy_hpd_breaches.csv                       # Consecutive-version HPD breach counts
-│   ├── cy_retroactive_drift.csv                  # Overlapping-year drift vs. earliest release
-│   ├── india_coder_level_v9_v16_summary.csv      # v9-v16 coder panel & *_conf summary
-│   ├── india_coder_level_yearly_counts.csv       # Yearly India coder-date counts
-│   ├── india_coder_level_indicator_spread.csv    # 1789-2025 spread (1789-1799: 2 indicators, v9-v16)
-│   ├── india_coder_level_2012_2025.csv           # v16 modern India coder-level extract
-│   ├── india_2010_2025_audit.csv                 # 2010-2025 India trajectory audit
-│   ├── india_2010_2025_benchmarks.csv            # External benchmark comparisons
-│   ├── india_unconverged_v16_audit.csv           # 23 unconverged v16 variables
-│   ├── vdem_2025_global_low_coder_audit.csv      # Global nr <= 3 / nr < 5 audit
-│   ├── vdem_2025_peers_85_115.csv                # Ranks 85-115 peer table
-│   ├── vdem_2025_top15_populous.csv              # Top-15 populous countries export
-│   └── layer_c_other_check.csv                   # Legacy archive delimiter & schema check
+│   ├── *.csv / *.json                            # WP1 & WP2 derived verification tables
+│   └── wp3/                                      # WP3 global drift, RoW, Co-PI, coder & PDF audit CSVs
 └── images/
-    └── README.md                                 # Descriptions & provenance for all figures
+    ├── README.md                                 # Descriptions & provenance for all WP1–WP3 figures
+    ├── wp1_fig*.png / wp1_flaw_*.png             # WP1 quantitative figures & 14 Appendix A cards
+    ├── wp2_fig*.png / wp2_flaws_*.jpeg           # WP2 longitudinal figures & 6-panel summary
+    └── wp3_fig*.png / wp3_card_*.png             # WP3 6 global figures & 8 Appendix A cards
 ```
 
 > Private local run logs and raw V-Dem archive bundles (`vdem-archive/`) are excluded from Git tracking.
@@ -413,29 +400,220 @@ This line chart tracks **coder disagreement over time** (`Mean Std Dev`) for Ind
 
 > **What this figure shows:** Inter-coder disagreement on India's V-Dem focus indicators has shifted dramatically across eras rather than staying constant. After sitting flat at $0.00$ prior to 1900, the four series move in multi-decade plateaus, hit a sharp shared spike around the late 1970s (peaking near $1.7$ for party/opposition autonomy), and then turn more volatile in the 21st century—most visibly as High Court independence dispersion rises toward $\approx 1.0$ in recent years.
 
+<!-- WP3_FIGURE_EXPLAINERS_START -->
+## WP3 Fig 1 — Global Retroactive Downward Drift (`v5–v16`, 179 Polities)
+
+![WP3 Fig 1](images/wp3_fig1_global_retroactive_drift.png)
+
+This figure scales White Paper II's longitudinal drift test from India to **all 179 contemporary polities** across 16 official V-Dem Country-Year vintages (`v5`–`v16`). It asks: **did V-Dem revise only India downward across software releases, or did the entire planet shift—and was that shift symmetric across regions?**
+
+### Panel A: Regional Asymmetry in Retroactive Drift (179 Polities)
+
+* **Dark navy bars (`v16 − earliest`, 2000–2024):** Average revision delta between each calendar year's earliest archive release and `v16`, with the share of countries revised net downward in parentheses.
+* **Crimson bars (`v16 − v10` fixed control, 2000–2019):** Removes vintage confounding by holding the baseline strictly at `v10`.
+* **The East–West asymmetry:** **Western Europe & North America** behaves symmetrically under the fixed `v10` control—**50.0%** negative, mean `−0.001` on EDI (and `+0.002` positive on LDI; Switzerland and Denmark recorded `0/20` negative years). By contrast, **Sub-Saharan Africa (88%)**, **MENA (86%)**, and **Eastern Europe & Central Asia (80%)** moved heavily downward.
+
+### Panel B: Fixed-Year Revision Trajectories (Global vs. India)
+
+* **Global averages stay below zero across every calendar year:** Globally, **3,349 of 4,457 country-years (75.1%)** moved downward against earliest release ($p = 8.24 	imes 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 	imes 10^{-105}$).
+* **India tracks below the global average:** India's `v16 − earliest` curve (crimson triangles) sits negative in **25 of 25 years**, reaching its deepest trough (`−0.1244`) on fixed calendar year `2016` versus `v7.0`.
+
+### Caveats & Summary Explainer
+
+* **Bayesian re-estimation vs. symmetry:** Updating latent-variable models with new bridge coders or priors (`U(-6,6) → N(0,6)`) naturally produces revisions, yet unbiased updating should center near zero globally—not stay symmetric in Western democracies while drifting systematically downward across the Global South and 14 of Earth's 15 most populous states (`93.3%`).
+
+> **What this figure shows:** Retroactive downward drift in V-Dem (`v5`–`v16`) is a **global yet regionally asymmetric** phenomenon. While Western Europe and North America updated symmetrically around zero against fixed `v10`, non-Western regions and mega-populous states shifted predominantly downward—confirming that historical baselines depend materially on which dataset release a researcher downloads.
+
+---
+
+## WP3 Fig 2 — Retroactive Regime Rewriting (`RoW`, `v8–v16`) & Erased Autocracy Majority
+
+![WP3 Fig 2](images/wp3_fig2_row_rewrites_and_india.png)
+
+This chart illustrates what happens when small, silent retroactive score revisions cross V-Dem's crisp **Regimes of the World (`RoW`)** cutoffs: historical democracy/autocracy labels rewrite themselves across editions.
+
+### Panel A: India's Retroactively Rewritten Regime History (`v8–v16`)
+
+* **Rows = fixed calendar years (`2014–2025`); columns = V-Dem dataset releases (`v8` to `v16`).**
+* **Reading across any fixed row shows history moving:** Calendar years `2017` and `2018` were contemporaneously rated solid green **`ED`** (Electoral Democracy) in `v8` and `v9`, then slid into light green **`ED−`**, and finally flipped to amber **`EA+`** (Electoral Autocracy) starting in `v13`. Calendar year `2019` shifted from **`ED−`** (`v10`) → **`EA+`** (`v11–v12`) → solid crimson **`EA`** (`v13–v16`).
+
+### Panel B: The Erased Autocracy Majority (`Autocracies − Democracies`)
+
+* **Values above `0` (pink zone):** Autocracies outnumber democracies globally. **Values below `0` (teal zone):** Democracies outnumber autocracies.
+* **The self-erasing headline:** The solid crimson line shows **contemporaneous** release counts—spiking to **`+5` (`92` Aut vs. `87` Dem)** in `2019` (DR 2020's headline *"first time since 2001"*) and **`+1` (`90` vs. `89`)** in `2021`. The dashed amber (`v15`) and dotted navy (`v16`) lines show how V-Dem retroactively rewrote both years back below zero (`−7` and `−5`), allowing DR 2025 to re-announce `2024` (`91` vs. `88`) as *"the first time in over 20 years."*
+
+### Caveats & Summary Explainer
+
+* **Crisp boundary fragility:** Many retroactive flips happen near borderline `ED− / EA+` thresholds where small posterior shifts cross a binary cutoff without reflecting new historical facts.
+
+> **What this figure shows:** Across `v8`–`v16` (`2000–2023`), **354 country-years (`8.27%`)** flipped `RoW` tier across **82 countries (`45.8%`)**, including **187 binary Democracy ↔ Autocracy flips** across **49 countries (`27.4%`)**. Without vintage freezes or errata logs, landmark global milestones and single-country breakdown dates shift retroactively across editions.
+
+---
+
+## WP3 Fig 3 — Replicating the Four Co-PIs' Dissent on V-Dem `v16`
+
+![WP3 Fig 3](images/wp3_fig3_copi_sensitivity_dashboard.png)
+
+Between 2024 and 2026, **four of V-Dem's five Principal Investigators** (Coppedge, Gerring, Knutsen, & Teorell) published dissenting commentaries in the back of the Democracy Reports. This figure replicates two of their core statistical arguments directly on `v16`.
+
+### Panel A: "The India Effect" on Global Democratic Population Share
+
+* **Solid crimson line (All 179 polities):** Plunges sharply in `2017` when `v16` reclassifies India (~18% of humanity) into Electoral Autocracy—driving a **`−25.35` percentage-point** drop from `52.2%` (`2012`) to `26.8%` (`2025`).
+* **Dashed navy line (Excluding India):** Moves much more gently from `42.0%` to `32.6%` (**`−9.36` pp**)—proving India alone accounts for **`63.1%`** of the headline population-weighted decline.
+
+### Panel B: `68% HPD` (~1 SD) vs. `95% CI` (`1.96 SD`) Significance Counts
+
+* **Crimson bars (V-Dem Report standard, 68% HPD):** Flags `52` LDI declines and `51` EDI declines over `2015→2025`, plus `3` LDI declines in `2024→2025`.
+* **Navy bars (Academic 95% standard):** Cuts 10-year LDI declines by **`53.8%`** (`52 → 24`, leaving **`148/179` or `82.7%`** unchanged), cuts 10-year EDI declines by **`56.9%`** (`51 → 22`), and eliminates **`100%`** of 1-year LDI declines (`0/179` in `2024→2025`).
+
+### Caveats & Summary Explainer
+
+* **Neither view is "illegal"—both must be shown:** Population weighting answers *"how many people live in democracies?"* while equal weighting answers *"how is the average country trending?"* Showing only a population-weighted 68% headline without the ex-India sensitivity check and 95% bounds magnifies volatility.
+
+> **What this figure shows:** Two analytical choices—population weighting dominated by India (`63.1%` of the drop) and using a loose `68%` (~1 SD) significance bar instead of the standard `95%` threshold—drive the majority of the headline global collapse reported in V-Dem's annual briefs.
+
+---
+
+## WP3 Fig 4 — Global Effective Sample Collapse (`Kish N_eff`) & Cross-Regional Bridge Silos (`v16`)
+
+![WP3 Fig 4](images/wp3_fig4_global_coder_neff_and_bridges.png)
+
+White Paper I demonstrated that India's 5 High Court coders collapse to `2.83` effective judges under IRT weighting and that India sits inside a regional South Asian bridge silo. Streaming all **824,711 global rows** of `Coder-Level-Dataset-v16.csv` tests whether both defects are worldwide.
+
+### Panel A: Nominal `nr` vs. Effective `Kish N_eff` Across All 179 Countries
+
+* **Grey bars (`Nominal nr < 5`):** Countries visibly below V-Dem's 5-coder assumption (e.g., `48.0%` on High Court Independence).
+* **Amber + Crimson bars (`Kish N_eff < 5` and `≤ 3`):** Once unequal IRT `*_beta` weights are accounted for, **`92.2%`** of all countries fall below `5` effective coders on High Courts (**`30.2%`** breach V-Dem's `≤ 3` "do not use" floor, including Sweden `2.85` and Australia `2.86`), **`86.6%`** on Media Censorship (`17` silent breaches passing nominal `nr ≥ 5` yet collapsing `≤ 3`), and **`83.8%`** on unconverged Transparent Laws.
+
+### Panel B: Cross-Regional Active Bridge Coders Across 18 G20 & Populous Polities
+
+* **Horizontal bars:** Share of active `2024–2025` country experts who also code at least one country *outside* their home world region.
+* **Stark calibration divide:** **58 of 179 polities globally (`32.4%`)** have zero cross-regional active bridges—including **India (`0/21`), Vietnam (`0/10`), Canada (`0/7`, zero bridges of any kind), Philippines (`0/8`), and South Korea (`0/14`)**—versus **USA (`52.2%`, `12/23`), France (`36.4%`), Italy (`30.8%`), China (`25.0%`), and Germany (`18.8%`)**.
+
+### Caveats & Summary Explainer
+
+* **Indirect calibration chains:** A `0%` cross-regional bridge rate does not mean a country is completely disconnected from the global IRT network—it means cross-regional comparisons rely entirely on multi-hop indirect chains through neighboring countries rather than direct comparative anchors.
+
+> **What this figure shows:** Nominal coder counts (`*_nr`) hide a worldwide effective-sample collapse affecting 8 to 9 in 10 countries on core judicial and media indicators, while one-third of all ranked polities lack a single active cross-regional bridge coder.
+
+---
+
+## WP3 Fig 5 — Cross-National Coder Polarization (`v16`) & The 6-Year Upstream CSV SD Bug (`v9–v14`)
+
+![WP3 Fig 5](images/wp3_fig5_conf_polarization_and_sd_bug.png)
+
+This dual-panel chart pairs a ten-country benchmark of expert disagreement against an upstream mathematical bug embedded inside V-Dem's official archived CSVs for six consecutive years.
+
+### Panel A: Confidence–Polarization Paradox Across 10 Benchmark Polities (`v16`)
+
+* **Horizontal axis (`*_conf`, 0–1):** Mean self-reported expert confidence clusters tightly between `0.81` and `0.90` for all ten nations.
+* **Vertical axis (`2025` inter-coder SD across 4 core raw indicators):** **India (`1.11`)**, **USA (`0.96`)**, and **Mexico (`0.91`)** sit at the top—meaning India's panel disagreement is **`10.86×` Sweden's (`0.10`)** and **`4.88×` Germany's (`0.23`)** despite virtually identical `~0.89–0.90` self-reported certainty.
+
+### Panel B: Six-Year Corrupted `v2xdl_delib_sd` in Official CSVs (`v9–v16`)
+
+* **Horizontal dashed line (`0.50`):** **Popoviciu's mathematical upper bound**—no variable bounded on `[0, 1]` can ever have a standard deviation above `0.500`.
+* **Crimson bars (`v9`–`v14`, DR 2019–2024):** Official archived CSVs shipped `v2xdl_delib_sd` with a global median of **`0.632–0.633`** (`0.596–0.666` across **`179/179` countries**, `1,074` impossible cells) while LDI SD (navy line) stayed normal at `~0.044`.
+* **Teal bars (`v15`–`v16`):** Silently fixed to `0.103–0.104` (`0/179 > 0.50`) with zero published errata.
+
+### Caveats & Summary Explainer
+
+* **Disagreement vs. quality-control failure:** Panel A reflects polarized expert judgments across contested polities (requiring dispersion disclosure alongside point estimates), whereas Panel B is a strictly objective mathematical violation proving the absence of automated pre-release bounds validation in V-Dem's CSV pipeline.
+
+> **What this figure shows:** Self-reported expert confidence does not separate tight Nordic consensus from 11× higher polarization in India, the USA, and Mexico—while an undetected upstream CSV bug shipped mathematically impossible standard deviations (`> 0.50` on `[0, 1]`) for 100% of countries across six consecutive releases.
+
+---
+
+## WP3 Fig 6 — Rhetorical Escalation, Institutional Distancing & Ten-Year Defect Matrix (`DR 2017–2026`)
+
+![WP3 Fig 6](images/wp3_fig6_rhetoric_and_defect_timeline.png)
+
+This figure summarizes the automated forensic text audit of all **10 V-Dem Annual Democracy Reports** (`2017–2026`; `620` pages, `295,396` words).
+
+### Panel A: Rhetorical Escalation & Four-Stage Disclaimer Distancing
+
+* **Solid crimson line (Alarmist lexicon per 10,000 words):** Climbs **`5.89×`** from `21.3` (`2017`) and `29.5` (`2018`) to **`125.6` (`2025`)** and **`114.2` (`2026`)**.
+* **Dashed navy line (Statistical uncertainty lexicon per 10,000 words):** Stays flat near `9.4–13.1`, pushing the **Alarm-to-Uncertainty Ratio** from `2.25×` (`2017–2018`) to `10.04×` (`2025–2026`).
+* **Shaded background bands:** Mark the four-stage escalation of front-cover disclaimers—from `Stage 0` (none in `2017`) to `Stage 2` (`2025–2026`), which distances the Democracy Report from **the V-Dem Institute itself**.
+
+### Panel B: Ten-Year Forensic Audit Matrix (`DR 2017–2026`)
+
+* **Crimson `×` cells:** Verified recurring defects by edition—including the 6-year corrupted DCI SD (`2019–2024`), 8-year `69 vs. 71` LDI diagram mismatch (`2018–2025`), 3 Indian statutory errors (`2018`, `2021`, `2024`), activist Substack/tracker citations, and DR 2026's deletion of the Methodology section alongside its `0.005%` 100× decimal error and Table 5 copy-paste bug.
+* **Navy `D` cells (`2024–2026`):** Formal back-page dissenting commentaries by four of V-Dem's five Principal Investigators.
+
+### Caveats & Summary Explainer
+
+* **Lexicon counting vs. editorial judgment:** Keyword density is a transparent, reproducible proxy rather than a substitute for close reading; its significance lies in converging with the Co-PIs' own verbatim criticism of *"inflated language"* (DR 2026, p. 42) and verifiable arithmetic/table defects.
+
+> **What this figure shows:** Over ten annual editions, V-Dem's flagship Democracy Reports grew nearly six times more alarmist in vocabulary while uncertainty disclosure stayed flat, editorial QA errors persisted across years, the Methodology section was dropped in 2026, and four of five Principal Investigators broke publicly with the reports' framing.
+<!-- WP3_FIGURE_EXPLAINERS_END -->
+
 ## Visual Gallery
 
 For detailed non-expert walkthroughs and inline embeds of the WP1 and WP2 quantitative charts, see [Figure Explainers](#figure-explainers).
 
-> Note: The WP1 flaw-card captions below are provisional working drafts pending visual verification against each PNG in `images/`.
-
 | Figure | Paper | Caption |
 | :--- | :--- | :--- |
-| ![WP1 Flaw 01](images/wp1_flaw_01.png) | WP1 | **Headline rank over-interpretation:** Treating a single democracy rank as an exact verdict rather than an estimate. |
-| ![WP1 Flaw 02](images/wp1_flaw_02.png) | WP1 | **Thin expert panels:** Low coder counts (`nr`) leave many indicators with little statistical cushion. |
-| ![WP1 Flaw 03](images/wp1_flaw_03.png) | WP1 | **Selective attrition:** Early or more favorable raters leaving can tilt long-term comparisons. |
-| ![WP1 Flaw 04](images/wp1_flaw_04.png) | WP1 | **Bridge vs. local gap:** Regional bridge coders and country-only raters can disagree sharply on levels and trends. |
-| ![WP1 Flaw 05](images/wp1_flaw_05.png) | WP1 | **Rating polarization:** Wide spread across the `0–4` scale undercuts claims of unified expert consensus. |
-| ![WP1 Flaw 06](images/wp1_flaw_06.png) | WP1 | **Multiplicative drag:** Compounding formulas can penalize single-pillar drops more harshly than additive ones. |
-| ![WP1 Flaw 07](images/wp1_flaw_07.png) | WP1 | **Benchmark divergence:** Sharp V-Dem drops can conflict with other governance or administrative indicators. |
-| ![WP1 Flaw 08](images/wp1_flaw_08.png) | WP1 | **Scale & population effects:** Country size and complexity can confound raw cross-national comparisons. |
-| ![WP1 Flaw 09](images/wp1_flaw_09.png) | WP1 | **Overlapping uncertainty bands:** Broad tie neighborhoods weaken claims of clean rank separation. |
-| ![WP1 Flaw 10](images/wp1_flaw_10.png) | WP1 | **Sub-component opacity:** Hidden weights and aggregation choices heavily shape headline scores. |
-| ![WP1 Flaw 11](images/wp1_flaw_11.png) | WP1 | **Baseline sensitivity:** Shifting start or anchor years changes how steep a decline looks. |
-| ![WP1 Flaw 12](images/wp1_flaw_12.png) | WP1 | **Aggregation blind spots:** National averages can flatten uneven institutional or regional conditions. |
-| ![WP1 Flaw 13](images/wp1_flaw_13.png) | WP1 | **Retroactive drift:** Later releases revising past years complicates certainty about historical turns. |
-| ![WP1 Flaw 14](images/wp1_flaw_14.png) | WP1 | **Narrative amplification:** Fragile index shifts often harden into unquestioned headlines and briefs. |
-| ![WP2 Appendix Six-Panel Infographic](images/wp2_flaws_six_panel_20261224.jpeg) | WP2 (Appendix A) | Six-panel infographic summarizing WP2 longitudinal patterns |
+| ![WP1 Flaw 01](images/wp1_flaw_01.png) | WP1 | **Flaw #1 — The Empty Judge's Table:** Systemic breach of V-Dem's 5-coder minimum (`nr < 5` up to 48.0%) and `nr ≤ 3` "do not use" floor (21.3%–23.4% in 2025 election countries). |
+| ![WP1 Flaw 02](images/wp1_flaw_02.png) | WP1 | **Flaw #2 — The Restaurant Where Only Critics Stayed:** Severe panel attrition (-48.2% avg; up to -70.6% on courts/laws) and selective exit of higher-rating baseline coders on 13 of 20 core metrics. |
+| ![WP1 Flaw 03](images/wp1_flaw_03.png) | WP1 | **Flaw #3 — The "Expert Consensus" That Doesn't Exist:** Extreme raw rating polarization across the full `0–4` codebook scale and high Leave-One-Coder-Out leverage (`±0.45–0.50` pts on 5-coder panels). |
+| ![WP1 Flaw 04](images/wp1_flaw_04.png) | WP1 | **Flaw #4 — The "South Asian Silo" (Broken Calibration):** 7 of 7 active India bridge coders link exclusively to South Asian neighbors, with zero direct bridges to OECD, European, East Asian, or Latin American peers. |
+| ![WP1 Flaw 05](images/wp1_flaw_05.png) | WP1 | **Flaw #5 — The Single-Country Echo Chamber:** Bridge vs. India-only schism (`+1.14` to `+2.17` higher from bridge coders on 4 of 5 core metrics) and 3-coder Post-2005 clique amplification across surveys. |
+| ![WP1 Flaw 06](images/wp1_flaw_06.png) | WP1 | **Flaw #6 — The Hidden Volume Knobs (`*_beta`):** Effective sample size collapse (`Kish N_eff = 2.83` on High Court Independence) and inverted IRT weights favoring uncalibrated India-only coders on 14 of 20 metrics. |
+| ![WP1 Flaw 07](images/wp1_flaw_07.png) | WP1 | **Flaw #7 — The English-Only Ivory Tower:** Academic and linguistic recruitment homogeneity (85% academics, 81% English, zero South Asian languages, zero South Asia Regional Centers, and withheld PSQ data). |
+| ![WP1 Flaw 08](images/wp1_flaw_08.png) | WP1 | **Flaw #8 — Unfinished Math: 23 Broken Parts Inside:** 23 unconverged v16 variables (including `v2cltrnslw`, `v2elrgstry`, `v2exdjcbhg`, and `v2x_cspart`) embedded inside headline indices and RoW classifications. |
+| ![WP1 Flaw 09](images/wp1_flaw_09.png) | WP1 | **Flaw #9 — The Blurry Photo Finish ("Rank #106"):** False precision of integer league-table ranks; India's 2025 68% HPD interval `[0.333, 0.422]` overlaps 25 countries across a 28-rank statistical tie band (`#92–#119`). |
+| ![WP1 Flaw 10](images/wp1_flaw_10.png) | WP1 | **Flaw #10 — Moving Goalposts, Impossible Math & Sloppy QA:** Unmodeled time-varying coder drift, hindsight UI edits, BFA Heywood cases (`uniqueness > 1.00`, up to `3.052`), and v16 documentation QC slips. |
+| ![WP1 Flaw 11](images/wp1_flaw_11.png) | WP1 | **Flaw #11 — The Built-In Penalty Against Big Countries:** Absolute-count rubrics (`v2elpeace`, partial `r = -0.496, p < 0.0001`) penalizing mega-federations while proportionally worded `v2elvotbuy` passes as a null placebo (`p = 0.152`). |
+| ![WP1 Flaw 12](images/wp1_flaw_12.png) | WP1 | **Flaw #12 — The Multiplying Report Card Cliff:** Non-linear multiplicative drag (`v2x_mpi = 0.123` vs. `v2x_api = 0.631` / equal-weighted `0.707`) and arbitrary `^1.585` exponent manufacturing the `< 0.50` autocracy cliff. |
+| ![WP1 Flaw 13](images/wp1_flaw_13.png) | WP1 | **Flaw #13 — The Scoreboard That Ignores the Game:** Exclusion of empirical electoral outcomes (2024 Lok Sabha majority shift), stale v12 curriculum inputs, 158 years of colonial stock baggage, and federal mental averaging. |
+| ![WP1 Flaw 14](images/wp1_flaw_14.png) | WP1 | **Flaw #14 — When Reality Contradicts the Ranking:** Divergent validity against pre-merged World Bank WGI, TI CPI, Freedom House PR, and Lexical Index benchmarks plus peer-group anomalies (`#85–#105`). |
+| ![WP2 Appendix Six-Panel Infographic](images/wp2_flaws_six_panel_20261224.jpeg) | WP2 (Appendix A) | Six-panel companion infographic summarizing WP2 longitudinal patterns (`v5–v16`). |
+<!-- VDEM_WP3_SECTION_START -->
+## White Paper III — Ten-Year Democracy Reports (2017–2026) & Global 179-Country Audit
+
+Completing the audit trilogy, **White Paper III** scales the methodology globally across all 179 polities (`v5–v16`, 36 CSVs / 23.9 GB, 824,711 v16 coder-level rows) and cross-examines all ten V-Dem Annual Democracy Reports (`2017–2026`, 620 pages, 295,396 words) directly against V-Dem's archived CSVs.
+
+### Quick Start (White Paper III Replication)
+
+```bash
+python3 scripts/wp3_global_retroactive_drift.py
+python3 scripts/wp3_row_vintage_flips.py
+python3 scripts/wp3_copi_sensitivity_matrix.py
+python3 scripts/wp3_global_coder_forensics.py
+python3 scripts/wp3_global_coder_forensics_part3.py
+python3 scripts/wp3_pdf_report_forensics.py --pdf-dir "$HOME/Downloads"
+python3 scripts/wp3_audit_dci_sd_bug_csv.py
+python3 scripts/wp3_make_figures.py
+python3 scripts/wp3_make_appendix_cards.py
+```
+
+### White Paper III Quantitative Figures & Appendix A Cards
+
+| Artifact | Scope | Verified Finding |
+| :--- | :--- | :--- |
+| ![WP3 Fig 1](images/wp3_fig1_global_retroactive_drift.png) | WP3 Fig 1 | **Global Retroactive Drift (`v5–v16`):** 75.14% of 4,457 CYs down ($p=8.24\times10^{-247}$); West symmetric (`50.0%` vs. v10) vs. Africa `88.2%`, MENA `85.7%`, Top-15 populous `93.3%`. |
+| ![WP3 Fig 2](images/wp3_fig2_row_rewrites_and_india.png) | WP3 Fig 2 | **Global `RoW` Rewrites (`v8–v16`):** 354 tier flips across 82 nations (`45.8%`), 187 binary flips across 49 nations (`27.4%`), India's 4 breakdown dates, and erased DR 2020 autocracy majority. |
+| ![WP3 Fig 3](images/wp3_fig3_copi_sensitivity_dashboard.png) | WP3 Fig 3 | **Co-PI Dissent Replication (`v16`):** India = `63.1%` of democratic pop drop; 95% CI eliminates 100% of 2024→2025 LDI declines (`0/179`) and cuts 10-year declines `-53.8%` (`52→24`). |
+| ![WP3 Fig 4](images/wp3_fig4_global_coder_neff_and_bridges.png) | WP3 Fig 4 | **Global Kish $N_{eff}$ & Bridge Silos (`v16`):** `92.2%` of all nations fail `N_eff < 5` on High Courts (`30.2% ≤ 3`); `32.4%` (`58/179`) have zero cross-regional active bridges. |
+| ![WP3 Fig 5](images/wp3_fig5_conf_polarization_and_sd_bug.png) | WP3 Fig 5 | **Polarization & Popoviciu SD Bug:** India 2025 SD (`1.1085`) = `10.86×` Sweden (`0.1021`); official `v9–v14` CSVs shipped impossible `v2xdl_delib_sd > 0.50` for `179/179` nations (`1,074` cells). |
+| ![WP3 Fig 6](images/wp3_fig6_rhetoric_and_defect_timeline.png) | WP3 Fig 6 | **10-Year Rhetoric & Defect Matrix:** `5.89×` alarmist surge (`21.3→125.6/10k` words), 4-stage disclaimer distancing from V-Dem Institute, Methodology deleted, `0.005%` 100× bug & Table 5 copy-paste. |
+| `images/wp3_card_01.png` – `wp3_card_08.png` | WP3 Appendix A | Eight programmatic WP1-style visual explainer plates summarizing Patterns #1–#8. |
+
+### Recommended BibTeX (White Paper III)
+
+```bibtex
+@report{Kumar2026VDemWhitePaper3,
+  author      = {Kumar, Ajay},
+  title       = {From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem's Annual Democracy Reports (2017--2026) and Global Measurement Validity Across 179 Polities},
+  type        = {techreport},
+  institution = {mutursprache},
+  issn        = {3056-6541},
+  date        = {2026-12-26},
+  url         = {https://github.com/ruralhuman/vdem-v16-audit-india},
+  note        = {Open-Science Audit White Paper III; completes the V-Dem Audit Trilogy alongside White Papers I and II; licensed under CC BY-SA 4.0}
+}
+```
+<!-- VDEM_WP3_SECTION_END -->
 
 <!-- VDEM_BASELINE_POLICY_START -->
 ## Baseline & Slice Policy

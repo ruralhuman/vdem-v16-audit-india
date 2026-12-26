@@ -22,7 +22,7 @@ Because V-Dem re-estimates the entire historical time series on each annual rele
 
 | Anchor Year | Earliest Release (Score / Rank) | `v16` (Score / Rank) | Cumulative Shift (`v16 − earliest`) | Largest Single-Step Drop | Breached Prior 68% HPD? | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
-| **2014** | `v7.1`: `0.6987` (`59/174`) | `0.6170` (`73/179`) | **`-0.0817`** | `v12 → v13`: `-0.0430` | `False` | 
+| **2014** | `v7.0`: `0.6905` (`61/174`) / `v7.1`: `0.6987` (`59/174`) | `0.6170` (`73/179`) | **`-0.0735`** (vs. `v7.0`) / **`-0.0817`** (vs. `v7.1`) | `v12 → v13`: `-0.0430` | `False` | 
 | **2019** | `v10`: `0.5070` (`89/179`) | `0.4300` (`105/179`) | **`-0.0770`** | `v10 → v11.1`: `-0.0310` | `False` | 
 | **2020** | `v11.1`: `0.4500` (`101/179`) | `0.3900` (`111/179`) | **`-0.0600`** | `v11.1 → v12`: `-0.0350` | `False` | 
 | **2022** | `v13`: `0.3990` (`107/179`) | `0.3840` (`110/179`) | **`-0.0150`** | `v13 → v14`: `-0.0140` | `False` | 
@@ -34,11 +34,11 @@ Because V-Dem re-estimates the entire historical time series on each annual rele
 
 Comparing `v16` against the earliest available archive release for each overlapping year (`2000–2024`, `n = 25`):
 
-* **Mean delta:** `-0.0448`
+* **Mean delta:** `-0.0453` (fixed-vintage `v16 − v10` control over 2000–2019: `-0.0401`, 19/20 negative)
 
-* **Min delta:** `-0.1085` (**2016**, `0.6325` in `v7.1` → `0.5240` in `v16`)
+* **Min delta:** `-0.1244` (**2016**, `0.6484` in `v7.0` → `0.5240` in `v16`)
 
-* **Max delta:** `-0.0030` (**2023**, `0.3770` in `v14` → `0.3740` in `v16`)
+* **Max delta:** `-0.0030` (**2023**, `0.3770` in `v14.0` → `0.3740` in `v16`)
 
 * **Sign distribution:** **25 of 25** overlapping years revised downward (zero upward revisions).
 
@@ -54,7 +54,7 @@ Comparing `v16` against the earliest available archive release for each overlapp
 
 ## 3. Methodological Limitations & Caveats
 
-1. **Vintage confounding in `earliest_v`:** `v16_minus_earliest` compares `v16` against different starting releases (`v5.0` for 2010–2012, `v6.2` for 2013, `v7.1` for 2014–2016, up to `v15.0` for 2024). The replication script also emits a fixed-vintage `v16_minus_v10` column for common years.
+1. **Vintage confounding in `earliest_v`:** `v16_minus_earliest` compares `v16` against different starting releases (`v5.0` for 2000–2012, `v6.2` for 2013, `v7.0` for 2014–2016, up to `v15.0` for 2024). The replication script also emits a fixed-vintage `v16_minus_v10` column for common years.
 
 2. **Non-identifiability from Country-Year CSVs alone:** Aggregate CSVs show *which* sub-components moved, not whether the shift came from newly recruited coder panels, threshold/DIF re-estimation, prior changes (`U(-6, 6)` → `N(0, 6)` in `v15 → v16`), or posterior draw aggregation.
 

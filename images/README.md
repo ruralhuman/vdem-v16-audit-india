@@ -40,3 +40,17 @@ Visual assets used in White Paper I (V-Dem v16 single-release audit) and White P
 * `wp2_flaws_six_panel_20261224.jpeg` — Six-panel infographic summarizing White Paper II longitudinal patterns.
 
 *File note:* Quantitative charts in this folder are stored as `.png` files; the WP2 six-panel infographic is `.jpeg`.
+
+<!-- WP3_IMAGES_README_START -->
+## White Paper III — Global & Ten-Year Democracy Reports Audit Figures (Dec 2026)
+
+| File | Paper | Generator Script | Description |
+| :--- | :--- | :--- | :--- |
+| `wp3_fig1_global_retroactive_drift.png` | WP3 Fig 1 | `scripts/wp3_make_figures.py` | Regional asymmetry & fixed-year trajectories of global retroactive downward drift across 179 polities (`v5–v16`, sign test $p = 8.24 	imes 10^{-247}$). |
+| `wp3_fig2_row_rewrites_and_india.png` | WP3 Fig 2 | `scripts/wp3_make_figures.py` | India's retroactively rewritten `RoW` vintage matrix (`v8–v16`) and the erased DR 2020 global autocracy majority (`354` tier flips / `187` binary flips). |
+| `wp3_fig3_copi_sensitivity_dashboard.png` | WP3 Fig 3 | `scripts/wp3_make_figures.py` | Replication of the four Co-PIs' dissent on `v16`: India's `63.1%` share of global democratic population drop & `68% HPD` vs. `95% CI` significance counts. |
+| `wp3_fig4_global_coder_neff_and_bridges.png` | WP3 Fig 4 | `scripts/wp3_make_figures.py` | Worldwide effective sample collapse (`92.2%` judicial `Kish N_eff < 5`) and cross-regional active bridge shares across 18 G20 & top-populous nations (`v16`, 824,711 rows). |
+| `wp3_fig5_conf_polarization_and_sd_bug.png` | WP3 Fig 5 | `scripts/wp3_make_figures.py` | 10-polity Confidence–Polarization Paradox (`India SD = 1.11` vs. `Sweden 0.10`) and the 6-year upstream CSV Popoviciu SD violation (`v2xdl_delib_sd > 0.50` for `179/179` countries, `v9–v14`). |
+| `wp3_fig6_rhetoric_and_defect_timeline.png` | WP3 Fig 6 | `scripts/wp3_make_figures.py` | Ten-year rhetorical escalation (`5.89×` alarmist surge across 295,396 words), 4-stage disclaimer split, and forensic defect matrix (`DR 2017–2026`). |
+| `wp3_card_01.png` – `wp3_card_08.png` | WP3 Appendix A | `scripts/wp3_make_appendix_cards.py` | Eight programmatic WP1-style public-explainer infographic plates summarizing Patterns #1–#8 of White Paper III. |
+<!-- WP3_IMAGES_README_END -->

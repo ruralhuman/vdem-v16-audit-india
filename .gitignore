@@ -15,3 +15,7 @@ docs/qwen4-run-log.md
 releases/
 grok-scripts/
 archive/
+*.pyc
+._*
+outputs/wp3/*.txt
+local_build/
