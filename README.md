@@ -2,23 +2,23 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/)
-[![Release](https://img.shields.io/badge/Release-v1.3.1-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.1)
+[![Release](https://img.shields.io/badge/Release-v1.3.3-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)
 
 Open-science replication repository for the three-part methodological audit of the **Varieties of Democracy (V-Dem)** measurement pipeline (`v5–v16`, DOI: `10.23696/vdemds26`) and **all ten V-Dem Annual Democracy Reports (2017–2026)**, moving from a single-vintage stress test on the **Republic of India (`country_id == 39`, `IND`)** (White Paper I) to a twelve-release longitudinal archive audit (White Paper II) and a 179-country global and publication-layer audit (White Paper III). Also includes a gated prompt workflow for cross-model LLM benchmarking against **Google Gemini 4 Neon**.
 
-## Published White Papers & Companion Releases (`v1.3.1`)
+## Published White Papers & Companion Releases (`v1.3.3`)
 
-All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.1`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.1)** (PDF binaries are kept out of Git history via `.gitignore`):
+All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.1`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
 
-| Document | Scope | Release PDF (`v1.3.0`) | Markdown Companion |
+| Document | Scope | Release PDF (`v1.3.3`) | Markdown Companion |
 | :--- | :--- | :--- | :--- |
-| **White Paper I** | Single-vintage `v16` forensic audit (India stress test; 6 figures + 14 Appendix A cards) | [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf) | [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md) |
-| **White Paper II** | Twelve-release longitudinal audit (`v5–v16`, 36 CSVs / 23.9 GB; Page 8 repaired in `v1.3.0`) | [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf) | [`docs/cross-version-india-audit.md`](./docs/cross-version-india-audit.md) |
-| **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
-| **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (11 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
-| **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
+| **White Paper I** | Single-vintage `v16` forensic audit (India stress test; 6 figures + 14 Appendix A cards) | [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf) | [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md) |
+| **White Paper II** | Twelve-release longitudinal audit (`v5–v16`, 36 CSVs / 23.9 GB; Page 8 repaired in `v1.3.0`) | [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf) | [`docs/cross-version-india-audit.md`](./docs/cross-version-india-audit.md) |
+| **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
+| **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (11 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
+| **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
 
-* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.1/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/RELEASE_NOTES_v1.3.0.md`](./docs/RELEASE_NOTES_v1.3.0.md) for the full changelog).
+* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/RELEASE_NOTES_v1.3.0.md`](./docs/RELEASE_NOTES_v1.3.0.md) for the full changelog).
 
 ## Exact Source Versions & Data Handling
 
@@ -136,11 +136,11 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
     └── wp3_fig*.png / wp3_card_*.png             # WP3 6 global figures & 8 Appendix A cards
 ```
 
-> Raw V-Dem archives (`vdem-archive/`), local PDF build helpers (`local_build/`), raw terminal logs (`outputs/wp3/*.txt`), and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v1.3.0`)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.1).
+> Raw V-Dem archives (`vdem-archive/`), local PDF build helpers (`local_build/`), raw terminal logs (`outputs/wp3/*.txt`), and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v1.3.3`)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3).
 
 ## Figure Explainers
 
-Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.3.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.1) and in [`docs/figure-explainers.md`](./docs/figure-explainers.md)).
+Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.3.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) and in [`docs/figure-explainers.md`](./docs/figure-explainers.md)).
 
 ### WP1 Fig 1 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
 

@@ -1,6 +1,6 @@
 # End-to-End Replication & Verification Guide (White Papers I, II & III)
 
-This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.3.0`).
+This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.3.3`).
 
 > **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini 4 Neon baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
 
@@ -192,7 +192,7 @@ Verify all tracked CSVs, JSONs, figures, cards, documentation, and scripts again
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.0) into `./releases/`, verify all five PDFs with:
+If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) into `./releases/`, verify all five PDFs with:
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt
