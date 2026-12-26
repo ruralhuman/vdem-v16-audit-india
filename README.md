@@ -8,7 +8,7 @@ Open-science replication repository for the three-part methodological audit of t
 
 ## Published White Papers & Companion Releases (`v1.3.3`)
 
-All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.1`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
+All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
 
 | Document | Scope | Release PDF (`v1.3.3`) | Markdown Companion |
 | :--- | :--- | :--- | :--- |
