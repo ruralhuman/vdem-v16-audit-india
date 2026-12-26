@@ -2,11 +2,11 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/)
-[![Release](https://img.shields.io/badge/Release-v1.3.0-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.0)
+[![Release](https://img.shields.io/badge/Release-v1.3.1-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.1)
 
 Open-science replication repository for the three-part methodological audit of the **Varieties of Democracy (V-Dem)** measurement pipeline (`v5–v16`, DOI: `10.23696/vdemds26`) and **all ten V-Dem Annual Democracy Reports (2017–2026)**, moving from a single-vintage stress test on the **Republic of India (`country_id == 39`, `IND`)** (White Paper I) to a twelve-release longitudinal archive audit (White Paper II) and a 179-country global and publication-layer audit (White Paper III). Also includes a gated prompt workflow for cross-model LLM benchmarking against **Google Gemini 4 Neon**.
 
-## Published White Papers & Companion Releases (`v1.3.0`)
+## Published White Papers & Companion Releases (`v1.3.1`)
 
 All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.0)** (PDF binaries are kept out of Git history via `.gitignore`):
 
