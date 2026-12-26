@@ -296,7 +296,7 @@ This figure scales White Paper II's longitudinal drift test from India to **all 
 
 ### Panel B: Fixed-Year Revision Trajectories (Global vs. India)
 
-* **Global averages stay below zero across every calendar year:** Globally, **3,349 of 4,457 country-years (75.1%)** moved downward against earliest release ($p = 8.24 	imes 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 	imes 10^{-105}$).
+* **Global averages stay below zero across every calendar year:** Globally, **3,349 of 4,457 country-years (75.1%)** moved downward against earliest release ($p = 8.24 \times 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 \times 10^{-105}$).
 * **India tracks below the global average:** India's `v16 − earliest` curve (crimson triangles) sits negative in **25 of 25 years**, reaching its deepest trough (`−0.1244`) on fixed calendar year `2016` versus `v7.0`.
 
 ### Caveats & Summary Explainer
