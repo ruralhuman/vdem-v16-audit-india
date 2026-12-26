@@ -8,7 +8,7 @@ Open-science replication repository for the three-part methodological audit of t
 
 ## Published White Papers & Companion Releases (`v1.3.3`)
 
-All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
+All six publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
 
 | Document | Scope | Release PDF (`v1.3.3`) | Markdown Companion |
 | :--- | :--- | :--- | :--- |
@@ -17,6 +17,7 @@ All five publication PDFs and their cryptographic checksum manifest (`RELEASE_SH
 | **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
 | **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (11 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
+| **Full Visual Explainer Guide** | Non-expert illustrated synthesis of White Papers I–III (17 pages, 14 charts, analogies & glossary) | [`VDem_India_Trilogy_Visual_Explainer_Full.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_India_Trilogy_Visual_Explainer_Full.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 
 * **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/RELEASE_NOTES_v1.3.0.md`](./docs/RELEASE_NOTES_v1.3.0.md) for the full changelog).
 
