@@ -19,3 +19,5 @@ archive/
 ._*
 outputs/wp3/*.txt
 local_build/
+
+!docs/source_documents_manifest.csv

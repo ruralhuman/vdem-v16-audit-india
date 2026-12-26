@@ -108,6 +108,8 @@ def discover_democracy_report_pdfs(extra_dir: str = None) -> dict:
     if extra_dir:
         search_roots.append(Path(extra_dir).expanduser())
     search_roots.extend([
+        REPO / "vdem-archive" / "documents" / "publications",
+        REPO / "vdem-archive" / "documents",
         REPO,
         WORKSPACE,
         Path.home() / "Downloads",

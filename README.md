@@ -31,7 +31,11 @@ To keep Git history lightweight while preserving byte-for-byte reproducibility, 
 5. **Ten Annual Democracy Reports (`2017–2026`, White Paper III):** All ten flagship V-Dem Democracy Report PDFs (`620` pages, `295,396` words) cross-examined directly against V-Dem's archived Country-Year CSVs (`v7–v16`).
 6. **Checksum Pinning & Legacy Schema Notes:** Verify tracked repository artifacts against [`SHA256SUMS.txt`](./SHA256SUMS.txt) (`shasum -a 256 -c SHA256SUMS.txt`). Note that `v11` and `v11.1` coder-level slices share an identical SHA-256 hash, `Country-Year_V-Dem_CSV_4.zip` unpacks `v5`, and `V-Dem-DS-CY+Others-v6.csv` uses both semicolon delimiters (`sep=";"`) and European decimal commas (`decimal=","`). `outputs/india_coder_level_indicator_spread.csv` spans `1789–2025` (7,529 rows), with `1789–1799` restricted to `v2csprtcpt` and `v2psoppaut` across `v9.0–v16.0` (11 rows per pair).
 
+> **Full PDF Provenance & Checksums:** See [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md) and [`docs/source_documents_manifest.csv`](./docs/source_documents_manifest.csv) for exact page counts, official V-Dem URLs, and SHA-256 digests of all audited V-Dem methodology manuals and Democracy Report PDFs.
+
 ## Quick Start
+
+> **Full Developer Runbook:** For step-by-step sequential commands, local `vdem-archive/` layout, expected runtimes, and exact verification checkpoints across all three white papers, see **[`REPLICATION.md`](./REPLICATION.md)**.
 
 ```bash
 git clone https://github.com/ruralhuman/vdem-v16-audit-india.git
@@ -69,7 +73,7 @@ python3 scripts/wp3_row_vintage_flips.py
 python3 scripts/wp3_copi_sensitivity_matrix.py
 python3 scripts/wp3_global_coder_forensics.py
 python3 scripts/wp3_global_coder_forensics_part3.py
-python3 scripts/wp3_pdf_report_forensics.py --pdf-dir "$HOME/Downloads"
+python3 scripts/wp3_pdf_report_forensics.py
 python3 scripts/wp3_audit_dci_sd_bug_csv.py
 python3 scripts/wp3_make_figures.py
 python3 scripts/wp3_make_appendix_cards.py
@@ -85,6 +89,7 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 .
 ├── README.md                                     # Trilogy overview, setup, figure explainers & licensing
 ├── CITATION.cff                                  # Citation metadata manifest (Trilogy v1.3.0)
+├── REPLICATION.md                                # Sequential developer runbook & verification checkpoints
 ├── PromptGuide.md                                # Gated 6-prompt cross-model replication guide
 ├── requirements.txt                              # Python package dependencies (WP1–WP3)
 ├── SHA256SUMS.txt                                # Tracked-artifact SHA-256 checksum manifest (WP1–WP3)
@@ -95,6 +100,8 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── cross-version-india-audit.md              # WP2 cross-version v5–v16 India audit report
 │   ├── wp3-democracy-reports-global-audit.md     # WP3 global & 10-year Democracy Reports summary
 │   ├── figure-explainers.md                      # Companion Markdown figure explainers (WP1–WP3, 15 figs)
+│   ├── SOURCE_DOCUMENTS.md                       # Catalog & SHA-256 hashes of all audited V-Dem PDFs
+│   ├── source_documents_manifest.csv             # Machine-readable SHA-256 manifest of V-Dem source PDFs
 │   ├── RELEASE_NOTES_v1.3.0.md                   # v1.3.0 trilogy release notes
 │   ├── NOTES.md                                  # Workspace & audit notes
 │   └── cross_version_outputs/                    # WP2 36-CSV inventory, anchor matrix & drift CSVs
