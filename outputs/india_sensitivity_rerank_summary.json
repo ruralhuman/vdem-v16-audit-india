@@ -1,0 +1,26 @@
+{
+  "disclaimer": "Sensitivity/diagnostic view only; NOT a substitute for official V-Dem indices.",
+  "global_csv": "outputs/global_rank_sensitivity_2025.csv",
+  "india_global": [
+    {
+      "country_id": 39,
+      "country": "India",
+      "v2x_polyarchy": 0.377,
+      "global_rank_med": 105.0,
+      "global_rank_p16": 98.0,
+      "global_rank_p84": 111.0,
+      "global_rank_p025": 92.0,
+      "global_rank_p975": 120.0
+    }
+  ],
+  "slice_csv": "outputs/india_sensitivity_rerank_diagnostic.csv",
+  "india_slice": [
+    {
+      "country": "India",
+      "vdem_est": 0.377,
+      "boot_rank_median": 21.0,
+      "boot_rank_p16": 15.0,
+      "boot_rank_p84": 27.0
+    }
+  ]
+}

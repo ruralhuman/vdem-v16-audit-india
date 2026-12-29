@@ -627,3 +627,32 @@ This audit pipeline and white papers were directed, executed locally against off
 ## License & Attribution
 
 Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**, matching V-Dem's ShareAlike obligation. When adapting or redistributing derivative works, attribute both the V-Dem Institute (Coppedge et al., 2015–2026; DOI: `10.23696/vdemds26`) and Ajay Kumar (2026), note modifications, and keep the CC BY-SA 4.0 license.
+
+<!-- CROSS_AUDIT_SYNTHESIS_START -->
+---
+
+## Cross-Study Synthesis (v1.3.4): How V-Dem's Upstream Cracks Ripple Into Bond Markets & Causal Studies
+
+Linking our **V-Dem Audit Trilogy (`v5–v16`)** directly against our companion **WGI 2026 Sovereign Audit** ([`ruralhuman/wgi-sovereign-audit`](https://github.com/ruralhuman/wgi-sovereign-audit)) and **Grier & Grier (2026) Re-Audit** ([`ruralhuman/grier-2026-india-audit`](https://github.com/ruralhuman/grier-2026-india-audit)) via [`scripts/meta_audit_tests_1_to_3.py`](./scripts/meta_audit_tests_1_to_3.py) (outputs archived in [`outputs/meta_cross_audit/`](./outputs/meta_cross_audit/) and full patch notes in [`docs/PATCH_ERRATA_VDEM_v1.3.4.md`](./docs/PATCH_ERRATA_VDEM_v1.3.4.md)) demonstrates that V-Dem's upstream measurement vulnerabilities travel straight into sovereign bond ratings, foreign-aid cliffs, and peer-reviewed synthetic controls.
+
+### 1. The Measurement Cascade — From Divided Expert Panels to Bond-Market Blur
+
+![The Measurement Cascade](./figures/cross_audit/01_measurement_cascade.jpg)
+
+* **Plain-English Explainer:** Think of global governance rankings like a three-tier water pipe. At the top, V-Dem pours small, polarized expert panels through a narrow funnel (`Kish N_eff < 5`, wide inter-coder disagreement, and downward historical drift). In the middle, the World Bank's WGI tilts its balance beam toward tightly agreeing NGOs (`73.9%` of India's 2025 Voice & Accountability weight, including V-Dem at `13.59%`, alongside commercial risk desks at `25.5%` vs. just `0.59%` for Gallup and IMD surveys). At the bottom, that tilted signal trips three high-stakes gates: U.S. MCC foreign-aid vetoes (`0.000` cutoff), Fitch sovereign credit ratings (`22.1%` #1 weight; `-0.962` notches per 100× population jump), and synthetic-control studies.
+* **Verified Cross-Study Checksum (`Test 3`, `n = 171` sovereigns):** Across 171 matched economies in Fitch's April 2026 SRM, higher V-Dem posterior uncertainty (`v2x_polyarchy_sd`, Spearman `rho = +0.4608`, `p < 0.0001`), raw inter-coder polarization (`raw_sd`, `rho = +0.2617`, `p = 0.0005`, HC3 OLS `p = 0.000001`), IRT weight inequality (`max_min_beta_ratio`, `rho = +0.2552`, `p = 0.0008`), and Kish effective-sample collapse (`neff_ratio`, `rho = -0.1823`, `p = 0.017`) all significantly predict wider direct empirical 90% Fitch credit-rating blur — even after controlling for GDP per capita and population. *(Note: On the bottom-right graphic, `p = 0.0526` is the exact `1/19` permutation floor; `-$1,095` is Grier & Grier's 2023 income gap.)*
+
+### 2. The Self-Erasing Ledger — Why Which Year You Download Changes the Causal Verdict
+
+![The Self-Erasing Ledger](./figures/cross_audit/03_self_erasing_ledger.jpg)
+
+* **Plain-English Explainer:** Imagine an accounting book whose past entries fade downward every spring even though history already happened. When researchers download a newer vintage of that ledger and run a causal model on the exact same historical years, the moving ink itself can flip a statistically insignificant result into a headline "collapse." Locking past years after a **3-year hard vintage freeze** prevents hindsight rewrites from corrupting replication.
+* **Verified Cross-Study Checksum (`Test 1` & `Test 3`):** Holding an 18-donor emerging-market synthetic-control panel strictly fixed on `1984–2019` and merely swapping V-Dem `v10` for `v16` deepens India's `v2x_polyarchy` gap by **-27.9%** (`-0.1055` → `-0.1350`), flipping its exact permutation rank from **#3/19 (`p = 0.158`, null)** to **#1/19 (`p = 0.0526`)**, and deepens `v2x_rule` by **-51.3%** (`-0.0431` → `-0.0652`). Across `168` nations, steeper V-Dem downward drift (`v16 − v10`) also comoves with steeper WGI 2026 downward revisions on identical 2023 data (`rho = +0.1697`, `p = 0.0273`). *(Editorial note: Exact CSV-verified figures for India are V-Dem 2016 `v7.0 → v16` `0.6484 → 0.5240` (`-0.1244`), 2025 EDI `0.377`, WGI 2014–2023 composite `+6.19 pp → +0.95 pp` (`-85%`), and WGI 2023 vintage shifts RL `-0.255` / VA `-0.189`.)*
+
+### 3. One Country, Four Witnesses — Multi-Index Triangulation & WGI Vintage Reconciliation
+
+![One Country, Four Witnesses](./figures/cross_audit/04_one_country_four_witnesses.jpg)
+
+* **Plain-English Explainer:** No single measuring instrument should ever act as judge, jury, and executioner for a nation of 1.45 billion people. Placing four independent gauges around the same compass — **V-Dem** (expert panels), **World Bank WGI** (multi-source composite), **WJP 2026** (factor-level rule-of-law audit), and **Penn World Table 11.0 / World Bank WDI** (macroeconomic accounts) — separates real institutional debates from single-index artifacts.
+* **Verified Vintage & Benchmark Note:** Pre-merged `e_wbgi_*` columns audited in White Paper I (`e_wbgi_rle +0.077`, `e_wbgi_gee +0.464`, `e_wbgi_cce +0.176`) reflect the pre-overhaul legacy WGI vintage prior to WGI 2026's retroactive 2023 RL revision (`-0.255`). Triangulating with **TI CPI** (`36 → 39` in 2023; `36 → 38` in 2024) and **WJP 2026** (`18/18` emerging-market peers: Audit/Review `+0.0739`, Executive Corruption `+0.0676`, Civil Justice `+0.0296` vs. Criminal Justice `-0.0558`, Judicial Checks `-0.0596`) confirms a split-screen institutional reality. *(Editorial note: India's exact verified V-Dem v16 LDI is `0.260`, WGI 2023 VA vintage shift is `-0.189`, and WGI 2026 demeaned SCM VA is `-0.515`; see [`docs/PATCH_ERRATA_VDEM_v1.3.4.md`](./docs/PATCH_ERRATA_VDEM_v1.3.4.md).)*
+<!-- CROSS_AUDIT_SYNTHESIS_END -->

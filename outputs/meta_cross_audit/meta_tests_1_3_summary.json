@@ -1,0 +1,86 @@
+{
+  "test1": {
+    "status": "ok",
+    "n_rows": 120,
+    "vintages": [
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16"
+    ],
+    "shifts_v10_to_v16": {
+      "v2x_polyarchy": {
+        "v10_att": -0.10553,
+        "v16_att": -0.13501,
+        "delta": -0.02948,
+        "pct_change_mag": -27.94,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 3,
+        "rank_v16": 1
+      },
+      "v2x_libdem": {
+        "v10_att": -0.12712,
+        "v16_att": -0.12746,
+        "delta": -0.00034,
+        "pct_change_mag": -0.27,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 1,
+        "rank_v16": 1
+      },
+      "v2x_corr": {
+        "v10_att": 0.08182,
+        "v16_att": 0.03575,
+        "delta": -0.04607,
+        "pct_change_mag": -56.31,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 5,
+        "rank_v16": 7
+      },
+      "v2x_jucon": {
+        "v10_att": 0.13577,
+        "v16_att": 0.22204,
+        "delta": 0.08627,
+        "pct_change_mag": 63.54,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 1,
+        "rank_v16": 3
+      },
+      "v2x_rule": {
+        "v10_att": -0.0431,
+        "v16_att": -0.06519,
+        "delta": -0.02209,
+        "pct_change_mag": -51.25,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 6,
+        "rank_v16": 5
+      },
+      "v2x_freexp_altinf": {
+        "v10_att": -0.21101,
+        "v16_att": -0.22581,
+        "delta": -0.0148,
+        "pct_change_mag": -7.01,
+        "greece_wt_v10": 0.0,
+        "greece_wt_v16": 0.0,
+        "rank_v10": 2,
+        "rank_v16": 1
+      }
+    }
+  },
+  "test2": {
+    "status": "ok",
+    "n_rows": 20
+  },
+  "test3": {
+    "status": "ok",
+    "n_pairs": 79,
+    "matched_polities": 176
+  }
+}
