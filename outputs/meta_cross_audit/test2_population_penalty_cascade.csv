@@ -1,0 +1,21 @@
+family,variable,label,sample,controls,n,b_log10pop,se_hc3,t_hc3,p_hc3,partial_r,penalty_100x_pop
+V-Dem v16,v2elpeace,Electoral Violence (Absolute Rubric),all_countries,gdp_only,157,-0.48447,0.08696,-5.571,0.0,-0.388,-0.96893
+V-Dem v16,v2elpeace,Electoral Violence (Absolute Rubric),all_countries,gdp_plus_region_fe,157,-0.48673,0.09076,-5.363,0.0,-0.3899,-0.97347
+V-Dem v16,v2elpeace,Electoral Violence (Absolute Rubric),competitive_edi_ge_035,gdp_only,107,-0.51759,0.0918,-5.638,0.0,-0.4955,-1.03517
+V-Dem v16,v2elpeace,Electoral Violence (Absolute Rubric),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.51658,0.10011,-5.16,0.0,-0.4931,-1.03316
+V-Dem v16,v2elvotbuy,Vote Buying [Natural Placebo],all_countries,gdp_only,157,-0.1787,0.11169,-1.6,0.109599,-0.123,-0.35741
+V-Dem v16,v2elvotbuy,Vote Buying [Natural Placebo],all_countries,gdp_plus_region_fe,157,-0.21716,0.10257,-2.117,0.034233,-0.1598,-0.43433
+V-Dem v16,v2elvotbuy,Vote Buying [Natural Placebo],competitive_edi_ge_035,gdp_only,107,-0.18004,0.12568,-1.432,0.152004,-0.1414,-0.36008
+V-Dem v16,v2elvotbuy,Vote Buying [Natural Placebo],competitive_edi_ge_035,gdp_plus_region_fe,107,-0.22283,0.12212,-1.825,0.068041,-0.1897,-0.44567
+V-Dem v16,v2x_polyarchy,Electoral Democracy (EDI),all_countries,gdp_only,171,-0.0704,0.02162,-3.257,0.001127,-0.2275,-0.14081
+V-Dem v16,v2x_polyarchy,Electoral Democracy (EDI),all_countries,gdp_plus_region_fe,171,-0.06263,0.02085,-3.004,0.002666,-0.2383,-0.12527
+V-Dem v16,v2x_polyarchy,Electoral Democracy (EDI),competitive_edi_ge_035,gdp_only,107,-0.03942,0.01465,-2.691,0.007129,-0.2422,-0.07884
+V-Dem v16,v2x_polyarchy,Electoral Democracy (EDI),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.04529,0.0151,-2.999,0.002713,-0.3144,-0.09058
+V-Dem v16,v2x_libdem,Liberal Democracy (LDI),all_countries,gdp_only,171,-0.06544,0.02067,-3.166,0.001545,-0.221,-0.13087
+V-Dem v16,v2x_libdem,Liberal Democracy (LDI),all_countries,gdp_plus_region_fe,171,-0.06188,0.02063,-3.0,0.002701,-0.2416,-0.12375
+V-Dem v16,v2x_libdem,Liberal Democracy (LDI),competitive_edi_ge_035,gdp_only,107,-0.04149,0.01701,-2.44,0.0147,-0.2229,-0.08298
+V-Dem v16,v2x_libdem,Liberal Democracy (LDI),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.0482,0.01812,-2.659,0.007829,-0.2873,-0.09639
+Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),all_countries,gdp_only,171,-0.36394,0.123,-2.959,0.003088,-0.2132,-0.72788
+Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),all_countries,gdp_plus_region_fe,171,-0.38165,0.11883,-3.212,0.001319,-0.2428,-0.7633
+Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),competitive_edi_ge_035,gdp_only,107,-0.33242,0.1231,-2.7,0.006926,-0.2505,-0.66484
+Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.3502,0.1307,-2.679,0.007376,-0.3273,-0.7004
