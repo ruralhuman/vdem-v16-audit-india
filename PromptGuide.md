@@ -70,7 +70,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 ## 4. Script Edge Cases & Comparison Rubric
 
 ### Known Script Edge Cases to Flag for Testers
-* In `audit_vdem_v16_deep.py`, `ind_25` and `ind_13` assume `India` is present in `2025` and `2013` before indexing `.iloc[0]`.
+* In `audit_vdem_v16_deep.py`, baseline lookups for `2025`, `2013`, and `2014` are guarded via `get_india_year_row()` (see `docs/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
 * In `audit_vdem_beta_weights.py`, election-related `v2el*` indicators (except `v2elembaut`) default to `yr = 2024`, whereas `v2elembaut` uses `2025`.
 
 ### Scoring Agreement vs. Divergence Across Models

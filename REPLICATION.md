@@ -171,6 +171,14 @@ python3 scripts/wp3_audit_dci_sd_bug_csv.py
 
 ---
 
+### Optional Cross-Study Synthesis (Tests 1–3, `v1.3.4`)
+
+```bash
+python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta_cross_audit
+```
+
+---
+
 ## Step 5 — Regenerate Publication Figures & Appendix A Cards
 
 ```bash
@@ -192,7 +200,7 @@ Verify all tracked CSVs, JSONs, figures, cards, documentation, and scripts again
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) into `./releases/`, verify all five PDFs with:
+If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) into `./releases/`, verify all six PDFs with:
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt

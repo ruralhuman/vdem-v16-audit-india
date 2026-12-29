@@ -6,12 +6,12 @@ Non-expert, publication-ready walkthroughs for all fifteen quantitative figures 
 
 ## Quick Index
 
-* [WP1 Fig 1: V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits](#wp1-fig-1--v-dem-collapse-vs-world-bank-wgi--coder-count-deficits)
-* [WP1 Fig 2: Partial Residuals for Population & GDP](#wp1-fig-2--partial-residuals-for-population--gdp)
-* [WP1 Fig 3: League-Table Ranks & 68% HPD Overlap](#wp1-fig-3--league-table-ranks--68-hpd-overlap)
-* [WP1 Fig 4: Bridge vs. India-Only Coders](#wp1-fig-4--bridge-vs-india-only-coders)
-* [WP1 Fig 5: Selective Attrition Bias & Rating Polarization](#wp1-fig-5--selective-attrition-bias--rating-polarization)
-* [WP1 Fig 6: Multiplicative Drag & Coder Attrition](#wp1-fig-6--multiplicative-drag--coder-attrition)
+* [WP1 Fig 1: Multiplicative Drag & Coder Attrition](#wp1-fig-1--multiplicative-drag--coder-attrition)
+* [WP1 Fig 2: Selective Attrition Bias & Rating Polarization](#wp1-fig-2--selective-attrition-bias--rating-polarization)
+* [WP1 Fig 3: Bridge vs. India-Only Coders](#wp1-fig-3--bridge-vs-india-only-coders)
+* [WP1 Fig 4: League-Table Ranks & 68% HPD Overlap](#wp1-fig-4--league-table-ranks--68-hpd-overlap)
+* [WP1 Fig 5: Partial Residuals for Population & GDP](#wp1-fig-5--partial-residuals-for-population--gdp)
+* [WP1 Fig 6: V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits](#wp1-fig-6--v-dem-collapse-vs-world-bank-wgi--coder-count-deficits)
 * [WP2 Fig 1: Country-Year Retroactive Drift (2000–2025)](#wp2-fig-1--country-year-retroactive-drift-20002025)
 * [WP2 Fig 2: Mean Sub-Component Delta Across Transition Checks](#wp2-fig-2--mean-sub-component-delta-across-transition-checks)
 * [WP2 Fig 3: Inter-Coder Dispersion Over Time](#wp2-fig-3--inter-coder-dispersion-over-time)
@@ -26,7 +26,7 @@ Non-expert, publication-ready walkthroughs for all fifteen quantitative figures 
 
 ## WP1 Fig 1 — Multiplicative Drag & Coder Attrition
 
-![WP1 Fig 6](../images/wp1_fig6_multiplicative_drag_and_nr.png)
+![WP1 Fig 1](../images/wp1_fig6_multiplicative_drag_and_nr.png)
 
 This figure connects **how V-Dem combines scores** (Panel A) to **how many experts are actually left doing the rating** (Panel B) for India from 2010 to 2025.
 
@@ -53,7 +53,7 @@ This figure connects **how V-Dem combines scores** (Panel A) to **how many exper
 
 ## WP1 Fig 2 — Selective Attrition Bias & Rating Polarization
 
-![WP1 Fig 5](../images/wp1_fig5_attrition_bias_and_polarization.png)
+![WP1 Fig 2](../images/wp1_fig5_attrition_bias_and_polarization.png)
 
 This figure pairs two diagnostics about the experts who rate India in V-Dem: **who left the panel over the last decade** (Panel A) and **how sharply the remaining experts disagree with one another** (Panel B).
 
@@ -84,7 +84,7 @@ Panel B shows **100% stacked bars** of how active India coders split across the 
 
 ## WP1 Fig 3 — Bridge vs. India-Only Coders
 
-![WP1 Fig 4](../images/wp1_fig4_bridge_vs_india_only_coders.png)
+![WP1 Fig 3](../images/wp1_fig4_bridge_vs_india_only_coders.png)
 
 This figure compares two groups of V-Dem experts who rated India on five core indicators: **Cross-Country Bridge Coders (South Asia)** (blue-slate bars, experts who also score neighboring countries to anchor scales) versus **India-Only Coders (Uncalibrated)** (red-rust bars, experts focused only on India). The central takeaway is that **who is on the panel—and how long they have been rating—strongly shapes both the level of India's scores and how sharply they appear to fall**.
 
@@ -119,7 +119,7 @@ Panel B tracks **average change among coders present across the window** (bars l
 
 ## WP1 Fig 4 — League-Table Ranks & 68% HPD Overlap
 
-![WP1 Fig 3](../images/wp1_fig3_ranks_85_120_hpd_overlap.png)
+![WP1 Fig 4](../images/wp1_fig3_ranks_85_120_hpd_overlap.png)
 
 This chart makes a simple point about **false precision**: a single headline rank (like **#106**) looks exact, yet once you plot each country’s uncertainty range, India sits inside a wide statistical tie band.
 
@@ -148,7 +148,7 @@ This chart makes a simple point about **false precision**: a single headline ran
 
 ## WP1 Fig 5 — Partial Residuals for Population & GDP
 
-![WP1 Fig 2](../images/wp1_fig2_partial_residuals_pop_gdp.png)
+![WP1 Fig 5](../images/wp1_fig2_partial_residuals_pop_gdp.png)
 
 This figure tests whether a country’s **population size** is associated with lower V-Dem scores *after* accounting for how rich the country is (GDP per capita). In plain terms, it asks: **do bigger countries get penalized on V-Dem scores even when you compare them to countries at the same income level?**
 
@@ -183,7 +183,7 @@ Each dot is a country. Both axes use **residuals**—meaning “what is left ove
 
 ## WP1 Fig 6 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
 
-![WP1 Fig 1](../images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
+![WP1 Fig 6](../images/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
 
 This figure pairs two side-by-side charts to make a single core argument: **V-Dem’s steep downgrade of India does not match other major governance benchmarks (Panel A), and that downgrade happens inside a global system where a large share of countries are rated by very small expert panels (Panel B).**
 

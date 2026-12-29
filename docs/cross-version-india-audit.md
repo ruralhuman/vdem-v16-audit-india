@@ -79,7 +79,8 @@ Comparing `v16` against the earliest available archive release for each overlapp
    git commit -m "feat: add cross-version India V-Dem audit (v5-v16) script and report"
    git push origin main
    ```
-   ## External Archive Cross-Version Audit (v5–v16, Dec 2026)
+
+## External Archive Cross-Version Audit (v5–v16, Dec 2026)
 
 - **Archive & Integrity**: 36 CSVs (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level on `<external-archive>`, verified against `vdem-archive/SHA256SUMS.txt` with overlapping sub-releases (`v11`/`v11.1`, `v6`/`v6.1`/`v6.2`, `v7`/`v7.1`) retained in `header_inventory.csv`.
 - **Layer A (Country-Year Drift)**: Refreshed `header_inventory.csv` (37 releases), `india_anchor_matrix.csv` (62 rows), `india_component_decomp.csv` (18 rows), and `india_retroactive_drift.csv` (26 rows).

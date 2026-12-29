@@ -2,26 +2,26 @@
 
 **License:** All images in this directory are released under **CC BY-SA 4.0** (attribute Ajay Kumar / mutursprache.de and V-Dem v16, DOI: `10.23696/vdemds26`), provided no third-party non-CC BY-SA 4.0 assets are embedded.
 
-Visual assets used in White Paper I (V-Dem v16 single-release audit) and White Paper II (V-Dem v5–v16 longitudinal audit). For detailed non-expert walkthroughs of the nine quantitative charts, see [`../docs/figure-explainers.md`](../docs/figure-explainers.md) and the release PDF `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`.
+Visual assets used across the V-Dem Audit Trilogy (White Papers I, II & III). For detailed non-expert walkthroughs of all fifteen quantitative charts (and see `../figures/cross_audit/` for the cross-study editorial plates), see [`../docs/figure-explainers.md`](../docs/figure-explainers.md) and the release PDF `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`.
 
 ## White Paper I — Methodological Flaw Explainers (`wp1_flaw_01`–`wp1_flaw_14`)
 
-> Note: Captions below are provisional working drafts pending visual verification against each PNG.
+Verified 14-plate public-explainer series matching White Paper I (`Table 2.1` & `Appendix A`):
 
-* `wp1_flaw_01.png` — **Headline rank over-interpretation:** Treating a single democracy rank as an exact verdict rather than an estimate.
-* `wp1_flaw_02.png` — **Thin expert panels:** Low coder counts (`nr`) leave many indicators with little statistical cushion.
-* `wp1_flaw_03.png` — **Selective attrition:** Early or more favorable raters leaving can tilt long-term comparisons.
-* `wp1_flaw_04.png` — **Bridge vs. local gap:** Regional bridge coders and country-only raters can disagree sharply on levels and trends.
-* `wp1_flaw_05.png` — **Rating polarization:** Wide spread across the `0–4` scale undercuts claims of unified expert consensus.
-* `wp1_flaw_06.png` — **Multiplicative drag:** Compounding formulas can penalize single-pillar drops more harshly than additive ones.
-* `wp1_flaw_07.png` — **Benchmark divergence:** Sharp V-Dem drops can conflict with other governance or administrative indicators.
-* `wp1_flaw_08.png` — **Scale & population effects:** Country size and complexity can confound raw cross-national comparisons.
-* `wp1_flaw_09.png` — **Overlapping uncertainty bands:** Broad tie neighborhoods weaken claims of clean rank separation.
-* `wp1_flaw_10.png` — **Sub-component opacity:** Hidden weights and aggregation choices heavily shape headline scores.
-* `wp1_flaw_11.png` — **Baseline sensitivity:** Shifting start or anchor years changes how steep a decline looks.
-* `wp1_flaw_12.png` — **Aggregation blind spots:** National averages can flatten uneven institutional or regional conditions.
-* `wp1_flaw_13.png` — **Retroactive drift:** Later releases revising past years complicates certainty about historical turns.
-* `wp1_flaw_14.png` — **Narrative amplification:** Fragile index shifts often harden into unquestioned headlines and briefs.
+* `wp1_flaw_01.png` — **Flaw #1 · The Empty Judge's Table (`*_nr` Floor Breach):** Up to `48.0%` of countries fall below V-Dem's 5-coder assumption on High Courts and `21.3%–23.4%` of 2025 election countries violate the `≤ 3` "do not use" floor.
+* `wp1_flaw_02.png` — **Flaw #2 · The Restaurant Where Only Critics Stayed (Selective Attrition):** India's active panel shrank `48.2%` (`2013/14–2024/25`); departing coders rated India higher at baseline on `13/20` core indicators (`+0.86` on Elections).
+* `wp1_flaw_03.png` — **Flaw #3 · The "Expert Consensus" That Doesn't Exist (Polarization & LOCO):** Raw ratings span the full `0–4` scale (`2-2-2-2` deadlock on Media Censorship; dropping one anonymous coder swings 5-coder panels up to `±0.50`).
+* `wp1_flaw_04.png` — **Flaw #4 · The "South Asian Silo" (Broken Cross-Regional Calibration):** `7/7` active India bridge coders link exclusively to South Asian neighbors; zero active coders bridge to OECD, European, East Asian, or Latin American peers.
+* `wp1_flaw_05.png` — **Flaw #5 · The Single-Country Echo Chamber (Bridge vs. India-Only Schism):** Bridge coders rate India `+1.14` to `+2.17` higher on `4/5` core indicators (`EMB` autonomy is the lone exception at `-0.57`), while a 3-coder Post-2005 India-Only clique drives harsh scores across multiple pillars.
+* `wp1_flaw_06.png` — **Flaw #6 · The Hidden Volume Knobs (`*_beta` & Kish `N_eff` Collapse):** Unequal IRT weights collapse India's 5 High Court coders to `Kish N_eff = 2.83` (`2` coders = `80.2%` weight) and grant uncalibrated India-Only coders higher mean `*_beta` in `14/20` indicators.
+* `wp1_flaw_07.png` — **Flaw #7 · The English-Only Ivory Tower (Recruitment Homogeneity):** `85%` academics (`75%` PhDs), `81%` English-only, zero South Asian survey languages or Regional Centers, and `100%` withheld Post-Survey Questionnaire (`PSQ`) metadata.
+* `wp1_flaw_08.png` — **Flaw #8 · Unfinished Math (23 Unconverged `v16` Variables):** `23` variables failed Gelman-Rubin convergence—including `v2cltrnslw`, `v2elrgstry`, `v2exdjcbhg`, and `2/3` Egalitarian Democracy pillars—yet feed straight into headline ranks and `RoW`.
+* `wp1_flaw_09.png` — **Flaw #9 · The Blurry Photo Finish (False Precision & 28-Rank Tie Band):** India (`#106`, `0.377 [0.333, 0.422]`) overlaps `25` countries across Ranks `#92–#119` (`68%` HPD; `95%` simulation span `#92–#120`).
+* `wp1_flaw_10.png` — **Flaw #10 · Moving Goalposts, Impossible Math & Sloppy QA:** Static-ruler threshold assumption, hindsight UI revisions, BFA Heywood cases (`>1.00` uniqueness: `v2lgfunds = 3.052`, `v2lginvstp = 2.527`, `v2cafres = 1.175`), and v16 manual slips (`68%` vs. `70%` HPD, ghost Appendix F).
+* `wp1_flaw_11.png` — **Flaw #11 · The Built-In Penalty Against Big Countries (Population-Scale Placebo):** Absolute-count `v2elpeace` shows partial `r = -0.496` (`p < 0.0001`) with `log10(Pop)` controlling for GDP/cap & region, while proportionally worded `v2elvotbuy` shows no penalty (`p = 0.152`).
+* `wp1_flaw_12.png` — **Flaw #12 · The Multiplying Report Card Cliff (`v2x_mpi` & `^1.585`):** Additive Polyarchy (`0.631`) and equal 5-pillar mean (`0.707`) stay above `0.50`, while multiplicative `v2x_mpi` (`0.123`) drags India below the binary "Electoral Autocracy" cliff.
+* `wp1_flaw_13.png` — **Flaw #13 · The Scoreboard That Ignores the Game (Electoral Outcomes & Stale Inputs):** Excludes turnout and India's 2024 coalition seat-share shift (`55.8% → 44.2%`), stitches `158` colonial years into `*_stock`, and bundles stale `v12` school-curriculum inputs.
+* `wp1_flaw_14.png` — **Flaw #14 · When Reality Contradicts the Ranking (Benchmark Divergence & Peers):** Pre-merged legacy World Bank `WGI`, `TI CPI`, Freedom House `PR`, and Lexical Index moved up or held steady (`2013–2024`), while `11/21` higher-ranked peers score lower on Clean Elections.
 
 ## White Paper I — Quantitative Charts
 
@@ -46,7 +46,7 @@ Visual assets used in White Paper I (V-Dem v16 single-release audit) and White P
 
 | File | Paper | Generator Script | Description |
 | :--- | :--- | :--- | :--- |
-| `wp3_fig1_global_retroactive_drift.png` | WP3 Fig 1 | `scripts/wp3_make_figures.py` | Regional asymmetry & fixed-year trajectories of global retroactive downward drift across 179 polities (`v5–v16`, sign test $p = 8.24 	imes 10^{-247}$). |
+| `wp3_fig1_global_retroactive_drift.png` | WP3 Fig 1 | `scripts/wp3_make_figures.py` | Regional asymmetry & fixed-year trajectories of global retroactive downward drift across 179 polities (`v5–v16`, sign test $p = 8.24 \times 10^{-247}$). |
 | `wp3_fig2_row_rewrites_and_india.png` | WP3 Fig 2 | `scripts/wp3_make_figures.py` | India's retroactively rewritten `RoW` vintage matrix (`v8–v16`) and the erased DR 2020 global autocracy majority (`354` tier flips / `187` binary flips). |
 | `wp3_fig3_copi_sensitivity_dashboard.png` | WP3 Fig 3 | `scripts/wp3_make_figures.py` | Replication of the four Co-PIs' dissent on `v16`: India's `63.1%` share of global democratic population drop & `68% HPD` vs. `95% CI` significance counts. |
 | `wp3_fig4_global_coder_neff_and_bridges.png` | WP3 Fig 4 | `scripts/wp3_make_figures.py` | Worldwide effective sample collapse (`92.2%` judicial `Kish N_eff < 5`) and cross-regional active bridge shares across 18 G20 & top-populous nations (`v16`, 824,711 rows). |
