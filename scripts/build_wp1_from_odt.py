@@ -77,6 +77,14 @@ TEXT_FIXES = [
     ("v2elrgstryt", "v2elrgstry†"),
     # Normalize AI collaboration label phrasing (keep APA citation block accurate)
     (
+        "without external scraping. Between 2013 and 2024",
+        "without external scraping (note: pre-merged e_wbgi_* columns reflect the pre-overhaul legacy WGI vintage prior to WGI 2026's retroactive 2023 RL -0.255 revision; WJP 2026 triangulation confirms a split screen). Between 2013 and 2024",
+    ),
+    (
+        "when a simple linear blend of Electoral Democracy and Liberal Component (0.575) gives 0.476 (+0.216 higher).",
+        "when removing only the ^1.585 exponent lifts LDI from 0.260 to 0.346 (+0.086) and removing the multiplicative interaction too gives a linear blend of 0.476 (+0.216 total).",
+    ),
+    (
         "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI 4 NEON)",
         "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI — RELEASE v1.3.4)",
     ),

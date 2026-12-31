@@ -429,7 +429,7 @@ This figure scales White Paper II's longitudinal drift test from India to **all 
 
 #### Panel B: Fixed-Year Revision Trajectories (Global vs. India)
 
-* **Global averages stay below zero across every calendar year:** Globally, **3,349 of 4,457 country-years (75.1%)** moved downward against earliest release ($p = 8.24 \times 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 \times 10^{-105}$).
+* **Global averages stay below zero across every calendar year:** Treating nations independently, **153 of 179 countries (85.5%, country-level sign test p = 4.32 × 10⁻²³; fixed `v10`: 136/179, p = 1.91 × 10⁻¹²)** moved net downward, alongside **3,349 of 4,457 country-years (75.1%)** revised downward against earliest release ($p = 8.24 \times 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 \times 10^{-105}$).
 * **India tracks below the global average:** India's `v16 − earliest` curve (crimson triangles) sits negative in **25 of 25 years**, reaching its deepest trough (`−0.1244`) on fixed calendar year `2016` versus `v7.0`.
 
 #### Caveats & Summary Explainer
@@ -478,7 +478,8 @@ Between 2024 and 2026, **four of V-Dem's five Principal Investigators** (Coppedg
 #### Panel B: `68% HPD` (~1 SD) vs. `95% CI` (`1.96 SD`) Significance Counts
 
 * **Crimson bars (V-Dem Report standard, 68% HPD):** Flags `52` LDI declines and `51` EDI declines over `2015→2025`, plus `3` LDI declines in `2024→2025`.
-* **Navy bars (Academic 95% standard):** Cuts 10-year LDI declines by **`53.8%`** (`52 → 24`, leaving **`148/179` or `82.7%`** unchanged), cuts 10-year EDI declines by **`56.9%`** (`51 → 22`), and eliminates **`100%`** of 1-year LDI declines (`0/179` in `2024→2025`).
+* **Teal bars (Exact two-sided 95% difference test):** Cuts 10-year LDI declines by **`32.7%`** (`52 → 35`, leaving `133/179` or `74.3%` unchanged), EDI by **`35.3%`** (`51 → 33`), Clean Elections (`23 → 16`), and 1-year LDI (`3 → 2`).
+* **Navy bars (Conservative non-overlapping 95% CIs):** Cuts 10-year LDI declines by **`53.8%`** (`52 → 24`, leaving **`148/179` or `82.7%`** unchanged), cuts 10-year EDI declines by **`56.9%`** (`51 → 22`), and eliminates **`100%`** of 1-year LDI declines (`0/179` in `2024→2025`).
 
 #### Caveats & Summary Explainer
 
@@ -497,7 +498,7 @@ White Paper I demonstrated that India's 5 High Court coders collapse to `2.83` e
 #### Panel A: Nominal `nr` vs. Effective `Kish N_eff` Across All 179 Countries
 
 * **Grey bars (`Nominal nr < 5`):** Countries visibly below V-Dem's 5-coder assumption (e.g., `48.0%` on High Court Independence).
-* **Amber + Crimson bars (`Kish N_eff < 5` and `≤ 3`):** Once unequal IRT `*_beta` weights are accounted for, **`92.2%`** of all countries fall below `5` effective coders on High Courts (**`30.2%`** breach V-Dem's `≤ 3` "do not use" floor, including Sweden `2.85` and Australia `2.86`), **`86.6%`** on Media Censorship (`17` silent breaches passing nominal `nr ≥ 5` yet collapsing `≤ 3`), and **`83.8%`** on unconverged Transparent Laws.
+* **Amber + Crimson bars (`Kish N_eff < 5` and `≤ 3`):** Once unequal IRT `*_beta` weights are accounted for, **`92.2%`** of all countries fall below `5` effective coders on High Courts (**`30.2%`** breach V-Dem's `≤ 3` "do not use" floor, including Sweden `2.85` and Australia `2.86`), **`86.6%`** on Media Censorship (`17` silent breaches passing nominal `nr ≥ 5` yet collapsing `≤ 3`), and **`83.8%`** on unconverged Transparent Laws. *(Under IRT Fisher-information `β²` weights, High Court Kish N_eff < 5 reaches **`99.4%`** (`178/179`; `64.8% ≤ 3`; India `2.10`).)*
 
 #### Panel B: Cross-Regional Active Bridge Coders Across 18 G20 & Populous Polities
 

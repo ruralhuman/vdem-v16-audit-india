@@ -219,11 +219,26 @@ def render_pdf(md_body: str, out_pdf: Path, footer_label: str, fig_pat: str) -> 
         f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<style>{make_css(footer_label)}</style></head><body>{html_body}</body></html>'
     )
-    weasyprint.HTML(string=full_html, base_url=str(FE_MD.parent)).write_pdf(str(out_pdf))
+    weasyprint.HTML(string=_clean_safe_tags(full_html), base_url=str(FE_MD.parent)).write_pdf(str(out_pdf))
     rd = PdfReader(str(out_pdf))
     all_t = "\n".join((pg.extract_text() or "") for pg in rd.pages)
     leaks = len(re.findall(r"\$|\\to|\\Delta|\\approx|\\ne\b|\\times", all_t))
     print(f"[BUILT] {out_pdf.name}: {len(rd.pages)} pp., {n_imgs} figs, {leaks} LaTeX leaks, missing={missing}")
+
+
+
+def _clean_safe_tags(html_str: str) -> str:
+    for old, new in [
+        ("&lt;i&gt;", "<i>"),
+        ("&lt;/i&gt;", "</i>"),
+        ("&lt;sub&gt;", "<sub>"),
+        ("&lt;/sub&gt;", "</sub>"),
+        ("&lt;sup&gt;", "<sup>"),
+        ("&lt;/sup&gt;", "</sup>"),
+        ("<i></i><sub>eff</sub>", "<i>N</i><sub>eff</sub>"),
+    ]:
+        html_str = html_str.replace(old, new)
+    return html_str  # _CLEAN_SAFE_TAGS
 
 
 def main() -> None:
