@@ -125,8 +125,8 @@ def make_css(footer_label: str) -> str:
 }}
 body {{
     font-family: "DejaVu Serif", Georgia, serif;
-    font-size: 8.6pt;
-    line-height: 1.43;
+    font-size: 8.5pt;
+    line-height: 1.39;
     color: #1A2332;
     margin: 0;
 }}
@@ -187,10 +187,10 @@ code {{
 img {{
     display: block;
     max-width: 100%;
-    max-height: 92mm;
+    max-height: 84mm;
     width: auto;
     height: auto;
-    margin: 4pt auto 6pt auto;
+    margin: 3pt auto 5pt auto;
     border: 0.5pt solid #D8E0EA;
     page-break-inside: avoid;
 }}

@@ -71,6 +71,10 @@ TEXT_FIXES = [
         "Kish N_eff collapses to 2.83 on High Court Independence",
         "Kish N_eff collapses to 2.83 (2.10 under IRT β² weights) on High Court Independence",
     ),
+    # Close Electoral Autocracy quote & fix v2elrgstryt label
+    ("labeled 'Electoral Autocracy.", "labeled 'Electoral Autocracy'."),
+    ("labeled 'Electoral Autocracy ", "labeled 'Electoral Autocracy' "),
+    ("v2elrgstryt", "v2elrgstry†"),
     # Normalize AI collaboration label phrasing (keep APA citation block accurate)
     (
         "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI 4 NEON)",

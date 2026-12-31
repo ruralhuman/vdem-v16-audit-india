@@ -356,6 +356,7 @@ def build_html(t: dict[str, str]) -> str:
     <tr><th>Audited Corpus</th><td>All 10 official V-Dem Annual Democracy Reports (2017–2026; 620 pp., 295,396 words in <code>vdem-archive/democracy-reports/</code>) + 36 SHA-256 verified CSV archives (23.9 GB, <code>v5–v16</code>) + 824,711 <code>v16</code> coder-level rows</td></tr>
     <tr><th>Cross-Study Linkage</th><td>WGI 2026 Sovereign Audit (<code>v2.1</code>, 215 economies / Fitch SRM <code>n=171</code>) &amp; Grier &amp; Grier (2026) Re-Audit (18-donor SCM)</td></tr>
     <tr><th>Replication Repository</th><td>https://github.com/ruralhuman/vdem-v16-audit-india (Release <b><code>v1.3.4</code></b>; scripts under <code>scripts/wp3_*.py</code> &amp; <code>scripts/meta_audit_tests_1_to_3.py</code>)</td></tr>
+    <tr><th>Build Provenance</th><td>v1.3.4 hardened rebuild (Dec 31, 2026) &middot; v1.3.5 typography &amp; metadata polish pass</td></tr>
     <tr><th>License</th><td>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</td></tr>
   </tbody>
 </table>
