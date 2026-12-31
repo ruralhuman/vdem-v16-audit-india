@@ -2,24 +2,24 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/)
-[![Release](https://img.shields.io/badge/Release-v1.3.3-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/Release-v1.3.4-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.4)
 
 Open-science replication repository for the three-part methodological audit of the **Varieties of Democracy (V-Dem)** measurement pipeline (`v5–v16`, DOI: `10.23696/vdemds26`) and **all ten V-Dem Annual Democracy Reports (2017–2026)**, moving from a single-vintage stress test on the **Republic of India (`country_id == 39`, `IND`)** (White Paper I) to a twelve-release longitudinal archive audit (White Paper II) and a 179-country global and publication-layer audit (White Paper III). Also includes a gated prompt workflow for cross-model LLM benchmarking against **Google Gemini 4 Neon**.
 
-## Published White Papers & Companion Releases (`v1.3.3`)
+## Published White Papers & Companion Releases (`v1.3.4`)
 
-All six publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3)** (PDF binaries are kept out of Git history via `.gitignore`):
+All six publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.4)** (PDF binaries are kept out of Git history via `.gitignore`):
 
-| Document | Scope | Release PDF (`v1.3.3`) | Markdown Companion |
+| Document | Scope | Release PDF (`v1.3.4`) | Markdown Companion |
 | :--- | :--- | :--- | :--- |
-| **White Paper I** | Single-vintage `v16` forensic audit (India stress test; 6 figures + 14 Appendix A cards) | [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf) | [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md) |
-| **White Paper II** | Twelve-release longitudinal audit (`v5–v16`, 36 CSVs / 23.9 GB; Page 8 repaired in `v1.3.0`) | [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf) | [`docs/cross-version-india-audit.md`](./docs/cross-version-india-audit.md) |
-| **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
-| **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (11 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
-| **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
-| **Full Visual Explainer Guide** | Non-expert illustrated synthesis of White Papers I–III (17 pages, 14 charts, analogies & glossary) | [`VDem_India_Trilogy_Visual_Explainer_Full.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/VDem_India_Trilogy_Visual_Explainer_Full.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
+| **White Paper I** | Single-vintage `v16` forensic audit (India stress test; 6 figures + 14 Appendix A cards) | [`VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf) | [`docs/coder-77283-diagnostic-appendix.md`](./docs/coder-77283-diagnostic-appendix.md) |
+| **White Paper II** | Twelve-release longitudinal audit (`v5–v16`, 36 CSVs / 23.9 GB; Page 8 repaired in `v1.3.0`) | [`VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_v5-v16_Longitudinal_Audit_India_mutursprache-v1.0-clean.pdf) | [`docs/cross-version-india-audit.md`](./docs/cross-version-india-audit.md) |
+| **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
+| **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (12 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
+| **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
+| **Full Visual Explainer Guide** | Non-expert illustrated synthesis of White Papers I–III (17 pages, 14 charts, analogies & glossary) | [`VDem_India_Trilogy_Visual_Explainer_Full.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/VDem_India_Trilogy_Visual_Explainer_Full.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 
-* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.3/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/RELEASE_NOTES_v1.3.0.md`](./docs/RELEASE_NOTES_v1.3.0.md) for the full changelog).
+* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.4/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/PATCH_ERRATA_VDEM_v1.3.4.md`](./docs/PATCH_ERRATA_VDEM_v1.3.4.md) for the full changelog).
 
 ## Exact Source Versions & Data Handling
 
@@ -89,7 +89,7 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 ```text
 .
 ├── README.md                                     # Trilogy overview, setup, figure explainers & licensing
-├── CITATION.cff                                  # Citation metadata manifest (Trilogy v1.3.0)
+├── CITATION.cff                                  # Citation metadata manifest (Trilogy v1.3.4)
 ├── REPLICATION.md                                # Sequential developer runbook & verification checkpoints
 ├── PromptGuide.md                                # Gated 6-prompt cross-model replication guide
 ├── requirements.txt                              # Python package dependencies (WP1–WP3)
@@ -103,7 +103,7 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── figure-explainers.md                      # Companion Markdown figure explainers (WP1–WP3, 15 figs)
 │   ├── SOURCE_DOCUMENTS.md                       # Catalog & SHA-256 hashes of all audited V-Dem PDFs
 │   ├── source_documents_manifest.csv             # Machine-readable SHA-256 manifest of V-Dem source PDFs
-│   ├── RELEASE_NOTES_v1.3.0.md                   # v1.3.0 trilogy release notes
+│   ├── PATCH_ERRATA_VDEM_v1.3.4.md                   # v1.3.0 trilogy release notes
 │   ├── NOTES.md                                  # Workspace & audit notes
 │   └── cross_version_outputs/                    # WP2 36-CSV inventory, anchor matrix & drift CSVs
 ├── scripts/
@@ -127,6 +127,10 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 │   ├── wp3_make_figures.py                      # WP3 6 high-DPI quantitative figures (300 DPI)
 │   ├── wp3_pdf_report_forensics.py              # WP3 automated 10-year Democracy Report PDF-vs.-CSV audit
 │   └── wp3_row_vintage_flips.py                 # WP3 global RoW flips & erased autocracy majority (v8–v16)
+│   ├── build_figure_explainers_pdf.py           # WeasyPrint builder for WP1–WP2 & WP3 figure explainer PDFs
+│   ├── build_wp1_from_odt.py                    # Non-destructive ODT XML/image patcher + LibreOffice PDF export
+│   ├── build_wp2_longitudinal_pdf.py            # WeasyPrint builder for WP2 from live CSVs & 300-DPI figs
+│   └── build_wp3_global_audit_pdf.py            # WeasyPrint builder for WP3 from live CSVs, figs & cards
 ├── outputs/
 │   ├── *.csv / *.json                            # WP1 & WP2 derived verification tables
 │   ├── wp3/                                      # WP3 global drift, RoW, Co-PI, coder & PDF audit tables
@@ -138,11 +142,11 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
     └── wp3_fig*.png / wp3_card_*.png             # WP3 6 global figures & 8 Appendix A cards
 ```
 
-> Raw V-Dem archives (`vdem-archive/`), local PDF build helpers (`local_build/`), raw terminal logs (`outputs/wp3/*.txt`), and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v1.3.3`)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3).
+> Raw V-Dem archives (`vdem-archive/`), local PDF build helpers (`local_build/`), raw terminal logs (`outputs/wp3/*.txt`), and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v1.3.4`)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.4).
 
 ## Figure Explainers
 
-Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) and in [`docs/figure-explainers.md`](./docs/figure-explainers.md)).
+Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.4) and in [`docs/figure-explainers.md`](./docs/figure-explainers.md)).
 
 ### WP1 Fig 1 — Multiplicative Drag & Coder Attrition
 
@@ -367,7 +371,7 @@ This chart shows **retroactive revision drift**—how much V-Dem’s latest rele
 
 #### How to Read & What Stands Out
 
-* **Axes & series:** Horizontal axis is historical year ($2000$–$2025$); vertical axis is `v16` minus an earlier release (below $0.00$ = downward revision; above $0.00$ = upward revision). Solid blue is `v16 − earliest`; dashed orange is `v16 − v10`.
+* **Axes & series:** Horizontal axis is historical year ($2000$–$2025$); vertical axis is `v16` minus an earlier release (below $0.00$ = downward revision; above $0.00$ = upward revision). Solid crimson is `v16 − earliest`; dashed navy is `v16 − v10`.
 * **Mostly downward revisions:** Almost all points sit below zero, with `v16 − earliest` reaching a trough near $-0.12$ around **2016** before rebounding toward $0.00$ in **2023–2024**.
 * **Vintage sensitivity:** In `2000–2004`, `v16 − v10` is more negative than `v16 − earliest`, and around `2010–2011` it rises near or slightly above $0.00$.
 
@@ -376,7 +380,7 @@ This chart shows **retroactive revision drift**—how much V-Dem’s latest rele
 * **IRT re-estimation:** New coders, anchors, or priors can revise historical years without proving bad faith.
 * **Changing baselines:** `v16 − earliest` mixes different starting vintages across years.
 
-> **What this figure shows:** Historical scores for India in V-Dem are not frozen in time; later releases frequently revise past years downward. Comparing `v16` against the earliest available release (`v16 − earliest`, blue) shows persistent negative deltas across `2000–2024`, reaching their deepest trough around `2016` before narrowing toward `2023–2024`. Comparing against a single fixed vintage (`v16 − v10`, orange) shows similar mid-to-late-2010s downward pressure while highlighting how sensitive revision deltas are to the chosen reference release.
+> **What this figure shows:** Historical scores for India in V-Dem are not frozen in time; later releases frequently revise past years downward. Comparing `v16` against the earliest available release (`v16 − earliest`, crimson) shows persistent negative deltas across `2000–2024`, reaching their deepest trough around `2016` before narrowing toward `2023–2024`. Comparing against a single fixed vintage (`v16 − v10`, navy) shows similar mid-to-late-2010s downward pressure while highlighting how sensitive revision deltas are to the chosen reference release.
 
 ---
 
@@ -400,16 +404,16 @@ This bar chart breaks down **which parts of V-Dem’s electoral-democracy score 
 
 ![WP2 Fig 3](images/wp2_fig3_india_coder_spread.png)
 
-This line chart tracks **coder disagreement over time** (`Mean Std Dev`) for India across four focus indicators from roughly `1789` to `2025`: `v2csprtcpt` (blue, civil society participation), `v2juhcind` (orange, High Court independence), `v2mecenefm` (green, media censorship effort), and `v2psoppaut` (red, party/opposition autonomy).
+This line chart tracks **coder disagreement over time** (`Inter-Coder Std. Dev.`, raw `0–4` scale) for India across four focus indicators in the deduplicated `v16` coder archive (`1900–2025`): `v2csprtcpt` (civil society participation), `v2juhcind` (High Court independence), `v2mecenefm` (media censorship), and `v2psoppaut` (opposition autonomy).
 
 #### What Stands Out & Caveats
 
-* **Pre-1900 flat zero:** Reflects coverage gaps, sparse coding, or pre-panel baselines rather than guaranteed unanimity.
-* **20th-century plateaus & late-1970s spike:** Multi-decade steps give way to a sharp shared spike around `1975–1980` (peaking near $1.7$ for `v2psoppaut`).
-* **Modern divergence:** After 2000, series become more jagged, with `v2juhcind` climbing toward $\approx 1.0$.
-* **Caveats:** Disagreement $\ne$ error on its own, and small panels can produce narrow spikes.
+* **Emergency-era spike:** Multi-decade plateaus give way to a sharp shared spike during `1975–1977` (peaking near `1.73–1.77` for `v2psoppaut` and `v2mecenefm`).
+* **Post-2014 divergence:** `v2juhcind` climbs near `1.30` and `v2mecenefm` reaches `1.20–1.40` by `2024–2025`.
+* **Caveats:** Disagreement $
+e$ error on its own, and small panels can produce narrow spikes.
 
-> **What this figure shows:** Inter-coder disagreement on India's V-Dem focus indicators has shifted dramatically across eras rather than staying constant. After sitting flat at $0.00$ prior to 1900, the four series move in multi-decade plateaus, hit a sharp shared spike around the late 1970s (peaking near $1.7$ for party/opposition autonomy), and then turn more volatile in the 21st century—most visibly as High Court independence dispersion rises toward $\approx 1.0$ in recent years.
+> **What this figure shows:** Inter-coder disagreement on India's V-Dem focus indicators has shifted across historical regimes, with a sharp 1975–1977 spike and renewed post-2014 dispersion.
 
 ### WP3 Fig 1 — Global Retroactive Downward Drift (`v5–v16`, 179 Polities)
 

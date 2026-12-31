@@ -204,7 +204,7 @@ Verify all tracked CSVs, JSONs, figures, cards, documentation, and scripts again
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.3`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.3) into `./releases/`, verify all six PDFs with:
+If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.4`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.4) into `./releases/`, verify all six PDFs with:
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt
