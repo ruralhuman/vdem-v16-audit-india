@@ -1456,7 +1456,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.3)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.4)</td>
   </tr></table>
 </section>
 
@@ -1516,7 +1516,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <p class="lead">V-Dem combines five democratic pillars (Suffrage, Elected Officials, Clean Elections, Freedom of Association, Freedom of Expression) into one score. How you combine decimals changes whether a country lands above or below the 0.50 “Autocracy” cliff.</p>
 
   <div class="analogy">
-    <strong>Plain-English Analogy &mdash; Multiplying Exam Grades:</strong> Suppose a student scores 100%, 100%, 70%, 50%, and 50% on five exams. Their average is a solid <b>74% (Pass)</b>. Multiply those five decimals together (1.0 &times; 1.0 &times; 0.7 &times; 0.5 &times; 0.5) and the score crashes to <b>17.5% (Fail)</b>.
+    <strong>Plain-English Analogy &mdash; Multiplying Exam Grades:</strong> Suppose a student scores 100%, 100%, 58%, 50%, and 46% on five exams. Their average is a solid <b>71% (Pass)</b>. Multiply those five decimals together (1.0 &times; 1.0 &times; 0.58 &times; 0.50 &times; 0.46) and the score crashes to <b>13% (Fail)</b> (unrounded India inputs: <b>12.3%</b>).
   </div>
 
   <div class="chart-wrap">
@@ -1674,7 +1674,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <div class="chart-wrap">
     <img src="data:image/png;base64,{charts['f06']}" alt="Kish Neff Collapse">
-    <div class="caption"><b>Figure 6:</b> Top: Concentration of IRT reliability weights inside India’s 5-coder 2025 High Court panel (Kish <i>N</i><sub>eff</sub> = 2.83). Bottom: Global share of all coded countries in V-Dem v16 falling below 5 effective judges (amber) and &le; 3 “do not use” effective judges (crimson).</div>
+    <div class="caption"><b>Figure 6:</b> Top: Concentration of IRT reliability weights inside India’s 5-coder 2025 High Court panel (Kish <i>N</i><sub>eff</sub> = 2.83 linear / 2.10 &beta;&sup2;). Bottom: Global share of all coded countries in V-Dem v16 falling below 5 effective judges (amber) and &le; 3 “do not use” effective judges (crimson).</div>
   </div>
 
   <div class="callout navy">
@@ -1755,7 +1755,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <table class="cols"><tr>
     <td class="card forest-top">
       <div class="ctitle">Why the Placebo Is Bulletproof</div>
-      Critics might ask: “Maybe big countries just happen to be less democratic?” V-Dem’s own questionnaire rules that out: right inside the <em>same</em> Clean Elections index, <b>Vote Buying</b> is worded proportionally (“what % of voters?”)—and the population penalty completely vanishes (<code>p = 0.152</code>).
+      Critics might ask: “Maybe big countries just happen to be less democratic?” V-Dem’s own questionnaire rules that out: right inside the <em>same</em> Clean Elections index, <b>Vote Buying</b> is worded proportionally (“what % of voters?”)—and the population penalty fails significance at 5% (<code>r = -0.190, p = 0.068 n.s.</code>; GDP-only <code>p = 0.152</code>).
     </td>
     <td class="card terra-top">
       <div class="ctitle">11 of Earth’s 15 Giants = “Autocracy”</div>
@@ -1765,7 +1765,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <div class="dark-banner">
     <span class="tag">Ask This Question</span>
-    “When absolute-count questions punish big countries (<i>r</i> = -0.496) while proportional questions inside the exact same index do not (<i>p</i> = 0.152), is V-Dem measuring autocracy—or population size?”
+    “When absolute-count questions punish big countries (<i>r</i> = -0.493, <i>p</i> &lt; 0.0001) while proportional questions inside the exact same index pass at 5% (<i>p</i> = 0.068; GDP-only 0.152), is V-Dem measuring autocracy—or population size?”
   </div>
 
   <table class="footer"><tr>
@@ -1907,7 +1907,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <table class="cols"><tr>
     <td class="card forest-top">
       <div class="ctitle">What Standard Science Shows</div>
-      At standard 95% confidence, <b>82.7%</b> of countries show no statistically significant 10-year LDI change. Continuous countries above 0.50 LDI dipped just <b>-1.5%</b> (66 &rarr; 65), and average Clean Elections across electoral regimes actually <b>rose +0.0044</b>!
+      Under exact 95% diff tests, 10-yr LDI declines fall 52 &rarr; 35 (<b>74.3%</b> flat; 1-yr = 2); under non-overlapping 95% CIs, 52 &rarr; 24 (<b>82.7%</b> flat; 1-yr = 0/179). Header-stripped evaluative alarmism (ex-<code>autocratiz*</code>): <b>3.09&times;</b>. Continuous countries above 0.50 LDI dipped just <b>-1.5%</b> (66 &rarr; 65), and average Clean Elections across electoral regimes actually <b>rose +0.0044</b>!
     </td>
     <td class="card terra-top">
       <div class="ctitle">Escalating Institutional Distancing</div>
@@ -1976,9 +1976,9 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
         <li><b>#106 is false precision:</b> India’s 68% error bar overlaps 25 nations (#92–#119), and 20,000 global draws give a 95% rank span of <b>#92–#120</b> (median #105).</li>
         <li><b>Math &amp; cutoff manufacture the label:</b> Suffrage (1.00) and Elected Officials (0.996) didn’t budge; official ratings give 3/4–4/4 on elections &amp; courts; additive EDI is 0.631 before multiplicative drag pulls it below 0.50.</li>
         <li><b>Thin, divided, siloed juries:</b> Active India coders fell 39 &rarr; 16 (5 on courts; Kish <i>N</i><sub>eff</sub> = 2.83); 0/21 bridge outside South Asia; India’s coder SD (1.11) is 10.9&times; Sweden’s.</li>
-        <li><b>Built-in big-country penalty:</b> Proven via a natural placebo (absolute election violence <i>r</i> = -0.496 vs. proportional vote-buying <i>p</i> = 0.152).</li>
+        <li><b>Built-in big-country penalty:</b> Proven via a natural placebo (GDP+Region FE: violence <i>r</i> = -0.493 vs. vote-buying <i>p</i> = 0.068 n.s.; GDP-only <i>p</i> = 0.152).</li>
         <li><b>Asymmetric history rewriting:</b> 25/25 India years drifted downward; Western baselines updated symmetrically (50.0%) vs. 80%–93% downward in Global South &amp; Top-15 populous states.</li>
-        <li><b>Internal split &amp; QA cracks:</b> 4 of 5 Co-PIs dissented; 95% CI cuts 1-yr LDI drops to 0/179; impossible Popoviciu SDs shipped in 179/179 nations for 6 years.</li>
+        <li><b>Internal split &amp; QA cracks:</b> 4 of 5 Co-PIs dissented; 95% CI cuts 1-yr LDI drops to 0/179; impossible Popoviciu SDs shipped in 179/179 nations (113,523 all-year cells) for 6 years.</li>
       </ul>
     </td>
 
@@ -1986,7 +1986,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       <div class="ctitle" style="color:{TERRA};">Do NOT Say This (Not Supported by the Files)</div>
       <ul class="clean">
         <li><b>Do not claim secret orders or rigged knobs:</b> The files contain zero evidence that experts were told how to score or that reliability weights (<code>*_beta</code>) were hand-edited (on High Courts, the model actually discounts the harsh 0-rater!).</li>
-        <li><b>Do not claim raw scores never fell:</b> Plain averages among remaining coders genuinely dropped (2014 &rarr; 2024 elections fell 3.37 &rarr; 2.57). The audit documents measurement noise, bias, and exaggeration—not zero debate.</li>
+        <li><b>Do not claim raw scores never fell:</b> Plain averages among remaining coders genuinely dropped (2014 &rarr; 2024 elections fell 3.37 &rarr; 2.57 overall; 3.14 &rarr; 2.57 among stayers). The audit documents measurement noise, bias, and exaggeration—not zero debate.</li>
         <li><b>Do not say “Western nations always rank high”:</b> Counterexamples exist inside the index (Hungary sits inside India’s tie band; the USA has 0.96 polarization SD). Say <b>asymmetric calibration &amp; revision drift</b>—it is bulletproof.</li>
         <li><b>Do not claim “nothing in India deserves scrutiny”:</b> Separating flawed global rankings from real, healthy democratic debate is what earns credibility with journalists, scholars, and citizens alike.</li>
       </ul>
@@ -2080,7 +2080,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </table>
 
   <div class="callout navy" style="margin-top:12px;">
-    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.3</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
+    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.4</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
     <b>Repository:</b> <code>github.com/ruralhuman/vdem-v16-audit-india</code> &nbsp;&middot;&nbsp; <b>Publication:</b> <code>mutursprache.de</code> (ISSN 3056-6541)
   </div>
 
@@ -2106,7 +2106,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       </td>
       <td class="back-meta-card terra">
         <div class="k">Open-Science Archive</div>
-        <div class="v"><b>GitHub (v1.3.3)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
+        <div class="v"><b>GitHub (v1.3.4)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
       </td>
       <td class="back-meta-card forest">
         <div class="k">Edition &amp; License</div>

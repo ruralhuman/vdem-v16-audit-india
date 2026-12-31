@@ -235,7 +235,7 @@ This chart shows **retroactive revision drift**—how much V-Dem’s latest rele
 
 ### How to Read & What Stands Out
 
-* **Axes & series:** Horizontal axis is historical year ($2000$–$2025$); vertical axis is `v16` minus an earlier release (below $0.00$ = downward revision; above $0.00$ = upward revision). Solid blue is `v16 − earliest`; dashed orange is `v16 − v10`.
+* **Axes & series:** Horizontal axis is historical year ($2000$–$2025$); vertical axis is `v16` minus an earlier release (below $0.00$ = downward revision; above $0.00$ = upward revision). Solid crimson is `v16 − earliest`; dashed navy is `v16 − v10`.
 * **Mostly downward revisions:** Almost all points sit below zero, with `v16 − earliest` reaching a trough near $-0.12$ around **2016** before rebounding toward $0.00$ in **2023–2024**.
 * **Vintage sensitivity:** In `2000–2004`, `v16 − v10` is more negative than `v16 − earliest`, and around `2010–2011` it rises near or slightly above $0.00$.
 
@@ -244,7 +244,7 @@ This chart shows **retroactive revision drift**—how much V-Dem’s latest rele
 * **IRT re-estimation:** New coders, anchors, or priors can revise historical years without proving bad faith.
 * **Changing baselines:** `v16 − earliest` mixes different starting vintages across years.
 
-> **What this figure shows:** Historical scores for India in V-Dem are not frozen in time; later releases frequently revise past years downward. Comparing `v16` against the earliest available release (`v16 − earliest`, blue) shows persistent negative deltas across `2000–2024`, reaching their deepest trough around `2016` before narrowing toward `2023–2024`. Comparing against a single fixed vintage (`v16 − v10`, orange) shows similar mid-to-late-2010s downward pressure while highlighting how sensitive revision deltas are to the chosen reference release.
+> **What this figure shows:** Historical scores for India in V-Dem are not frozen in time; later releases frequently revise past years downward. Comparing `v16` against the earliest available release (`v16 − earliest`, crimson) shows persistent negative deltas across `2000–2024`, reaching their deepest trough around `2016` (`-0.1244`) before narrowing toward `2023–2024`. Comparing against a single fixed vintage (`v16 − v10`, navy) shows similar mid-to-late-2010s downward pressure while highlighting how sensitive revision deltas are to the chosen reference release.
 
 ---
 
@@ -392,7 +392,7 @@ This dual-panel chart pairs a ten-country benchmark of expert disagreement again
 ### Panel B: Six-Year Corrupted `v2xdl_delib_sd` in Official CSVs (`v9–v16`)
 
 * **Horizontal dashed line (`0.50`):** **Popoviciu's mathematical upper bound**—no variable bounded on `[0, 1]` can ever have a standard deviation above `0.500`.
-* **Crimson bars (`v9`–`v14`, DR 2019–2024):** Official archived CSVs shipped `v2xdl_delib_sd` with a global median of **`0.632–0.633`** (`0.596–0.666` across **`179/179` countries**, `1,074` impossible cells) while LDI SD (navy line) stayed normal at `~0.044`.
+* **Crimson bars (`v9`–`v14`, DR 2019–2024):** Official archived CSVs shipped `v2xdl_delib_sd` with a global median of **`0.632–0.633`** (`0.596–0.666` across **`179/179` countries**, `113,523 / 113,523` all-year cells = `100%`, incl. `1,074` terminal-year cells) while LDI SD (navy line) stayed normal at `~0.044`.
 * **Teal bars (`v15`–`v16`):** Silently fixed to `0.103–0.104` (`0/179 > 0.50`) with zero published errata.
 
 ### Caveats & Summary Explainer
@@ -413,6 +413,7 @@ This figure summarizes the automated forensic text audit of all **10 V-Dem Annua
 
 * **Solid crimson line (Alarmist lexicon per 10,000 words):** Climbs **`5.89×`** from `21.3` (`2017`) and `29.5` (`2018`) to **`125.6` (`2025`)** and **`114.2` (`2026`)**.
 * **Dashed navy line (Statistical uncertainty lexicon per 10,000 words):** Stays flat near `9.4–13.1`, pushing the **Alarm-to-Uncertainty Ratio** from `2.25×` (`2017–2018`) to `10.04×` (`2025–2026`).
+* **Dash-dot amber line (Header-stripped evaluative only, ex-`autocratiz*`):** Isolates evaluative crisis terms after stripping headers/running titles and shows a **`3.09×`** surge.
 * **Shaded background bands:** Mark the four-stage escalation of front-cover disclaimers—from `Stage 0` (none in `2017`) to `Stage 2` (`2025–2026`), which distances the Democracy Report from **the V-Dem Institute itself**.
 
 ### Panel B: Ten-Year Forensic Audit Matrix (`DR 2017–2026`)

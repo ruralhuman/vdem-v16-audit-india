@@ -300,9 +300,9 @@ def chart_p5_scale_and_benchmarks() -> str:
         "Voting Irregularities\n(Absolute/hybrid)",
         "Vote Buying [PLACEBO]\n(Proportional: '% voters')",
     ]
-    r_abs = [0.496, 0.275, 0.242, 0.200, 0.141]
-    p_txt = ["r = -0.496 (p<0.0001)", "r = -0.275 (p=0.005)", "r = -0.242 (p=0.003)",
-             "r = -0.200 (p=0.004)", "r = -0.141 (p=0.152 n.s.)"]
+    r_abs = [0.493, 0.317, 0.314, 0.279, 0.190]
+    p_txt = ["r = -0.493 (p<0.0001)", "r = -0.317 (p=0.0054)", "r = -0.314 (p=0.0027)",
+             "r = -0.279 (p=0.0037)", "r = -0.190 (p=0.068 n.s.)"]
     c_p = [CRIMSON, TERRA, NAVY, AMBER, FOREST]
 
     y1 = np.arange(len(vars_p))
@@ -752,7 +752,7 @@ def build_html(charts: dict[str, str]) -> str:
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.3)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.4)</td>
   </tr></table>
 </section>
 
@@ -905,7 +905,7 @@ def build_html(charts: dict[str, str]) -> str:
   <table class="cols"><tr>
     <td class="card terra-top">
       <div class="ctitle">The Natural Placebo Proof</div>
-      Controlling for wealth (GDP/cap) &amp; world region, absolute-count election violence (“no one died”) strongly penalizes population (<b>r = -0.496</b>). Right inside the <em>same</em> index, proportionally worded vote-buying (“% of voters”) has <b>zero penalty</b> (p = 0.152).
+      Controlling for wealth (GDP/cap) &amp; world region, absolute-count election violence (“no one died”) strongly penalizes population (<b>r = -0.493, p &lt; 0.0001</b>). Right inside the <em>same</em> index, proportionally worded vote-buying (“% of voters”) passes at &alpha; = 0.05 (<b>r = -0.190, p = 0.068 n.s.</b>; GDP-only p = 0.152).
     </td>
     <td class="card navy-top">
       <div class="ctitle">11 of 15 Giants = “Autocracy”</div>
@@ -948,7 +948,7 @@ def build_html(charts: dict[str, str]) -> str:
 
   <table class="cols"><tr>
     <td class="card terra-top">
-      <div class="ctitle">Global Asymmetry (p = 8.2e-247)</div>
+      <div class="ctitle">Global Asymmetry (153/179, p = 4.3e-23)</div>
       Across 179 nations (v5–v16), <b>75.1%</b> of 4,457 country-years revised downward. Against fixed v10, Western Europe &amp; N. America sat at <b>50.0% symmetric</b> (EDI -0.0007, LDI +0.0020; Switzerland &amp; Denmark 0/20 down), vs. Africa <b>88.2%</b>, MENA <b>85.7%</b> &amp; Top-15 Populous <b>93.3%</b>.
     </td>
     <td class="card amber-top">
@@ -997,7 +997,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card forest-top">
       <div class="ctitle">95% Science vs. 68% Headlines</div>
-      Reports use a loose 68% (~1 SD) alarm. At standard <b>95% CI</b>, <b>0 of 179</b> countries had a 1-yr LDI decline (2024–25) and 10-yr declines drop <b>-53.8%</b> (52 &rarr; 24; 82.7% flat). Continuous LDI &gt; 0.50 fell just <b>-1.5%</b> (66 &rarr; 65), and Clean Elections in electoral regimes <b>rose +0.0044</b>!
+      Reports use a loose 68% (~1 SD) alarm. Under exact <b>95% diff tests</b>, 10-yr LDI drops fall 52 &rarr; 35 (74.3% flat; 1-yr = 2); under non-overlapping <b>95% CIs</b>, 10-yr drops fall 52 &rarr; 24 (82.7% flat; 1-yr = 0/179). Header-stripped evaluative alarmism: <b>3.09&times;</b>. Continuous LDI &gt; 0.50 fell just <b>-1.5%</b> (66 &rarr; 65), and Clean Elections in electoral regimes <b>rose +0.0044</b>!
     </td>
     <td class="card terra-top">
       <div class="ctitle">Institutional Distancing (Stage 2)</div>
@@ -1043,7 +1043,7 @@ def build_html(charts: dict[str, str]) -> str:
         <li><b>#106 is false precision:</b> India’s 68% band overlaps 25 nations (#92–#119), and 20,000 global draws give a 95% rank span of <b>#92–#120</b> (median #105).</li>
         <li><b>The label comes from math &amp; a 0.50 line:</b> Suffrage (1.00) and Elected Officials (0.996) didn’t move; official ordinal scores give 3/4–4/4 on elections &amp; courts, while multiplicative drag pulls an additive 0.631 below 0.50.</li>
         <li><b>Small, divided, siloed juries:</b> Unique coders fell 39 &rarr; 16 (5 on courts, Kish N_eff = 2.83); 0/21 bridge outside South Asia; India’s coder SD (1.11) is 10.9&times; Sweden’s.</li>
-        <li><b>Big-country scale penalty:</b> Proven by a natural placebo (absolute violence r = -0.496 vs. proportional vote-buying p = 0.152).</li>
+        <li><b>Big-country scale penalty:</b> Proven by a natural placebo (GDP+Region FE: violence r = -0.493 vs. vote-buying p = 0.068 n.s.; GDP-only p = 0.152).</li>
         <li><b>Asymmetric history rewriting:</b> 25/25 India years drifted down; Western baselines updated symmetrically (50.0%) vs. 80–93% downward in Global South &amp; Top-15 populous states.</li>
         <li><b>Internal V-Dem split &amp; QA cracks:</b> 4 of 5 Co-PIs dissented; 95% CI eliminates 100% of 1-yr LDI drops; v9–v14 CSVs broke Popoviciu’s 0.50 SD ceiling for 6 straight years.</li>
       </ul>
@@ -1076,7 +1076,7 @@ def build_html(charts: dict[str, str]) -> str:
   </tr></table>
 
   <div class="callout navy">
-    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.3</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
+    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.4</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
   </div>
 
   <table class="footer"><tr>
