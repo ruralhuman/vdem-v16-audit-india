@@ -80,6 +80,8 @@ def main():
         else:
             n_gt_050, pct_gt_050, med_sd, mean_sd, min_sd, max_sd, ind_sd = 0, np.nan, np.nan, np.nan, np.nan, np.nan, np.nan
 
+        all_s = pd.to_numeric(df[sd_col], errors="coerce").dropna() if sd_col else pd.Series(dtype=float)
+        all_gt_050 = int((all_s > 0.50).sum()) if len(all_s) else 0
         ldi_med = round(float(pd.to_numeric(d[ldi_sd_col], errors="coerce").median()), 4) if ldi_sd_col else np.nan
         rows.append({
             "report_year": report_yr,
@@ -89,6 +91,9 @@ def main():
             "n_countries_sd": n_tot,
             "n_sd_gt_050": n_gt_050,
             "pct_sd_gt_050": pct_gt_050,
+            "all_yrs_n_sd": int(len(all_s)),
+            "all_yrs_n_sd_gt_050": all_gt_050,
+            "all_yrs_pct_sd_gt_050": round(100.0 * all_gt_050 / len(all_s), 2) if len(all_s) else np.nan,
             "median_dci_sd": med_sd,
             "mean_dci_sd": mean_sd,
             "min_dci_sd": min_sd,

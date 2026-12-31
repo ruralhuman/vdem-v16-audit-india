@@ -101,8 +101,8 @@ for v in [c for c in TARGET_INDICATORS if c in cy.columns]:
     if sub.empty:
         continue
     # Election vars use 2014 vs 2024; annual vars use 2013 vs 2025 (fallback 2024)
-    early_yr = 2014 if v.startswith("v2el") and v not in ["v2elembaut"] else 2013
-    late_yr = 2024 if v.startswith("v2el") and v not in ["v2elembaut"] else 2025
+    early_yr = 2014 if v.startswith("v2el") and v not in ["v2elembaut", "v2elembcap"] else 2013
+    late_yr = 2024 if v.startswith("v2el") and v not in ["v2elembaut", "v2elembcap"] else 2025
     s_early = sub[sub["year"] == early_yr].set_index("coder_id")[v]
     s_late = sub[sub["year"] == late_yr].set_index("coder_id")[v]
     if len(s_late) == 0:
@@ -163,7 +163,29 @@ print(loco_df.to_string(index=False))
 loco_df.to_csv("india_coder_loco_polarization_audit.csv", index=False)
 
 # 5. FORENSIC CHECK 5: Annual Trajectory of Stayers vs. All Coders for Core Media/Election Vars
+traj_rows = []
+for v in ["v2elfrfair", "v2elembaut", "v2mecenefm", "v2cltrnslw", "v2juhcind"]:
+    if v not in cy.columns:
+        continue
+    sub = cy[["coder_id", "year", v]].dropna()
+    early_yr = 2014 if v == "v2elfrfair" else 2013
+    late_yr = 2024 if v == "v2elfrfair" else 2025
+    stayers = set(sub[sub["year"] == early_yr]["coder_id"]) & set(sub[sub["year"] == late_yr]["coder_id"])
+    for yr, grp in sub.groupby("year"):
+        st_grp = grp[grp["coder_id"].isin(stayers)]
+        traj_rows.append({
+            "indicator": v,
+            "year": int(yr),
+            "n_all": int(len(grp)),
+            "all_mean": round(float(grp[v].mean()), 3),
+            "n_stayers": int(len(st_grp)),
+            "stayers_mean": round(float(st_grp[v].mean()), 3) if len(st_grp) else np.nan,
+        })
+if traj_rows:
+    pd.DataFrame(traj_rows).to_csv("india_coder_stayers_vs_all_trajectory.csv", index=False)
+
 print("\nExported:")
+print("  - india_coder_stayers_vs_all_trajectory.csv (annual stayers vs. all-coder means)")
 print("  - india_coder_level_2012_2025.csv (raw India extract)")
 print("  - india_coder_turnover_cohort_audit.csv (leavers vs. stayers vs. entrants)")
 print("  - india_coder_loco_polarization_audit.csv (exact distributions & single-coder leverage)")

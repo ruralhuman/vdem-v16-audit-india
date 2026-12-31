@@ -72,12 +72,29 @@ def version_label(vk: Tuple[int, ...]) -> str:
 
 
 def discover_sources(archive_dir: str, v16_csv: str) -> List[Tuple[Tuple[int, ...], str]]:
-    csvs = sorted(glob.glob(os.path.join(archive_dir, "**", "*.csv"), recursive=True))
+    csvs = [
+        p for p in sorted(glob.glob(os.path.join(archive_dir, "**", "*.csv"), recursive=True))
+        if not os.path.basename(p).startswith("._") and "__MACOSX" not in p.split(os.sep)
+    ]
     sources = [(parse_version(p), p) for p in csvs]
     if v16_csv and os.path.exists(v16_csv):
         sources.append(((16,), v16_csv))
     sources.sort(key=lambda item: item[0])
     return sources
+
+
+def canonical_cy_sources(sources: List[Tuple[Tuple[int, ...], str]]) -> List[Tuple[Tuple[int, ...], str]]:
+    """Keep one canonical Country-Year CSV per version (Full+Others > Other > Core)."""
+    best = {}
+    for vk, p in sources:
+        low = p.lower()
+        if "coder" in low:
+            continue
+        prio = 3 if ("full" in low and "other" in low) else (1 if "core" in low else 2)
+        score = (prio, os.path.getsize(p))
+        if vk not in best or score > best[vk][0]:
+            best[vk] = (score, p)
+    return [(vk, best[vk][1]) for vk in sorted(best.keys())]
 
 
 def build_header_inventory(sources: List[Tuple[Tuple[int, ...], str]], base_dir: str) -> pd.DataFrame:
@@ -254,13 +271,15 @@ def main() -> None:
     inv = build_header_inventory(sources, args.archive_dir)
     inv.to_csv(os.path.join(args.out_dir, "header_inventory.csv"), index=False)
 
-    anchor = build_anchor_matrix(sources)
+    cy_sources = canonical_cy_sources(sources)
+
+    anchor = build_anchor_matrix(cy_sources)
     anchor.to_csv(os.path.join(args.out_dir, "india_anchor_matrix.csv"), index=False)
 
-    decomp = build_component_decomp(sources)
+    decomp = build_component_decomp(cy_sources)
     decomp.to_csv(os.path.join(args.out_dir, "india_component_decomp.csv"), index=False)
 
-    drift = build_retroactive_drift(sources)
+    drift = build_retroactive_drift(cy_sources)
     drift.to_csv(os.path.join(args.out_dir, "india_retroactive_drift.csv"), index=False)
 
     print(f"Wrote 4 CSV outputs to: {args.out_dir}")

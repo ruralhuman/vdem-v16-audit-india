@@ -189,7 +189,21 @@ def main():
             else:
                 conf_mean = np.nan
 
-            g_term = g[g["yr"] == max_yr]
+            g_term = g[g["yr"] == max_yr].sort_values(date_col)
+            n_coders_term = int(g_term["coder_id"].nunique())
+            term_conf_vals = []
+            for cc in confs_present:
+                st = pd.to_numeric(g_term[cc].astype(str).str.replace(",", ".", regex=False), errors="coerce").dropna()
+                if len(st):
+                    term_conf_vals.append(st.values)
+            if term_conf_vals:
+                tc = np.concatenate(term_conf_vals)
+                if np.nanmedian(tc) > 1.5:
+                    tc = tc / 100.0
+                conf_term_mean = float(np.nanmean(tc))
+            else:
+                conf_term_mean = np.nan
+
             sds = []
             for v in vars_present:
                 sv = g_term[["coder_id", v]].dropna().drop_duplicates(subset=["coder_id"], keep="last")[v]
@@ -205,7 +219,9 @@ def main():
                 "country_text_id": cid_to_code[cid],
                 "country_name": cid_to_name[cid],
                 "unique_coders_2015plus": n_coders,
+                "unique_coders_terminal_yr": n_coders_term,
                 "conf_mean_2015plus": round(conf_mean, 4) if np.isfinite(conf_mean) else np.nan,
+                "conf_mean_terminal_yr": round(conf_term_mean, 4) if np.isfinite(conf_term_mean) else np.nan,
                 "terminal_yr_mean_intercoder_sd": round(term_sd_mean, 4) if np.isfinite(term_sd_mean) else np.nan,
             })
         print(f"  Processed {vlabel:4s} (id={id_col}, terminal_year={max_yr}, rows_2015+={len(df):,})")
@@ -228,6 +244,8 @@ def main():
                 "base_v": base_v,
                 "coders_base": int(rb["unique_coders_2015plus"]),
                 "coders_v16": int(r16["unique_coders_2015plus"]),
+                "coders_term_base": int(rb["unique_coders_terminal_yr"]),
+                "coders_term_v16": int(r16["unique_coders_terminal_yr"]),
                 "conf_base": rb["conf_mean_2015plus"],
                 "conf_v16": r16["conf_mean_2015plus"],
                 "d_conf": round(r16["conf_mean_2015plus"] - rb["conf_mean_2015plus"], 4),

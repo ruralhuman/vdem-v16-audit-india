@@ -4,7 +4,7 @@
 
 ## 1. Identification & Coverage
 - **Coder ID:** `77283` (`country_id = 39`, `country_text_id = IND`)
-- **Presence:** Coder-level releases `v15` and `v16` (and earlier where columns exist; `coder_beta_summary.csv` reflects `v12–v16` slices where present, with `v15` showing `55` rows in that summary slice vs. `259` rows in the full `v16` India extract).
+- **Presence & Back-Coding (Verified via `scripts/verify_coder_77283.py`):** In `Coder-Level-Dataset-v15.csv`, Coder `77283` had `55` raw India rows spanning `25` unique years (`2000–2024`). In `Coder-Level-Dataset-v16.csv`, that expanded to `259` raw India rows spanning `126` unique years (`1900–2025`), confirming `100` years of historical back-coding between `v15` and `v16`.
 - **Year coverage:** `1900–2025` (`126` unique years in the `v16` extract).
 
 ## 2. Rating History on Key Variables
@@ -12,9 +12,9 @@
 - **Free and Fair Elections (`v2elfrfair`):** `3.0` (`2009`), `1.0` (`2014`, `2019`), `0.0` (`2024`). *(Verify election-year coding vs. non-election years before citing `2025`.)*
 - **Other notes:** Multiparty elections at `4.0`; media censorship `1.0` (`2015–2022`) then `3.0`; judicial compliance near `3.0` until `2022` then `1.0`; no modern ratings on civil-society repression or freedom of discussion.
 
-## 3. Peer Deviations & Confidence (Extract-Derived Caveat)
-- **Peer offsets (`2015–2025`):** Reported in the Grok extract as roughly `-2.0` to `-2.6` on courts/executive (`-1.7` to `-2.4` on executive vs. peer mean). Treat as extract-derived pending an independent local reprint from the exact CSV if byte-level replication is required.
-- **Self-reported confidence:** Reported around `0.884` on key institutional items (`2014+`); confidence does not equal IRT reliability.
+## 3. Peer Deviations & Confidence (Directly Verified via `outputs/coder_77283_local_verification.json`)
+- **Peer offsets (`2015–2025`, `v16` exact CSV):** Mean offset vs. India peer mean is **`-2.5205`** on `v2juhcind` (range `-2.8333` to `-2.2500`), **`-2.4145`** on `v2exrescon` (`-2.6154` to `-2.0000`), **`-2.3710`** on `v2juncind` (`-2.6000` to `-2.0000`), and **`-2.3132`** on `v2elfrfair` (`-2.7692` to `-1.8571`), while `v2mecenefm` averages `-0.0367`.
+- **Self-reported confidence (`2014+`, `v16` exact CSV):** `0.9167` (`v2juhcind`), `0.8958` (`v2mecenefm`), `0.8833` (`v2elfrfair`), `0.8417` (`v2exrescon`), and `0.8375` (`v2juncind`); confidence measures personal conviction, not IRT reliability.
 
 ## 4. Discrimination Parameters (`*_beta`) & Concentration
 - **v16 reference values:** `v2juhcind_beta = 0.077`, `v2exrescon_beta = 0.103`, `v2elfrfair_beta = 0.190` (vs. coder `91735` `v2juhcind_beta = 3.185` in `v16`).

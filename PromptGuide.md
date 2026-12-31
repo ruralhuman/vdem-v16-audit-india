@@ -62,7 +62,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 * **2025 LDI (`v2x_libdem`):** `0.260`, Rank `#105`
 * **Counterfactual Polyarchy:** Pure additive `0.631` (Rank `#106`), equal-weighted 5-pillar `0.707` (Rank `#107`), multiplicative `0.123` (`-75.1%`)
 * **Global 2025 Coder Deficits:** `v2juhcind` `nr < 5` = `48.0%` (`86/179`); 2025 election countries `nr <= 3` = `21.3%–23.4%`
-* **Population-Scale Placebo (Competitive, `EDI >= 0.35`):** `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` `p = 0.152` (null)
+* **Population-Scale Placebo (Competitive, `EDI >= 0.35`, `n=107`):** GDP-only `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` `p = 0.152`; with 6-region FE: `v2elpeace` `r = -0.493` (`p < 0.0001`) vs. `v2elvotbuy` `r = -0.190` (`p = 0.068`, null at `α = 0.05`)
 * **Coder-Level Forensics:** 824,711 global rows scanned; 39 active India coders (2012–2025); `7/7` active bridge coders strictly South Asian; `v2juhcind` Kish `N_eff = 2.83` (top 2 coders = `80.2%` weight)
 
 ---
@@ -71,7 +71,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 
 ### Known Script Edge Cases to Flag for Testers
 * In `audit_vdem_v16_deep.py`, baseline lookups for `2025`, `2013`, and `2014` are guarded via `get_india_year_row()` (see `docs/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
-* In `audit_vdem_beta_weights.py`, election-related `v2el*` indicators (except `v2elembaut`) default to `yr = 2024`, whereas `v2elembaut` uses `2025`.
+* In `audit_vdem_beta_weights.py`, election-related `v2el*` indicators (except annual EMB metrics `v2elembaut` and `v2elembcap`) default to `yr = 2024`, whereas `v2elembaut`/`v2elembcap` use `2025`.
 
 ### Scoring Agreement vs. Divergence Across Models
 1. **Script / Metric Layer:** Verify whether raw CSV/stdout checksums match first; discrepancies here usually reflect cohort filtering or missing-value handling rather than model reasoning.

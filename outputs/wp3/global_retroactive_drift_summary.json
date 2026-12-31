@@ -14,8 +14,11 @@
   "cy_v10_sign_p": 2.3876722175378334e-105,
   "countries_net_down_earliest_n": 153,
   "countries_net_down_earliest_pct": 85.47,
+  "countries_net_down_earliest_sign_p": 4.323794758081704e-23,
   "countries_net_down_v10_n": 136,
   "countries_net_down_v10_pct": 75.98,
+  "countries_net_down_v10_sign_p": 1.9090110821771194e-12,
+  "sign_test_independence_note": "Lead with country-level sign_p (N=179) rather than country-year sign_p to avoid within-country temporal autocorrelation.",
   "countries_100pct_down_25of25_n": 16,
   "countries_100pct_down_25of25_names": [
     "Comoros",

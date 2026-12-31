@@ -93,7 +93,7 @@ def fig1_global_retroactive_drift():
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=CRIMSON, alpha=0.92))
     ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.96)
 
-    fig.suptitle("Global Retroactive Downward Drift Across V-Dem v5\u2013v16 (Sign Test p = 8.24e\u2212247)",
+    fig.suptitle("Global Retroactive Downward Drift Across V-Dem v5\u2013v16 (153/179 Countries, p = 4.32e\u221223)",
                  fontsize=12.4, fontweight="bold", color=NAVY, y=0.985)
     fig.tight_layout(rect=[0, 0, 1, 0.945])
     out = IMG_DIR / "wp3_fig1_global_retroactive_drift.png"
@@ -163,8 +163,8 @@ def fig2_row_rewrites_and_india():
                  fontsize=7.6, color=CRIMSON, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=CRIMSON, alpha=0.94))
     ax2.annotate("DR 2025 re-announces\n'first time in 20+ yrs'\n(91 Aut > 88 Dem)",
-                 xy=(2024, 3), xytext=(2020.4, -13.5),
-                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.1),
+                 xy=(2024, 2.7), xytext=(2020.2, -14.2),
+                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.1, connectionstyle="arc3,rad=0.22"),
                  fontsize=7.6, color=NAVY, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=NAVY, alpha=0.94))
 
@@ -191,24 +191,29 @@ def fig3_copi_sensitivity_dashboard():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.0), dpi=300)
 
-    # Panel A: Callout box cleanly placed in open left-middle whitespace (y=30.5) above lower-left legend
+    # Panel A: Dynamic labels directly from CSV (post-.bfill() verified)
+    r12 = tr[tr["year"] == 2012].iloc[0]
+    r25 = tr[tr["year"] == 2025].iloc[0]
+    d_all = r25["pop_pct_dem_all"] - r12["pop_pct_dem_all"]
+    d_ex = r25["pop_pct_dem_ex_india"] - r12["pop_pct_dem_ex_india"]
+    ind_sh = (abs(d_all) - abs(d_ex)) / abs(d_all) * 100.0
     ax1.plot(tr["year"], tr["pop_pct_dem_all"], color=CRIMSON, linewidth=2.3, marker="o", markersize=3.5,
-             label="All 179 Polities (2012\u21922025: 52.2% \u2192 26.8%, \u221225.4 pp)")
+             label=f"All 179 Polities (2012\u21922025: {r12['pop_pct_dem_all']:.1f}% \u2192 {r25['pop_pct_dem_all']:.1f}%, {d_all:+.1f} pp)")
     ax1.plot(tr["year"], tr["pop_pct_dem_ex_india"], color=NAVY, linewidth=2.3, linestyle="--", marker="s", markersize=3.5,
-             label="Excluding India (2012\u21922025: 42.0% \u2192 32.6%, \u22129.4 pp)")
+             label=f"Excluding India (2012\u21922025: {r12['pop_pct_dem_ex_india']:.1f}% \u2192 {r25['pop_pct_dem_ex_india']:.1f}%, {d_ex:+.1f} pp)")
     ax1.axvline(2017, color=AMBER, linestyle=":", linewidth=1.3)
     ax1.text(2017.3, 54.5, "India reclassified EA\nin v16 (2017)", fontsize=7.8, color=AMBER, fontweight="bold")
-    ax1.annotate("India alone accounts for\n63.1% of headline drop", xy=(2016.9, 33.2), xytext=(2000.6, 30.2),
+    ax1.annotate(f"India alone accounts for\n{ind_sh:.1f}% of headline drop", xy=(2016.9, 32.8), xytext=(2000.6, 29.8),
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.2), fontsize=8.0, color=CRIMSON, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.28", fc="#FEF2F2", ec=CRIMSON, alpha=0.95))
     ax1.set_title("A. 'The India Effect': Global Population in Democracies", color=NAVY, pad=10)
     ax1.set_xlabel("Year")
     ax1.set_ylabel("Share of Population in Democracies (%)")
-    ax1.set_ylim(16.5, 60.5)
+    ax1.set_ylim(16.0, 60.5)
     ax1.grid(True, linestyle="--", alpha=0.45, color=GRID_C)
     ax1.legend(loc="lower left", fontsize=7.5, frameon=True, facecolor="white", framealpha=0.96)
 
-    # Panel B: 68% HPD vs 95% HPD
+    # Panel B: 68% HPD vs Exact 95% Diff Test vs Non-Overlapping 95% CIs
     sub = hpd[hpd["window"].isin(["2015->2025", "2024->2025"])].copy()
     order = [
         ("v2x_libdem", "2015->2025", "LDI\n10-yr\n(15\u219225)"),
@@ -217,34 +222,36 @@ def fig3_copi_sensitivity_dashboard():
         ("v2x_libdem", "2024->2025", "LDI\n1-yr\n(24\u219225)"),
         ("v2x_polyarchy", "2024->2025", "EDI\n1-yr\n(24\u219225)"),
     ]
-    labels, v68, v95 = [], [], []
+    labels, v68, v95d, v95n = [], [], [], []
     for ind_name, win, lbl in order:
         r = sub[(sub["indicator"] == ind_name) & (sub["window"] == win)].iloc[0]
         labels.append(lbl)
         v68.append(int(r["dec_68hpd"]))
-        v95.append(int(r["dec_95_sd"]))
+        v95d.append(int(r["dec_95_diff"]) if "dec_95_diff" in r.index else int(r["dec_95_sd"]))
+        v95n.append(int(r["dec_95_sd"]))
 
     x = np.arange(len(labels))
-    w = 0.36
-    b1 = ax2.bar(x - w/2, v68, width=w, color=CRIMSON, label="V-Dem Report Standard (68% HPD, ~1 SD)")
-    b2 = ax2.bar(x + w/2, v95, width=w, color=NAVY, label="Co-PI Academic Standard (95% CI, 1.96 SD)")
-    for bars, col in ((b1, CRIMSON), (b2, NAVY)):
+    w = 0.27
+    b1 = ax2.bar(x - w, v68, width=w, color=CRIMSON, label="V-Dem Report Rule (68% HPD, ~1 SD)")
+    b2 = ax2.bar(x, v95d, width=w, color=TEAL, label="Exact 95% Diff Test (1.96\u00b7\u221a(sd\u2080\u00b2+sd\u2081\u00b2))")
+    b3 = ax2.bar(x + w, v95n, width=w, color=NAVY, label="Non-Overlapping 95% CIs (Conservative)")
+    for bars, col in ((b1, CRIMSON), (b2, TEAL), (b3, NAVY)):
         for bar in bars:
             hv = int(bar.get_height())
-            ax2.text(bar.get_x() + bar.get_width()/2, hv + 1.0, str(hv), ha="center", va="bottom",
-                     fontsize=8.3, fontweight="bold", color=col)
+            ax2.text(bar.get_x() + bar.get_width()/2, hv + 0.9, str(hv), ha="center", va="bottom",
+                     fontsize=7.6, fontweight="bold", color=col)
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=8.0)
     ax2.set_ylabel("Statistically Significant Declines (of 179 Polities)")
-    ax2.set_ylim(0, 64)
-    ax2.set_title("B. 68% vs. 95% Uncertainty Standard (v16)", color=NAVY, pad=10)
+    ax2.set_ylim(0, 68)
+    ax2.set_title("B. 68% HPD vs. Exact 95% Diff & Non-Overlapping 95% CIs", color=NAVY, pad=10)
     ax2.grid(axis="y", linestyle="--", alpha=0.45, color=GRID_C)
     ax2.set_axisbelow(True)
-    ax2.legend(loc="upper right", fontsize=7.7, frameon=True, facecolor="white", framealpha=0.96)
-    ax2.text(0.46, 0.70, "At 95% CI (2015\u21922025):\n148/179 (82.7%) unchanged on LDI\nAt 95% CI (2024\u21922025): 0 LDI declines",
-             transform=ax2.transAxes, fontsize=7.6, color=NAVY,
-             bbox=dict(boxstyle="round,pad=0.3", fc="#F1F5F9", ec=NAVY, alpha=0.94))
+    ax2.legend(loc="upper right", fontsize=7.3, frameon=True, facecolor="white", framealpha=0.96)
+    ax2.text(0.45, 0.58, "10-yr LDI unchanged (2015\u21922025):\nExact 95% diff: 133/179 (74.3%)\nNon-overlap 95%: 148/179 (82.7%)",
+             transform=ax2.transAxes, fontsize=7.3, color=NAVY,
+             bbox=dict(boxstyle="round,pad=0.28", fc="#F1F5F9", ec=NAVY, alpha=0.94))
 
     fig.suptitle("Replicating the Four Co-PIs' Dissent on V-Dem v16 (Coppedge, Gerring, Knutsen & Teorell)",
                  fontsize=12.2, fontweight="bold", color=NAVY, y=0.985)
@@ -300,9 +307,12 @@ def fig4_global_coder_neff_and_bridges():
     ax2.barh(y2, sub["pct_bridge_cross_reg"], color=colors2, height=0.68)
     for i, r in enumerate(sub.itertuples(index=False)):
         lbl = f"0.0% (0/{int(r.n_active_coders_24_25)})" if r.pct_bridge_cross_reg == 0 else f"{r.pct_bridge_cross_reg:.1f}% ({int(r.n_bridge_cross_reg)}/{int(r.n_active_coders_24_25)})"
-        ax2.text(r.pct_bridge_cross_reg + 0.9, i, lbl, va="center", fontsize=7.3,
-                 fontweight="bold" if r.country_text_id == "IND" else "normal",
-                 color=CRIMSON if r.country_text_id == "IND" else "#1E293B")
+        if r.pct_bridge_cross_reg == 0:
+            mk_c = CRIMSON if r.country_text_id == "IND" else AMBER
+            ax2.scatter([0.45], [i], s=26, color=mk_c, zorder=5)
+        ax2.text(r.pct_bridge_cross_reg + 1.15, i, lbl, va="center", fontsize=7.3,
+                 fontweight="bold" if r.pct_bridge_cross_reg == 0 else "normal",
+                 color=CRIMSON if r.country_text_id == "IND" else ("#B45309" if r.pct_bridge_cross_reg == 0 else "#1E293B"))
 
     ax2.set_yticks(y2)
     ax2.set_yticklabels([n.replace("United States of America", "United States").replace("United Kingdom", "UK") for n in sub["country_name"]], fontsize=8.0)
@@ -321,7 +331,8 @@ def fig4_global_coder_neff_and_bridges():
 
     fig.suptitle("Globalizing Coder-Level Forensics (v16, 824,711 Rows): 92.2% Judicial N_eff Collapse & 32.4% Silo Rate",
                  fontsize=12.0, fontweight="bold", color=NAVY, y=0.985)
-    fig.tight_layout(rect=[0, 0, 1, 0.945])
+    fig.text(0.012, 0.008, "\u2020 Unconverged in v16.  Under IRT Fisher-information (\u03b2\u00b2) weights, High Court Kish N_eff < 5 reaches 99.4% (178/179; 64.8% \u2264 3).", fontsize=7.4, color=SLATE, style="italic")
+    fig.tight_layout(rect=[0, 0.03, 1, 0.945])
     out = IMG_DIR / "wp3_fig4_global_coder_neff_and_bridges.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
@@ -397,6 +408,9 @@ def fig5_conf_polarization_and_sd_bug():
     ax2.set_title("B. 6-Year Corrupted DCI Standard Deviation in Official CSVs", color=NAVY, pad=10)
     ax2.grid(axis="y", linestyle="--", alpha=0.45, color=GRID_C)
     ax2.set_axisbelow(True)
+    ax2.text(2.5, 0.755, "All historical years (v9\u2013v14): 113,523 / 113,523 cells > 0.50 (100%)",
+             ha="center", fontsize=7.3, fontweight="bold", color=CRIMSON,
+             bbox=dict(boxstyle="round,pad=0.22", fc="#FEF2F2", ec=CRIMSON, alpha=0.92))
     ax2.annotate("Silently fixed in v15\nwith zero errata", xy=(6.0, 0.195), xytext=(6.25, 0.37),
                  ha="center", arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2), fontsize=7.8, color=TEAL, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.26", fc="white", ec=TEAL, alpha=0.96))
@@ -435,24 +449,28 @@ def fig6_rhetoric_and_defect_timeline():
     ax1.text(2017.05, 155, "Stage 0\nNone", ha="center", fontsize=6.9, color=SLATE, fontweight="bold")
     ax1.text(2020.0, 155, "Stage 1a: 'do not necessarily\nreflect Project/Steering'", ha="center", fontsize=6.9, color="#92400E", fontweight="bold")
     ax1.text(2023.5, 155, "Stage 1b:\n'do not reflect'", ha="center", fontsize=6.9, color="#9A3412", fontweight="bold")
-    ax1.text(2025.45, 155, "Stage 2: Distanced\nfrom Institute", ha="center", fontsize=6.9, color=CRIMSON, fontweight="bold")
+    ax1.text(2025.45, 155, "Stage 2: Distanced\nfrom Institute", ha="center", fontsize=6.7, color=CRIMSON, fontweight="bold")
+    if "alarm_eval_body_per_10k_words" in rs.columns:
+        ax1.plot(yrs, rs["alarm_eval_body_per_10k_words"], color=AMBER, linewidth=1.7, linestyle="-.", marker="^", markersize=4.0,
+                 label="Header-Stripped Evaluative Only (3.09\u00d7, ex-autocratiz*)")
 
     ax1.set_xticks(yrs)
     ax1.set_xticklabels([str(y) for y in yrs], rotation=0, fontsize=8)
-    ax1.set_xlim(2016.6, 2026.4)
-    ax1.set_ylim(0, 170)
+    ax1.set_xlim(2016.6, 2026.55)
+    ax1.set_ylim(0, 174)
     ax1.set_xlabel("V-Dem Democracy Report Edition")
     ax1.set_ylabel("Term Frequency per 10,000 Words")
     ax1.set_title("A. Rhetorical Escalation & Institutional Distancing (2017\u20132026)", color=NAVY, pad=10)
     ax1.grid(axis="y", linestyle="--", alpha=0.45, color=GRID_C)
-    ax1.legend(loc="upper left", bbox_to_anchor=(0.0, 0.87), fontsize=7.5, frameon=True, facecolor="white", framealpha=0.96)
+    ax1.legend(loc="upper left", bbox_to_anchor=(0.0, 0.87), fontsize=7.1, frameon=True, facecolor="white", framealpha=0.96)
 
+    sub_url_row = [int(v > 0) for v in rs["urls_substack_partisan_tracker"]] if "urls_substack_partisan_tracker" in rs.columns else [0, 0, 0, 0, 1, 0, 0, 1, 0, 1]
     categories = [
         "Corrupted DCI SD (0.60\u20130.67)",
         "69 vs. 71 LDI Diagram Bug",
         "Major Table / Math / Copy Error",
         "Indian Legal / Factual Error",
-        "Activist / Substack Citations",
+        "Substack / Tracker Citations",
         "Methodology Sec. Dropped",
         "4-of-5 Co-PI Public Dissent",
     ]
@@ -461,7 +479,7 @@ def fig6_rhetoric_and_defect_timeline():
         [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
         [1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
         [0, 1, 0, 0, 1, 0, 0, 1, 0, 0],
-        [0, 0, 1, 0, 1, 0, 0, 1, 1, 1],
+        sub_url_row,
         [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
         [0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
     ])

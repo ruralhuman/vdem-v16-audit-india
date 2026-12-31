@@ -91,15 +91,27 @@ NEWS_DOMAINS = (
     "latimes.com", "usatoday.com", "spiegel.de", "lemonde.fr", "elpais.com",
 )
 
-ACTIVIST_BLOG_DOMAINS = (
+SUBSTACK_TRACKER_DOMAINS = (
     "substack.com", "trumpactiontracker.info", "bylinetimes.com", "medium.com",
-    "robertreich", "roberthubbell", "contrarian", "protectdemocracy.org",
-    "justsecurity.org", "lawfaremedia.org", "lawfareblog.com", "brennancenter.org",
-    "aclu.org", "twitter.com", "x.com", "facebook.com", "youtube.com", "youtu.be",
-    "wordpress.com", "blogspot.com", "theconversation.com", "opendemocracy.net",
+    "robertreich", "roberthubbell", "contrarian", "wordpress.com", "blogspot.com",
     "democracynow.org", "motherjones.com", "thenation.com", "newrepublic.com",
-    "salon.com", "slate.com", "dailykos.com", "rawstory.com", "commoncause.org",
+    "salon.com", "slate.com", "dailykos.com", "rawstory.com", "opendemocracy.net",
 )
+
+ADVOCACY_LEGAL_DOMAINS = (
+    "protectdemocracy.org", "justsecurity.org", "lawfaremedia.org", "lawfareblog.com",
+    "brennancenter.org", "aclu.org", "commoncause.org", "theconversation.com",
+)
+
+SOCIAL_VIDEO_DOMAINS = (
+    "twitter.com", "x.com", "facebook.com", "youtube.com", "youtu.be",
+)
+
+ACTIVIST_BLOG_DOMAINS = SUBSTACK_TRACKER_DOMAINS + ADVOCACY_LEGAL_DOMAINS + SOCIAL_VIDEO_DOMAINS
+
+EVALUATIVE_ALARM_ONLY_PATTERNS = [
+    p for p in ALARM_PATTERNS if "autocratiz" not in p and "backslid" not in p
+]
 
 
 def discover_democracy_report_pdfs(extra_dir: str = None) -> dict:
@@ -108,6 +120,7 @@ def discover_democracy_report_pdfs(extra_dir: str = None) -> dict:
     if extra_dir:
         search_roots.append(Path(extra_dir).expanduser())
     search_roots.extend([
+        REPO / "vdem-archive" / "democracy-reports",
         REPO / "vdem-archive" / "documents" / "publications",
         REPO / "vdem-archive" / "documents",
         REPO,
@@ -147,8 +160,12 @@ def discover_democracy_report_pdfs(extra_dir: str = None) -> dict:
 
 def classify_domain(domain: str) -> str:
     d = domain.lower().lstrip("www.")
-    if any(k in d for k in ACTIVIST_BLOG_DOMAINS):
-        return "activist_substack_blog"
+    if any(k in d for k in SUBSTACK_TRACKER_DOMAINS):
+        return "substack_partisan_tracker"
+    if any(k in d for k in ADVOCACY_LEGAL_DOMAINS):
+        return "advocacy_legal_commentary"
+    if any(k in d for k in SOCIAL_VIDEO_DOMAINS):
+        return "social_video_platform"
     if any(k in d for k in ACADEMIC_DOMAINS) or d.endswith(".edu") or ".ac." in d or d.endswith(".gov"):
         return "academic_institutional"
     if any(k in d for k in NEWS_DOMAINS):
@@ -286,10 +303,19 @@ def audit_single_pdf(year: int, pdf_path: Path):
     if m_yrs:
         years_lived = m_yrs.group(1).strip()
 
-    # 3. Lexicon densities per 10,000 words
+    # 3. Lexicon densities per 10,000 words (+ header-stripped, non-construct sensitivity check)
+    body_pages = []
+    for pt in page_texts:
+        lines = [ln for ln in pt.splitlines() if ln.strip()]
+        body_pages.append("\n".join(lines[1:-1]) if len(lines) > 3 else pt)
+    body_text = "\n".join(body_pages)
+    body_words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", body_text))
+
     alarm_hits = sum(len(re.findall(pat, full_text, flags=re.IGNORECASE)) for pat in ALARM_PATTERNS)
+    alarm_eval_body_hits = sum(len(re.findall(pat, body_text, flags=re.IGNORECASE)) for pat in EVALUATIVE_ALARM_ONLY_PATTERNS)
     uncert_hits = sum(len(re.findall(pat, full_text, flags=re.IGNORECASE)) for pat in UNCERTAINTY_PATTERNS)
     alarm_per_10k = round(10000.0 * alarm_hits / n_words, 2) if n_words else 0.0
+    alarm_eval_body_per_10k = round(10000.0 * alarm_eval_body_hits / body_words, 2) if body_words else 0.0
     uncert_per_10k = round(10000.0 * uncert_hits / n_words, 2) if n_words else 0.0
     alarm_uncert_ratio = round(alarm_hits / uncert_hits, 2) if uncert_hits else float("inf")
 
@@ -302,7 +328,7 @@ def audit_single_pdf(year: int, pdf_path: Path):
         cat = classify_domain(dom)
         cat_counts[cat] += 1
         dom_counts[(cat, dom)] += 1
-        if cat == "activist_substack_blog":
+        if cat in ("substack_partisan_tracker", "advocacy_legal_commentary", "social_video_platform"):
             activist_urls.append(u)
 
     # 5. Corrupted SD audit (scan appendix / last half of PDF for 0.550-0.750 SD values in index tables)
@@ -349,7 +375,7 @@ def audit_single_pdf(year: int, pdf_path: Path):
         "corrupted_sd_bug_rows": len(corrupted_sd_rows),
         "corrupted_sd_pages": sorted(corrupted_sd_pages),
         "ldi_71_text_hits": len(re.findall(r"71\s+indicators", full_text, flags=re.IGNORECASE)),
-        "decimal_0005_hits": find_snippet(r"0\.005\s*%"),
+        "decimal_0005_hits": find_snippet(r"(?:population|million|world|democratizer)[^.]{0,90}0\.005\s*%|0\.005\s*%[^.]{0,90}(?:population|million|world)"),
         "india_124a_constitution_hits": find_snippet(r"Constitution\s+of\s+India[^.]{0,40}124A"),
         "india_defamation_sedition_hits": find_snippet(r"defamation[^.]{0,120}(?:sedition|life\s+imprisonment|disaffection)"),
         "india_uapa_secularism_hits": find_snippet(r"secularism[^.]{0,120}UAPA|UAPA[^.]{0,120}secularism|Unlawful\s+Activities[^.]{0,100}secularism"),
@@ -389,13 +415,22 @@ def audit_single_pdf(year: int, pdf_path: Path):
         "vdem_in_numbers_avg_years": years_lived,
         "alarm_hits": alarm_hits,
         "alarm_per_10k_words": alarm_per_10k,
+        "alarm_eval_body_hits": alarm_eval_body_hits,
+        "alarm_eval_body_per_10k_words": alarm_eval_body_per_10k,
         "uncertainty_hits": uncert_hits,
         "uncertainty_per_10k_words": uncert_per_10k,
         "alarm_to_uncertainty_ratio": alarm_uncert_ratio,
         "urls_total": len(urls),
         "urls_academic_inst": cat_counts["academic_institutional"],
         "urls_news_media": cat_counts["news_media"],
-        "urls_activist_substack_blog": cat_counts["activist_substack_blog"],
+        "urls_substack_partisan_tracker": cat_counts["substack_partisan_tracker"],
+        "urls_advocacy_legal_commentary": cat_counts["advocacy_legal_commentary"],
+        "urls_social_video_platform": cat_counts["social_video_platform"],
+        "urls_activist_substack_blog": (
+            cat_counts["substack_partisan_tracker"]
+            + cat_counts["advocacy_legal_commentary"]
+            + cat_counts["social_video_platform"]
+        ),
         "urls_other": cat_counts["other_web"],
         "corrupted_sd_rows_flagged": len(corrupted_sd_rows),
     }

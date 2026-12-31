@@ -15,6 +15,38 @@ V-Dem v16,v2x_libdem,Liberal Democracy (LDI),all_countries,gdp_only,171,-0.06544
 V-Dem v16,v2x_libdem,Liberal Democracy (LDI),all_countries,gdp_plus_region_fe,171,-0.06188,0.02063,-3.0,0.002701,-0.2416,-0.12375
 V-Dem v16,v2x_libdem,Liberal Democracy (LDI),competitive_edi_ge_035,gdp_only,107,-0.04149,0.01701,-2.44,0.0147,-0.2229,-0.08298
 V-Dem v16,v2x_libdem,Liberal Democracy (LDI),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.0482,0.01812,-2.659,0.007829,-0.2873,-0.09639
+WGI 2026,wgi_va,Voice & Accountability (VA),all_countries,gdp_only,171,-0.26226,0.08304,-3.158,0.001587,-0.2256,-0.52452
+WGI 2026,wgi_va,Voice & Accountability (VA),all_countries,gdp_plus_region_fe,171,-0.24155,0.08035,-3.006,0.002643,-0.2438,-0.48311
+WGI 2026,wgi_va,Voice & Accountability (VA),competitive_edi_ge_035,gdp_only,107,-0.1575,0.05339,-2.95,0.003176,-0.2554,-0.31501
+WGI 2026,wgi_va,Voice & Accountability (VA),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.17314,0.05857,-2.956,0.003117,-0.3354,-0.34629
+WGI 2026,wgi_pv,Political Stability (PV),all_countries,gdp_only,171,-0.53932,0.06342,-8.503,0.0,-0.5526,-1.07864
+WGI 2026,wgi_pv,Political Stability (PV),all_countries,gdp_plus_region_fe,171,-0.53503,0.05694,-9.396,0.0,-0.5813,-1.07006
+WGI 2026,wgi_pv,Political Stability (PV),competitive_edi_ge_035,gdp_only,107,-0.4957,0.05889,-8.417,0.0,-0.6291,-0.9914
+WGI 2026,wgi_pv,Political Stability (PV),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.49766,0.0603,-8.252,0.0,-0.7065,-0.99531
+WGI 2026,wgi_ge,Government Effectiveness (GE),all_countries,gdp_only,171,0.00648,0.04978,0.13,0.896454,0.0086,0.01296
+WGI 2026,wgi_ge,Government Effectiveness (GE),all_countries,gdp_plus_region_fe,171,0.006,0.04903,0.122,0.902564,0.0086,0.01201
+WGI 2026,wgi_ge,Government Effectiveness (GE),competitive_edi_ge_035,gdp_only,107,0.01355,0.05158,0.263,0.792753,0.0242,0.0271
+WGI 2026,wgi_ge,Government Effectiveness (GE),competitive_edi_ge_035,gdp_plus_region_fe,107,0.00253,0.05614,0.045,0.963999,0.0054,0.00507
+WGI 2026,wgi_rq,Regulatory Quality (RQ),all_countries,gdp_only,171,-0.04125,0.04998,-0.825,0.409133,-0.0515,-0.0825
+WGI 2026,wgi_rq,Regulatory Quality (RQ),all_countries,gdp_plus_region_fe,171,-0.0387,0.05258,-0.736,0.46172,-0.0506,-0.0774
+WGI 2026,wgi_rq,Regulatory Quality (RQ),competitive_edi_ge_035,gdp_only,107,0.01732,0.04723,0.367,0.713921,0.032,0.03463
+WGI 2026,wgi_rq,Regulatory Quality (RQ),competitive_edi_ge_035,gdp_plus_region_fe,107,0.02198,0.05005,0.439,0.660488,0.0483,0.04397
+WGI 2026,wgi_rl,Rule of Law (RL),all_countries,gdp_only,171,-0.19454,0.06148,-3.164,0.001554,-0.2168,-0.38908
+WGI 2026,wgi_rl,Rule of Law (RL),all_countries,gdp_plus_region_fe,171,-0.22145,0.0596,-3.716,0.000203,-0.2777,-0.44291
+WGI 2026,wgi_rl,Rule of Law (RL),competitive_edi_ge_035,gdp_only,107,-0.16246,0.06414,-2.533,0.011312,-0.2283,-0.32491
+WGI 2026,wgi_rl,Rule of Law (RL),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.18878,0.06368,-2.965,0.003031,-0.3392,-0.37756
+WGI 2026,wgi_cc,Control of Corruption (CC),all_countries,gdp_only,171,-0.17005,0.06413,-2.652,0.008012,-0.1856,-0.3401
+WGI 2026,wgi_cc,Control of Corruption (CC),all_countries,gdp_plus_region_fe,171,-0.19294,0.06373,-3.027,0.002468,-0.235,-0.38588
+WGI 2026,wgi_cc,Control of Corruption (CC),competitive_edi_ge_035,gdp_only,107,-0.18661,0.07077,-2.637,0.008369,-0.231,-0.37323
+WGI 2026,wgi_cc,Control of Corruption (CC),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.22477,0.07365,-3.052,0.002275,-0.3336,-0.44954
+WGI 2026,wgi_comp_pct,WGI 6-Dim Composite Pct Rank,all_countries,gdp_only,171,-5.89387,1.56159,-3.774,0.00016,-0.2633,-11.78774
+WGI 2026,wgi_comp_pct,WGI 6-Dim Composite Pct Rank,all_countries,gdp_plus_region_fe,171,-6.05036,1.52096,-3.978,7e-05,-0.2973,-12.10072
+WGI 2026,wgi_comp_pct,WGI 6-Dim Composite Pct Rank,competitive_edi_ge_035,gdp_only,107,-5.21691,1.47071,-3.547,0.000389,-0.3139,-10.43381
+WGI 2026,wgi_comp_pct,WGI 6-Dim Composite Pct Rank,competitive_edi_ge_035,gdp_plus_region_fe,107,-5.4529,1.58487,-3.441,0.00058,-0.3972,-10.90579
+Fitch SRM,fitch_wgi_notches,Fitch SRM Gov. Notches (Official WGI),all_countries,gdp_only,171,-0.46562,0.12337,-3.774,0.00016,-0.2633,-0.93123
+Fitch SRM,fitch_wgi_notches,Fitch SRM Gov. Notches (Official WGI),all_countries,gdp_plus_region_fe,171,-0.47798,0.12016,-3.978,7e-05,-0.2973,-0.95596
+Fitch SRM,fitch_wgi_notches,Fitch SRM Gov. Notches (Official WGI),competitive_edi_ge_035,gdp_only,107,-0.41214,0.11619,-3.547,0.000389,-0.3139,-0.82427
+Fitch SRM,fitch_wgi_notches,Fitch SRM Gov. Notches (Official WGI),competitive_edi_ge_035,gdp_plus_region_fe,107,-0.43078,0.1252,-3.441,0.00058,-0.3972,-0.86156
 Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),all_countries,gdp_only,171,-0.36394,0.123,-2.959,0.003088,-0.2132,-0.72788
 Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),all_countries,gdp_plus_region_fe,171,-0.38165,0.11883,-3.212,0.001319,-0.2428,-0.7633
 Fitch SRM,fitch_no_ngo_notches,Fitch SRM Gov. Notches (Global No-NGO),competitive_edi_ge_035,gdp_only,107,-0.33242,0.1231,-2.7,0.006926,-0.2505,-0.66484

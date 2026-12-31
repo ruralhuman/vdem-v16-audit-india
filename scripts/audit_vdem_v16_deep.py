@@ -28,7 +28,7 @@ REQUESTED_COLS = [
     "v2x_electoral_integrity", "v2x_rule", "v2x_regime",
     "v2xel_frefair", "v2x_freexp_altinf", "v2x_frassoc_thick", "v2x_liberal",
     # Population & economic controls
-    "e_wb_pop", "e_pop", "e_mipopula", "e_gdppc", "e_area",
+    "e_wb_pop", "e_pop", "e_mipopula", "e_gdppc", "e_area", "e_regionpol_6C",
     # External benchmarks pre-merged in Full+Others
     "e_fh_pr", "e_fh_cl", "e_fh_rol", "e_fh_status",
     "e_wbgi_vae", "e_wbgi_rle", "e_wbgi_gee", "e_wbgi_cce", "e_wbgi_rqe", "e_wbgi_pve",
@@ -108,6 +108,36 @@ if "v2x_electoral_integrity" in df25.columns:
     top15_pop["ei_rank"] = df25["v2x_electoral_integrity"].rank(ascending=False, method="min")
 top15_pop.to_csv("vdem_2025_top15_populous.csv", index=False)
 
+# HC3 Robust OLS controlling for log10(GDP/cap) and 6-Region FE
+try:
+    import statsmodels.formula.api as smf
+    ols_rows = []
+    df25["log10_gdppc"] = np.log10(pd.to_numeric(df25.get("latest_gdppc"), errors="coerce").replace(0, np.nan))
+    if "e_regionpol_6C" in df25.columns:
+        for label, sub in [("ALL_2025", df25), ("COMPETITIVE_EDI_GE_035", df25[df25["v2x_polyarchy"] >= 0.35])]:
+            for m in test_metrics:
+                if m not in sub.columns:
+                    continue
+                clean = sub[[m, "log10_pop", "log10_gdppc", "e_regionpol_6C"]].dropna()
+                if len(clean) < 25:
+                    continue
+                fit = smf.ols(f"{m} ~ log10_pop + log10_gdppc + C(e_regionpol_6C)", data=clean).fit(cov_type="HC3")
+                ry = smf.ols(f"{m} ~ log10_gdppc + C(e_regionpol_6C)", data=clean).fit().resid
+                rx = smf.ols("log10_pop ~ log10_gdppc + C(e_regionpol_6C)", data=clean).fit().resid
+                pr = float(np.corrcoef(rx, ry)[0, 1])
+                ols_rows.append({
+                    "subset": label, "metric": m, "n": int(len(clean)),
+                    "b_log10pop": round(float(fit.params["log10_pop"]), 5),
+                    "se_hc3": round(float(fit.bse["log10_pop"]), 5),
+                    "p_hc3": round(float(fit.pvalues["log10_pop"]), 6),
+                    "partial_r": round(pr, 4),
+                })
+        if ols_rows:
+            pd.DataFrame(ols_rows).to_csv("vdem_2025_population_ols_hc3.csv", index=False)
+            print("\nExported HC3 robust OLS table: vdem_2025_population_ols_hc3.csv")
+except Exception as exc:
+    print(f"[WARN] Skipped HC3 OLS export: {exc}")
+
 # ==============================================================================
 # TEST 2: EXTERNAL BENCHMARK & INTERNAL INDEX DIVERGENCE (INDIA 2010-2025)
 # ==============================================================================
@@ -155,12 +185,13 @@ for v in UNCONVERGED_V16:
         sd_col = f"{v}_sd"
         # Use latest non-null year for election-specific vars like v2elrgstry
         sub = ind_ts.dropna(subset=[v])
-        last_yr = int(sub["year"].iloc[-1]) if len(sub) else None
-        last_val = sub[v].iloc[-1] if len(sub) else np.nan
-        last_nr = sub[nr_col].dropna().iloc[-1] if (nr_col in sub.columns and len(sub[nr_col].dropna())) else np.nan
-        last_sd = sub[sd_col].dropna().iloc[-1] if (sd_col in sub.columns and len(sub[sd_col].dropna())) else np.nan
+        last_row = sub.iloc[-1] if len(sub) else None
+        last_yr = int(last_row["year"]) if last_row is not None else None
+        last_val = last_row[v] if last_row is not None else np.nan
+        last_nr = last_row[nr_col] if (last_row is not None and nr_col in sub.columns) else np.nan
+        last_sd = last_row[sd_col] if (last_row is not None and sd_col in sub.columns) else np.nan
 
-        use_2014_ref = v.startswith("v2el") and v != "v2elembaut" and ind_14 is not None
+        use_2014_ref = v.startswith("v2el") and v not in {"v2elembaut", "v2elembcap"} and ind_14 is not None
         ref_row = ind_14 if use_2014_ref else ind_13
         val_ref = ref_row[v] if (ref_row is not None and pd.notna(ref_row[v])) else np.nan
 

@@ -453,11 +453,11 @@ def chart_p8_popoviciu_and_india_effect() -> str:
     style_ax(ax2)
 
     # Panel A: India drives 63.1% of global democratic population drop (2012-2025)
-    lbls = ["All 179 Nations\n(-25.4 pp drop)", "Excluding India\n(-9.4 pp drop)"]
-    vals = [25.35, 9.36]
+    lbls = ["All 179 Nations\n(-25.7 pp drop)", "Excluding India\n(-9.5 pp drop)"]
+    vals = [25.74, 9.51]
     ax1.barh(lbls, vals, height=0.52, color=[CRIMSON, NAVY])
-    ax1.text(25.35 + 0.6, 0, "India = 63.1%\nof headline!", va="center", fontsize=8.2, fontweight="bold", color=CRIMSON)
-    ax1.text(9.36 + 0.6, 1, "-9.36 pp", va="center", fontsize=8.2, fontweight="bold", color=NAVY)
+    ax1.text(25.74 + 0.6, 0, "India = 63.1%\nof headline!", va="center", fontsize=8.2, fontweight="bold", color=CRIMSON)
+    ax1.text(9.51 + 0.6, 1, "-9.51 pp", va="center", fontsize=8.2, fontweight="bold", color=NAVY)
     ax1.invert_yaxis()
     ax1.set_xlim(0, 38)
     ax1.set_xlabel("Drop in Global Pop. Share in Democracies (pp)", fontsize=8.0, color=MUTED)
@@ -913,7 +913,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card forest-top">
       <div class="ctitle">640M Voters Moved—Score Froze</div>
-      In 2024, 640M+ Indian voters ended single-party majority (55.8% &rarr; 44.2% seat share, coalition rule), yet V-Dem’s Clean Elections score froze (<b>0.310 &rarr; 0.309</b>) because EDI excludes turnout, turnover &amp; seat shares.
+      In 2024, 640M+ Indian voters ended single-party majority (55.8% &rarr; 44.2% seat share, coalition rule), yet V-Dem’s Free &amp; Fair Elections IRT indicator (<code>v2elfrfair</code>) froze (<b>0.310 &rarr; 0.309</b>; Clean Elections index = 0.495) because EDI excludes turnout, turnover &amp; seat shares.
     </td>
   </tr></table>
 
@@ -927,7 +927,7 @@ def build_html(charts: dict[str, str]) -> str:
   </div>
 
   <table class="footer"><tr>
-    <td>Source: White Paper I (Flaws #8, #11, #13, #14; HC3 Robust OLS &amp; Pre-Merged v16 CSV Benchmarks)</td>
+    <td>Source: White Paper I (Flaws #8, #11, #13, #14; HC3 Robust OLS &amp; Pre-Merged Legacy-Vintage WGI Columns)</td>
     <td style="text-align:right;">mutursprache.de &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
@@ -953,7 +953,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card amber-top">
       <div class="ctitle">Silent Decay Inside Error Bands</div>
-      Only <b>2.70%</b> of global single-step edits (and <b>0 of 62</b> for India) breached prior 68% error bands—yet silent cumulative drift pushed India’s fixed 2014 rank down 14 spots (<b>#59 &rarr; #73</b>) and pushed fixed 2019 below 0.50 (<b>0.507 &rarr; 0.430</b>).
+      Only <b>2.70%</b> of global single-step edits (and <b>0 of 1,402</b> on <code>v2x_polyarchy</code> from v11.0+ for India) breached prior 68% error bands—yet silent cumulative drift pushed India’s fixed 2014 rank down 14 spots (<b>#59 &rarr; #73</b>) and pushed fixed 2019 below 0.50 (<b>0.507 &rarr; 0.430</b>).
     </td>
     <td class="card navy-top">
       <div class="ctitle">49 Nations Retroactively Flipped</div>
@@ -993,7 +993,7 @@ def build_html(charts: dict[str, str]) -> str:
   <table class="cols"><tr>
     <td class="card navy-top">
       <div class="ctitle">“The India Effect” (63.1% of Drop)</div>
-      Global share of humanity in democracies fell <b>-25.4 pp</b> (52.2% &rarr; 26.8%, 2012–25). Exclude India alone and it shrinks to <b>-9.4 pp</b>—meaning India’s single binary flip drives <b>63.1%</b> of the entire global headline.
+      Global share of humanity in democracies fell <b>-25.7 pp</b> (52.2% &rarr; 26.4%, 2012–25). Exclude India alone and it shrinks to <b>-9.5 pp</b>—meaning India’s single binary flip drives <b>63.1%</b> of the entire global headline.
     </td>
     <td class="card forest-top">
       <div class="ctitle">95% Science vs. 68% Headlines</div>
@@ -1007,7 +1007,7 @@ def build_html(charts: dict[str, str]) -> str:
 
   <div class="callout">
     <strong>Objective Quality-Control Smoking Guns (10 Reports, 620 Pages, 295,396 Words):</strong>
-    (1) <b>6-Year Impossible Math Bug (v9–v14):</b> Official CSVs shipped Deliberative SDs of <b>0.60–0.67</b> for 179/179 nations (1,074 cells)—violating Popoviciu’s strict <b>0.50 mathematical ceiling</b> on [0,1]—then silently fixed them in v15 (0.103) with zero errata.
+    (1) <b>6-Year Impossible Math Bug (v9–v14):</b> Official CSVs shipped Deliberative SDs of <b>0.60–0.67</b> for 179/179 nations (113,523 all-year cells; 1,074 terminal-year)—violating Popoviciu’s strict <b>0.50 mathematical ceiling</b> on [0,1]—then silently fixed them in v15 (0.103) with zero errata.
     (2) <b>DR 2026 Editorial Breakdown:</b> Deleted the Methodology section entirely, printed a <b>100&times; decimal error twice</b> (calling 40M people “0.005%” instead of 0.5%), verbatim copy-pasted Table 4 into Table 5, cited partisan Substacks/trackers, and across earlier editions printed 3 Indian statutory errors (citing IPC &sect;124A to “Constitution 2017,” mixing up defamation/sedition &amp; UAPA/CAA).
   </div>
 
@@ -1053,7 +1053,7 @@ def build_html(charts: dict[str, str]) -> str:
       <div class="ctitle" style="color:{TERRA};">Do NOT Say This (Not Supported by the Files)</div>
       <ul class="clean">
         <li><b>Do not claim secret orders or rigged knobs:</b> The files contain zero proof that experts were told how to score or that reliability weights (*_beta) were hand-edited (on High Courts, the model actually discounts the harsh 0-rater!).</li>
-        <li><b>Do not claim raw scores never fell:</b> Even plain averages among remaining coders dropped (2014 &rarr; 2024 elections fell 3.37 &rarr; 2.57). The critique is about measurement noise, bias, and exaggeration—not pretending zero debate exists.</li>
+        <li><b>Do not claim raw scores never fell:</b> Even plain averages among remaining coders dropped (2014 &rarr; 2024 elections fell 3.37 &rarr; 2.57 overall; 3.14 &rarr; 2.57 among stayers). The critique is about measurement noise, bias, and exaggeration—not pretending zero debate exists.</li>
         <li><b>Do not say “Western countries always rank high”:</b> Counterexamples sit inside the index itself (Hungary is inside India’s tie band; the USA has 0.96 polarization SD). Say <b>asymmetric calibration &amp; revision drift</b>—it is bulletproof.</li>
         <li><b>Do not claim “nothing in India deserves scrutiny”:</b> Separating bad measurement from legitimate democratic debate is what makes this audit credible to peers and journalists alike.</li>
       </ul>

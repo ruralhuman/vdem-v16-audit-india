@@ -497,6 +497,48 @@ def load_wgi_2026_2025_cross_section(wgi_xlsx: Path) -> pd.DataFrame:
                         out["fitch_wgi_notches"] = out["wgi_comp_pct"] * FITCH_WGI_COEF
                     print(f"[INFO] Loaded WGI 2026 from sheet '{sheet}' (header={hdr}, year={int(target_yr)}, cols={len(out.columns)})")
                     return out.reset_index()
+    # Fallback: 6-sheet per-dimension layout (va, pv, ge, rq, rl, cc)
+    sheet_low = {s.lower().strip(): s for s in xl.sheet_names}
+    if all(d in sheet_low for d in ("va", "pv", "ge", "rq", "rl", "cc")):
+        dim_frames = []
+        target_yr_used = None
+        for d in ("va", "pv", "ge", "rq", "rl", "cc"):
+            sh = sheet_low[d]
+            for hdr in (0, 1, 2):
+                try:
+                    df = pd.read_excel(wgi_xlsx, sheet_name=sh, header=hdr)
+                except Exception:
+                    continue
+                cl = {str(c).lower().strip(): c for c in df.columns}
+                code_c = next((orig for low, orig in cl.items() if low in ("code", "iso3", "countrycode", "economy_code", "economy (code)") or "economy (code)" in low), None)
+                yr_c = cl.get("year")
+                est_c = next((orig for low, orig in cl.items() if low in ("estimate", "est", "governance_estimate", "score") or "governance estimate" in low), None)
+                if code_c and yr_c and est_c:
+                    df[yr_c] = pd.to_numeric(df[yr_c], errors="coerce")
+                    tyr = 2025 if (df[yr_c] == 2025).any() else df[yr_c].max()
+                    target_yr_used = int(tyr)
+                    sub = df[df[yr_c] == tyr][[code_c, est_c]].copy()
+                    sub["iso3"] = sub[code_c].astype(str).str.strip().str.upper()
+                    sub[f"wgi_{d}"] = pd.to_numeric(sub[est_c], errors="coerce")
+                    dim_frames.append(sub[["iso3", f"wgi_{d}"]].groupby("iso3", as_index=False).mean(numeric_only=True))
+                    break
+        if len(dim_frames) >= 4:
+            out = dim_frames[0]
+            for f_d in dim_frames[1:]:
+                out = out.merge(f_d, on="iso3", how="outer")
+            out = out.set_index("iso3")
+            pct_cols = []
+            for d in ("wgi_va", "wgi_pv", "wgi_ge", "wgi_rq", "wgi_rl", "wgi_cc"):
+                if d in out.columns:
+                    s = out[d].dropna()
+                    if len(s) > 1:
+                        out[f"{d}_pct"] = ((s.rank(method="average") - 1.0) / (len(s) - 1.0)) * 100.0
+                        pct_cols.append(f"{d}_pct")
+            if len(pct_cols) == 6:
+                out["wgi_comp_pct"] = out[pct_cols].mean(axis=1)
+                out["fitch_wgi_notches"] = out["wgi_comp_pct"] * FITCH_WGI_COEF
+            print(f"[INFO] Loaded WGI 2026 from 6 dimension sheets (year={target_yr_used}, economies={len(out)})")
+            return out.reset_index()
     print(f"[WARN] Could not auto-parse WGI workbook sheets={xl.sheet_names}")
     return pd.DataFrame()
 
@@ -505,7 +547,33 @@ def load_wjp_2026_latest(wjp_xlsx: Path) -> pd.DataFrame:
     """Robust loader for WJP Rule of Law Index 2026 workbook across sheet/header variants."""
     try:
         xl = pd.ExcelFile(wjp_xlsx)
-        cand_sheets = sorted(xl.sheet_names, key=lambda s: (0 if "historical" in s.lower() else (1 if "2026" in s or "2025" in s or "score" in s.lower() or "data" in s.lower() else 2)))
+        if "WGI2025" in xl.sheet_names:
+            raw = pd.read_excel(wjp_xlsx, sheet_name="WGI2025", header=None)
+            hdr_row = raw.iloc[1].astype(str).tolist()
+            data = raw.iloc[6:].copy()
+            iso_idx = next((i for i in range(min(4, data.shape[1])) if data.iloc[:, i].astype(str).str.strip().str.match(r"^[A-Z]{3}$").mean() > 0.5), None)
+            if iso_idx is not None:
+                out = pd.DataFrame({"iso3": data.iloc[:, iso_idx].astype(str).str.strip().str.upper()})
+                pats = {
+                    "wjp_f1_constraints": "factor 1",
+                    "wjp_f2_corruption": "factor 2",
+                    "wjp_f3_open_gov": "factor 3",
+                    "wjp_f4_rights": "factor 4",
+                    "wjp_f6_regulatory": "factor 6",
+                    "wjp_f7_civil": "factor 7",
+                    "wjp_f8_criminal": "factor 8",
+                }
+                for key, pat in pats.items():
+                    ci = next((i for i, h in enumerate(hdr_row) if pat in h.lower() and not re.search(r"\d\.\d", h)), None)
+                    if ci is not None:
+                        out[key] = pd.to_numeric(data.iloc[:, ci], errors="coerce")
+                out = out[out["iso3"].str.match(r"^[A-Z]{3}$", na=False)]
+                fcols = [c for c in out.columns if c.startswith("wjp_")]
+                if len(fcols) >= 3:
+                    out["wjp_overall"] = out[fcols].mean(axis=1)
+                    print(f"[INFO] Loaded WJP 2026 from sheet 'WGI2025' (n={out['iso3'].nunique()}, cols={len(fcols)+1})")
+                    return out.groupby("iso3", as_index=False).mean(numeric_only=True)
+        cand_sheets = sorted(xl.sheet_names, key=lambda s: (0 if ("2026" in s or "2025" in s) else (1 if "historical" in s.lower() or "score" in s.lower() or "data" in s.lower() else 2)))
         for sheet in cand_sheets:
             for hdr in (0, 1, 2, 3):
                 try:
@@ -513,9 +581,9 @@ def load_wjp_2026_latest(wjp_xlsx: Path) -> pd.DataFrame:
                 except Exception:
                     continue
                 cols = [str(c) for c in df.columns]
-                iso_col = next((c for c in df.columns if "code" in str(c).lower() or "iso" in str(c).lower()), None)
+                iso_col = next((c for c in df.columns if any(k in str(c).lower() for k in ("code", "iso", "wbcode", "country_code"))), None)
                 yr_col = next((c for c in df.columns if "year" in str(c).lower()), None)
-                has_factor = any("factor 1" in c.lower() or "overall" in c.lower() or "wjp rule of law" in c.lower() for c in cols)
+                has_factor = any(any(k in c.lower() for k in ("factor 1", "overall", "wjp rule of law", "f1", "constraints on government")) for c in cols)
                 if not (iso_col and has_factor):
                     continue
                 sub = df.copy()
@@ -726,7 +794,7 @@ def run_test_3(found: Dict[str, object], out_dir: Path) -> Tuple[pd.DataFrame, D
                 return c
         return None
 
-    col_pub = find_col(fdf, ["pub", "width"]) or find_col(fdf, ["indep", "width"]) or find_col(fdf, ["pub"])
+    col_pub = find_col(fdf, ["pub", "width"]) or find_col(fdf, ["indep", "width"]) or find_col(fdf, ["ci90", "pub"])
     col_same = find_col(fdf, ["same", "prov"]) or find_col(fdf, ["same_provider"])
     col_fpos = find_col(fdf, ["full", "pos"]) or find_col(fdf, ["full_positive"])
 
@@ -770,7 +838,7 @@ def run_test_3(found: Dict[str, object], out_dir: Path) -> Tuple[pd.DataFrame, D
             d = pd.read_csv(p_csv)
         except Exception:
             continue
-        ic = next((c for c in d.columns if c.lower() in ("iso3", "country_text_id", "code", "countrycode")), None)
+        ic = next((c for c in d.columns if c.lower() in ("iso3", "country_text_id", "code", "countrycode", "country_code", "economy", "economy_code", "wbcode")), None)
         if ic and 100 <= d[ic].nunique() <= 230:
             d["iso3"] = d[ic].astype(str).str.strip().str.upper()
             num_cols = [c for c in d.columns if c != ic and c != "iso3" and pd.api.types.is_numeric_dtype(d[c])]
@@ -816,17 +884,23 @@ def run_test_3(found: Dict[str, object], out_dir: Path) -> Tuple[pd.DataFrame, D
         pairs.append((wgi_vint_col, "vdem_drift_v16_v10"))
 
     for y_col, x_col in pairs:
-        sub_cols = list(dict.fromkeys([y_col, x_col, "log10_gdppc", "log10_pop"]))
+        base_cols = [y_col, x_col, "log10_gdppc", "log10_pop"]
+        if "e_regionpol_6C" in panel.columns:
+            base_cols.append("e_regionpol_6C")
+        sub_cols = list(dict.fromkeys(base_cols))
         sub = panel[sub_cols].dropna()
         if len(sub) < 25:
             continue
         r_p, p_p = stats.pearsonr(sub[x_col], sub[y_col])
         r_s, p_s = stats.spearmanr(sub[x_col], sub[y_col])
-        # HC3 OLS controlling for GDP/cap & Pop (unless x_col is one of them)
         ctrls = [c for c in ["log10_gdppc", "log10_pop"] if c != x_col]
         formula = f"Q('{y_col}') ~ Q('{x_col}')" + (" + " + " + ".join(ctrls) if ctrls else "")
         m = smf.ols(formula, data=sub).fit(cov_type="HC3")
         xk = f"Q('{x_col}')"
+        p_regfe = np.nan
+        if "e_regionpol_6C" in sub.columns and sub["e_regionpol_6C"].nunique() > 1:
+            m_re = smf.ols(formula + " + C(e_regionpol_6C)", data=sub).fit(cov_type="HC3")
+            p_regfe = float(m_re.pvalues[xk])
         test_rows.append({
             "outcome_y": y_col,
             "predictor_x": x_col,
@@ -837,9 +911,14 @@ def run_test_3(found: Dict[str, object], out_dir: Path) -> Tuple[pd.DataFrame, D
             "spearman_p": round(float(p_s), 6),
             "ols_b_ctrl": round(float(m.params[xk]), 5),
             "ols_p_hc3_ctrl": round(float(m.pvalues[xk]), 6),
+            "ols_p_hc3_regfe": round(p_regfe, 6) if pd.notna(p_regfe) else np.nan,
         })
 
     res_df = pd.DataFrame(test_rows)
+    if not res_df.empty:
+        from statsmodels.stats.multitest import multipletests
+        res_df["spearman_q_fdr"] = np.round(multipletests(res_df["spearman_p"], method="fdr_bh")[1], 6)
+        res_df["ols_q_fdr"] = np.round(multipletests(res_df["ols_p_hc3_ctrl"], method="fdr_bh")[1], 6)
     out_csv = out_dir / "test3_coder_to_credit_noise.csv"
     res_df.to_csv(out_csv, index=False)
 

@@ -16,13 +16,17 @@ def detect_version(filename: str) -> str:
     m = re.search(r"v(\d+(?:\.\d+)?)", filename, re.I)
     return m.group(1) if m else filename
 
-def find_coder_files(extracted_dir: Path):
+def find_coder_files(extracted_dir: Path, include_v11_1: bool = False):
     files = []
     for root, _, names in os.walk(extracted_dir):
+        if "__MACOSX" in Path(root).parts:
+            continue
         for fn in sorted(names):
             if fn.startswith("._"):
                 continue
             low = fn.lower()
+            if not include_v11_1 and "v11.1" in f"{root}/{fn}".lower():
+                continue
             if low.endswith(".csv") and ("coder-level" in low or "coder_level" in low):
                 files.append(Path(root) / fn)
     return files
@@ -51,12 +55,7 @@ def audit_file(path: Path, chunksize: int = 250_000):
     usecols = [c for c in [country_col, country_id_col, year_col, coder_col] + ind_cols + conf_cols if c]
     usecols = list(dict.fromkeys(usecols))
 
-    yearly_coders = {}
-    yearly_rows = {}
-    rel_vals = []
-    spread_records = []
-    total_india_rows = 0
-
+    india_chunks = []
     for chunk in pd.read_csv(path, usecols=usecols, chunksize=chunksize, low_memory=False):
         if country_id_col and "country_id" in chunk.columns:
             sub = chunk[chunk["country_id"].isin([39, 39.0])]
@@ -66,56 +65,61 @@ def audit_file(path: Path, chunksize: int = 250_000):
             sub = chunk[chunk["country_name"] == "India"]
         else:
             continue
+        if not sub.empty:
+            india_chunks.append(sub)
 
-        if sub.empty:
+    if not india_chunks:
+        return None, None, pd.DataFrame()
+
+    ind_all = pd.concat(india_chunks, ignore_index=True)
+    total_india_rows = len(ind_all)
+    ind_all["_yr"] = pd.to_numeric(ind_all[year_col].astype(str).str.slice(0, 4), errors="coerce")
+    ind_all = ind_all.dropna(subset=["_yr"]).copy()
+    ind_all["_yr"] = ind_all["_yr"].astype(int)
+    ind_all = ind_all.sort_values(year_col)
+
+    # Deduplicate to one observation per (coder_id, year) to prevent chunk-split & multi-date bias
+    ind_cy = ind_all.groupby([coder_col, "_yr"], as_index=False).last()
+
+    yearly_rows = ind_all.groupby("_yr").size().to_dict()
+    yearly_coders = {int(y): set(g[coder_col].dropna().tolist()) for y, g in ind_cy.groupby("_yr")}
+
+    conf_vals = []
+    if conf_cols:
+        rv = pd.concat([pd.to_numeric(ind_cy[c], errors="coerce") for c in conf_cols], ignore_index=True).dropna()
+        if not rv.empty:
+            conf_vals.append(rv.to_numpy(dtype=float))
+
+    spread_records = []
+    for c in ind_cols:
+        s = pd.to_numeric(ind_cy[c], errors="coerce")
+        tmp = pd.DataFrame({"year": ind_cy["_yr"], "val": s}).dropna()
+        if tmp.empty:
             continue
-
-        total_india_rows += len(sub)
-        yr_series = pd.to_numeric(sub[year_col].astype(str).str.slice(0, 4), errors="coerce")
-        sub = sub.assign(_yr=yr_series).dropna(subset=["_yr"])
-        sub["_yr"] = sub["_yr"].astype(int)
-        years = sub["_yr"]
-        for y, grp in sub.groupby("_yr"):
-            if pd.isna(y):
-                continue
-            yi = int(y)
-            yearly_rows[yi] = yearly_rows.get(yi, 0) + len(grp)
-            yearly_coders.setdefault(yi, set()).update(grp[coder_col].dropna().tolist())
-
-        if conf_cols:
-            rv = pd.concat([pd.to_numeric(sub[c], errors="coerce") for c in conf_cols], ignore_index=True).dropna()
-            if not rv.empty:
-                rel_vals.append(rv.to_numpy(dtype=float))
-
-        # Lightweight per-year dispersion accumulator on available focus indicators
-        for c in ind_cols:
-            s = pd.to_numeric(sub[c], errors="coerce")
-            tmp = pd.DataFrame({"year": sub["_yr"], "val": s}).dropna()
-            if tmp.empty:
-                continue
-            agg = tmp.groupby("year")["val"].agg(["count", "mean", "std", "min", "max"]).reset_index()
-            agg["indicator"] = c
-            agg["version"] = ver
-            agg["file"] = path.name
-            spread_records.append(agg)
+        agg = tmp.groupby("year")["val"].agg(["count", "mean", "std", "min", "max"]).reset_index()
+        agg["indicator"] = c
+        agg["version"] = ver
+        agg["file"] = path.name
+        spread_records.append(agg)
 
     all_coders = set().union(*yearly_coders.values()) if yearly_coders else set()
-    rel_arr = np.concatenate(rel_vals) if rel_vals else np.array([], dtype=float)
+    conf_arr = np.concatenate(conf_vals) if conf_vals else np.array([], dtype=float)
 
     summary = {
         "version": ver,
         "file": path.name,
         "status": "ok",
         "india_rows": total_india_rows,
+        "india_coder_years": int(len(ind_cy)),
         "year_min": min(yearly_rows) if yearly_rows else None,
         "year_max": max(yearly_rows) if yearly_rows else None,
         "unique_coders_total": len(all_coders),
         "avg_coders_per_year": round(float(np.mean([len(v) for v in yearly_coders.values()])), 2) if yearly_coders else 0.0,
         "coder_col": coder_col,
-        "rel_col": rel_col or "",
-        "rel_mean": round(float(np.mean(rel_arr)), 4) if rel_arr.size else None,
-        "rel_p10": round(float(np.percentile(rel_arr, 10)), 4) if rel_arr.size else None,
-        "rel_p50": round(float(np.percentile(rel_arr, 50)), 4) if rel_arr.size else None,
+        "conf_col": rel_col or "",
+        "conf_mean": round(float(np.mean(conf_arr)), 4) if conf_arr.size else None,
+        "conf_p10": round(float(np.percentile(conf_arr, 10)), 4) if conf_arr.size else None,
+        "conf_p50": round(float(np.percentile(conf_arr, 50)), 4) if conf_arr.size else None,
         "focus_indicators_found": len(ind_cols),
     }
 
@@ -135,7 +139,8 @@ def audit_file(path: Path, chunksize: int = 250_000):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--extracted-dir", required=True)
+    ap.add_argument("--extracted-dir", "--archive-dir", dest="extracted_dir", required=True)
+    ap.add_argument("--include-v11-1", action="store_true", help="Include duplicate v11.1 slice")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--chunksize", type=int, default=250_000)
     args = ap.parse_args()
@@ -143,7 +148,7 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    files = find_coder_files(Path(args.extracted_dir))
+    files = find_coder_files(Path(args.extracted_dir), include_v11_1=args.include_v11_1)
     summaries, yearly_frames, spread_frames = [], [], []
 
     for p in files:

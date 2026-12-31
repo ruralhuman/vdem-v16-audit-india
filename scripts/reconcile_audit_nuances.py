@@ -37,17 +37,17 @@ def main() -> None:
     hpd = pd.read_csv(out / "cy_hpd_breaches.csv")
     summary = json.loads((out / "audit_summary.json").read_text(encoding="utf-8"))
 
-    # 1. Exact SHA-256 duplicate tagging
+    # 1. Exact SHA-256 duplicate tagging (keyed by archive_basename::member to avoid filename collisions)
     dup_map: dict[str, str] = {}
     for item in summary.get("exact_sha256_duplicates", []):
-        dup_member = item["duplicate"].split("::")[-1]
-        first_member = item["first"].split("::")[-1]
-        dup_map[dup_member] = first_member
+        dup_map[item["duplicate"]] = item["first"]
 
     inv["slice_tier"] = [
         infer_slice_tier(m, a) for m, a in zip(inv["member"].astype(str), inv["archive"].astype(str))
     ]
-    inv["duplicate_of"] = inv["member"].map(dup_map).fillna("")
+    inv["_label_key"] = [f"{Path(a).name}::{m}" for a, m in zip(inv["archive"].astype(str), inv["member"].astype(str))]
+    inv["duplicate_of"] = inv["_label_key"].map(dup_map).fillna("")
+    inv = inv.drop(columns=["_label_key"])
     inv["is_duplicate"] = inv["duplicate_of"] != ""
     inv["baseline_eligible"] = ~inv["is_duplicate"]
     inv.to_csv(out / "inventory_manifest_clean.csv", index=False)

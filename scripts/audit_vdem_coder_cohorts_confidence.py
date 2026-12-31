@@ -55,7 +55,7 @@ for t in TARGET_INDICATORS:
     matches = [c for c in header if c == t or c.startswith(f"{t}_")]
     var_cols.extend(matches)
     # Detect confidence column (typically *_conf, *_confidence, or *_c)
-    conf_candidates = [c for c in matches if c != t and any(k in c.lower() for k in ["conf", "_c"])]
+    conf_candidates = [c for c in matches if c != t and (c.lower().endswith("_conf") or c.lower().endswith("_confidence"))]
     if conf_candidates:
         conf_map[t] = conf_candidates[0]
 
@@ -126,7 +126,7 @@ print(coder_profiles.groupby(["cohort", "coded_2024_2025"]).size().unstack(fill_
 # STEP 3: Pass 2 — Scan Global IDs to Identify True Bridge vs. Lateral-Only Coders
 # ------------------------------------------------------------------------------
 print("\nPass 2: Scanning global rows for cross-country bridge/lateral links of India coders...")
-global_id_cols = [c for c in ["country_id", "country_text_id", "historical_date", "coder_id"] if c in header]
+global_id_cols = [c for c in ["country_id", "country_text_id", "historical_date", "coder_id"] + FOCUS_INDICATORS if c in header]
 active_id_set = set(active_ids)
 
 stream, zhandle, _ = open_coder_stream()
@@ -145,19 +145,25 @@ global_links["year"] = extract_year(global_links["historical_date"])
 bridge_rows = []
 for cid in active_ids:
     sub = global_links[(global_links["coder_id"] == cid) & (global_links["country_id"] != 39)]
+    focus_present = [c for c in FOCUS_INDICATORS if c in sub.columns]
+    sub_focus = sub[sub[focus_present].notna().any(axis=1)] if focus_present else sub
     if sub.empty:
         bridge_rows.append({
             "coder_id": cid, "bridge_type": "India-Only",
-            "n_other_countries": 0, "max_other_yrs": 0, "other_countries": ""
+            "n_other_countries": 0, "max_other_yrs": 0, "other_countries": "",
+            "n_other_countries_focus5": 0, "other_countries_focus5": ""
         })
     else:
         ctry_yrs = sub.groupby("country_text_id")["year"].nunique()
         max_yrs = int(ctry_yrs.max())
         btype = "True Bridge (>=2 yrs)" if max_yrs >= 2 else "Lateral-Only (1 yr)"
         other_list = ", ".join(f"{k}({v}y)" for k, v in ctry_yrs.sort_values(ascending=False).items())
+        f_ctry_yrs = sub_focus.groupby("country_text_id")["year"].nunique() if not sub_focus.empty else pd.Series(dtype=int)
+        f_other_list = ", ".join(f"{k}({v}y)" for k, v in f_ctry_yrs.sort_values(ascending=False).items())
         bridge_rows.append({
             "coder_id": cid, "bridge_type": btype,
-            "n_other_countries": len(ctry_yrs), "max_other_yrs": max_yrs, "other_countries": other_list
+            "n_other_countries": len(ctry_yrs), "max_other_yrs": max_yrs, "other_countries": other_list,
+            "n_other_countries_focus5": int(len(f_ctry_yrs)), "other_countries_focus5": f_other_list
         })
 
 bridge_df = pd.DataFrame(bridge_rows)
@@ -179,7 +185,7 @@ print("="*90)
 
 summary_rows = []
 for v in [c for c in TARGET_INDICATORS if c in ind_recent.columns]:
-    late_yr = 2024 if (v.startswith("v2el") and v != "v2elembaut") else 2025
+    late_yr = 2024 if (v.startswith("v2el") and v not in {"v2elembaut", "v2elembcap"}) else 2025
     sub = ind_recent[(ind_recent["year"] == late_yr) & (ind_recent[v].notna())].copy()
     if sub.empty:
         continue
@@ -219,8 +225,9 @@ for v in [c for c in TARGET_INDICATORS if c in conf_map]:
     w_sum = sub[ccol].sum()
     w_mean = (sub[v] * sub[ccol]).sum() / w_sum if w_sum > 0 else np.nan
     rho, pval = stats.spearmanr(sub[v], sub[ccol]) if sub[v].nunique() > 1 and sub[ccol].nunique() > 1 else (np.nan, np.nan)
+    high_cut = 2 if v in {"v2merange", "v2mecrit", "v2meslfcen"} else 3
     low_conf = sub[sub[v] <= 1][ccol].mean() if (sub[v] <= 1).any() else np.nan
-    high_conf = sub[sub[v] >= 3][ccol].mean() if (sub[v] >= 3).any() else np.nan
+    high_conf = sub[sub[v] >= high_cut][ccol].mean() if (sub[v] >= high_cut).any() else np.nan
     conf_rows.append({
         "indicator": v, "yr": late_yr, "n": len(sub),
         "raw_mean": round(raw_mean, 3), "conf_weighted_mean": round(w_mean, 3),

@@ -19,5 +19,7 @@
   "binary_dem_to_aut_flips": 117,
   "binary_aut_to_dem_flips": 70,
   "unique_countries_with_any_flip": 82,
-  "unique_countries_with_binary_flip": 49
+  "unique_countries_with_binary_flip": 49,
+  "n_balanced_panel_countries_v8_v16": 178,
+  "flips_2024_v15_to_v16_n": 8
 }

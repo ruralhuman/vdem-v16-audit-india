@@ -1,4 +1,15 @@
 from_version,to_version,indicator,n_checks,n_breaches,breach_rate
+5.0,6.0,v2x_polyarchy,113,30,0.26548672566371684
+5.0,6.0,v2x_libdem,113,1,0.008849557522123894
+5.0,6.0,v2x_partipdem,113,0,0.0
+5.0,6.0,v2x_delibdem,113,8,0.07079646017699115
+5.0,6.0,v2x_egaldem,113,0,0.0
+5.0,6.0,v2elfrfair,22,0,0.0
+5.0,6.0,v2juhcind,113,10,0.08849557522123894
+5.0,6.0,v2exrescon,113,0,0.0
+5.0,6.0,v2cldiscm,113,0,0.0
+5.0,6.0,v2mecenefm,113,0,0.0
+5.0,6.0,v2csreprss,113,0,0.0
 6.1,6.2,v2x_polyarchy,114,0,0.0
 6.1,6.2,v2x_libdem,114,0,0.0
 6.1,6.2,v2x_partipdem,114,0,0.0

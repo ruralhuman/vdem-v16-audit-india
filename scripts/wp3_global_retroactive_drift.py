@@ -349,8 +349,11 @@ def main():
         "cy_v10_sign_p": two_sided_sign_p(cy_neg_10, len(valid_10)),
         "countries_net_down_earliest_n": c_neg_e,
         "countries_net_down_earliest_pct": round(100.0 * c_neg_e / len(country_df), 2),
+        "countries_net_down_earliest_sign_p": two_sided_sign_p(c_neg_e, len(country_df)),
         "countries_net_down_v10_n": c_neg_10,
         "countries_net_down_v10_pct": round(100.0 * c_neg_10 / len(country_df), 2),
+        "countries_net_down_v10_sign_p": two_sided_sign_p(c_neg_10, len(country_df)),
+        "sign_test_independence_note": "Lead with country-level sign_p (N=179) rather than country-year sign_p to avoid within-country temporal autocorrelation.",
         "countries_100pct_down_25of25_n": int(len(all25_neg)),
         "countries_100pct_down_25of25_names": all25_neg["country_name"].tolist(),
         "india_mean_d_earliest_edi": round(float(ind_row["mean_d_earliest_edi"]), 5),
@@ -366,8 +369,8 @@ def main():
     print("\n--- GLOBAL RETROACTIVE DRIFT SUMMARY (v5-v16) ---")
     print(f"Country-Years (v16 - earliest, 2000-2024): {cy_neg_e}/{len(valid_e)} negative ({summary['cy_earliest_neg_pct']:.2f}%), mean={summary['cy_earliest_mean']:+.5f}, median={summary['cy_earliest_median']:+.5f}, p={summary['cy_earliest_sign_p']:.2e}")
     print(f"Country-Years (v16 - v10,      2000-2019): {cy_neg_10}/{len(valid_10)} negative ({summary['cy_v10_neg_pct']:.2f}%), mean={summary['cy_v10_mean']:+.5f}, median={summary['cy_v10_median']:+.5f}, p={summary['cy_v10_sign_p']:.2e}")
-    print(f"Countries net downward (earliest): {c_neg_e}/{len(country_df)} ({summary['countries_net_down_earliest_pct']:.1f}%)")
-    print(f"Countries net downward (v16-v10):  {c_neg_10}/{len(country_df)} ({summary['countries_net_down_v10_pct']:.1f}%)")
+    print(f"Countries net downward (earliest): {c_neg_e}/{len(country_df)} ({summary['countries_net_down_earliest_pct']:.1f}%), country-level p={summary['countries_net_down_earliest_sign_p']:.2e}")
+    print(f"Countries net downward (v16-v10):  {c_neg_10}/{len(country_df)} ({summary['countries_net_down_v10_pct']:.1f}%), country-level p={summary['countries_net_down_v10_sign_p']:.2e}")
     print(f"Countries with 25/25 years negative: {len(all25_neg)} -> {all25_neg['country_name'].tolist()[:15]}")
     print(f"INDIA CHECKSUM: mean(v16-earliest)={ind_row['mean_d_earliest_edi']:+.4f} (rank #{int(ind_row['rank_most_downward_earliest'])}/{len(country_df)} most downward), min={ind_row['min_d_earliest_edi']:+.4f} | mean(v16-v10)={ind_row['mean_d_v10_edi']:+.4f} (rank #{int(ind_row['rank_most_downward_v10'])}/{len(country_df)})")
     print(f"Global 68% HPD single-step breaches (2014 & 2019, v10->v16): {summary['global_hpd_total_breaches']}/{summary['global_hpd_total_checks']}")

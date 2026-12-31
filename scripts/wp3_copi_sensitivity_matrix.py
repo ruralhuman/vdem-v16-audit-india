@@ -57,7 +57,7 @@ def main():
 
     pop_col = "e_wb_pop" if "e_wb_pop" in df.columns else "e_pop"
     last_native_pop_yr = int(df.dropna(subset=[pop_col])["year"].max())
-    df["pop_filled"] = df.groupby("country_id")[pop_col].ffill().bfill()
+    df["pop_filled"] = df.groupby("country_id")[pop_col].transform(lambda s: s.ffill().bfill())
     print(f"Population column: {pop_col} (last native year with data: {last_native_pop_yr}; forward-filled through 2025)")
 
     top4_df = df[df["year"] == 2025].nlargest(4, "pop_filled")[["country_id", "country_name", "pop_filled"]]
@@ -121,11 +121,18 @@ def main():
             inc68 = (m["lo1"] > m["hi0"]).sum()
             ns68 = len(m) - dec68 - inc68
 
+            # Conservative non-overlapping 95% CIs (~99.4% two-sided under independence)
             lo0_95, hi0_95 = m["v0"] - 1.96 * m["sd0"], m["v0"] + 1.96 * m["sd0"]
             lo1_95, hi1_95 = m["v1"] - 1.96 * m["sd1"], m["v1"] + 1.96 * m["sd1"]
             dec95_sd = (hi1_95 < lo0_95).sum()
             inc95_sd = (lo1_95 > hi0_95).sum()
             ns95_sd = len(m) - dec95_sd - inc95_sd
+
+            # Exact two-sided 95% difference test: |v1 - v0| > 1.96 * sqrt(sd0^2 + sd1^2)
+            se_diff = np.sqrt(m["sd0"] ** 2 + m["sd1"] ** 2)
+            dec95_diff = ((m["v1"] - m["v0"]) < -1.96 * se_diff).sum()
+            inc95_diff = ((m["v1"] - m["v0"]) > 1.96 * se_diff).sum()
+            ns95_diff = len(m) - dec95_diff - inc95_diff
 
             hw0 = (m["hi0"] - m["lo0"]) / 2.0
             hw1 = (m["hi1"] - m["lo1"]) / 2.0
@@ -140,9 +147,15 @@ def main():
                 "dec_68hpd": int(dec68),
                 "inc_68hpd": int(inc68),
                 "no_sig_change_68hpd": int(ns68),
+                "dec_95_sd_nonoverlap": int(dec95_sd),
+                "inc_95_sd_nonoverlap": int(inc95_sd),
+                "no_sig_change_95_sd_nonoverlap": int(ns95_sd),
                 "dec_95_sd": int(dec95_sd),
                 "inc_95_sd": int(inc95_sd),
                 "no_sig_change_95_sd": int(ns95_sd),
+                "dec_95_diff": int(dec95_diff),
+                "inc_95_diff": int(inc95_diff),
+                "no_sig_change_95_diff": int(ns95_diff),
                 "dec_95_scaled": int(dec95_sc),
                 "inc_95_scaled": int(inc95_sc),
                 "no_sig_change_95_scaled": int(ns95_sc),

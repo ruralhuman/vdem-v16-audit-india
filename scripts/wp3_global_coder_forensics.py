@@ -197,7 +197,7 @@ def run_v16_global_coder_audit(v16_coder_info: dict, meta_df: pd.DataFrame):
                     continue
                 # Deduplicate multiple dates within same year per (cid, coder) taking last non-null
                 cols_take = ["country_id", "coder_id", var] + ([bcol] if bcol in sub.columns else [])
-                sub_d = sub[cols_take].drop_duplicates(subset=["country_id", "coder_id"], keep="last")
+                sub_d = sub.sort_values(date_col)[cols_take].drop_duplicates(subset=["country_id", "coder_id"], keep="last")
                 if bcol in sub_d.columns:
                     for cid, coder, val, bval in sub_d.itertuples(index=False):
                         cell_data[(var, int(cid))][int(coder)] = (float(val), float(bval) if pd.notna(bval) else np.nan)
@@ -278,9 +278,13 @@ def run_v16_global_coder_audit(v16_coder_info: dict, meta_df: pd.DataFrame):
             valid_b = betas[np.isfinite(betas) & (betas > 0)]
             nr = len(cmap)
             neff = kish_neff(valid_b)
+            valid_b2 = valid_b ** 2
+            neff_b2 = kish_neff(valid_b2)
             max_min = float(np.max(valid_b) / np.min(valid_b)) if len(valid_b) >= 2 else np.nan
             s_b = float(np.sum(valid_b)) if len(valid_b) else np.nan
+            s_b2 = float(np.sum(valid_b2)) if len(valid_b2) else np.nan
             top2_share = float(np.sum(np.sort(valid_b)[-2:]) / s_b * 100.0) if (len(valid_b) >= 2 and s_b > 0) else np.nan
+            top2_share_b2 = float(np.sum(np.sort(valid_b2)[-2:]) / s_b2 * 100.0) if (len(valid_b2) >= 2 and s_b2 > 0) else np.nan
 
             # Split Local-only vs Bridge betas
             loc_b = [v[1] for coder, v in cmap.items() if len(coder_all_countries[coder] - {cid}) == 0 and np.isfinite(v[1])]
@@ -298,7 +302,11 @@ def run_v16_global_coder_audit(v16_coder_info: dict, meta_df: pd.DataFrame):
                 "region_name": row.region_name,
                 "nominal_nr": nr,
                 "kish_neff": neff,
+                "kish_neff_beta2": neff_b2,
                 "neff_ratio": neff / nr if (nr > 0 and np.isfinite(neff)) else np.nan,
+                "top2_wt_pct_beta2": top2_share_b2,
+                "total_neff_beta2_le3": bool(np.isfinite(neff_b2) and neff_b2 <= 3.0),
+                "total_neff_beta2_lt5": bool(np.isfinite(neff_b2) and neff_b2 < 5.0),
                 "silent_breach_nr_ge5_neff_le3": bool(nr >= 5 and np.isfinite(neff) and neff <= 3.0),
                 "total_neff_le3": bool(np.isfinite(neff) and neff <= 3.0),
                 "total_neff_lt5": bool(np.isfinite(neff) and neff < 5.0),
@@ -316,10 +324,13 @@ def run_v16_global_coder_audit(v16_coder_info: dict, meta_df: pd.DataFrame):
         n_countries=("country_id", "count"),
         median_nominal_nr=("nominal_nr", "median"),
         median_kish_neff=("kish_neff", "median"),
+        median_kish_neff_beta2=("kish_neff_beta2", "median"),
         pct_nominal_lt5=("nominal_nr", lambda s: 100.0 * (s < 5).mean()),
         pct_nominal_le3=("nominal_nr", lambda s: 100.0 * (s <= 3).mean()),
         pct_neff_lt5=("total_neff_lt5", lambda s: 100.0 * s.mean()),
         pct_neff_le3=("total_neff_le3", lambda s: 100.0 * s.mean()),
+        pct_neff_beta2_lt5=("total_neff_beta2_lt5", lambda s: 100.0 * s.mean()),
+        pct_neff_beta2_le3=("total_neff_beta2_le3", lambda s: 100.0 * s.mean()),
         n_silent_breach_nr_ge5_neff_le3=("silent_breach_nr_ge5_neff_le3", "sum"),
         pct_local_gt_bridge_beta=("local_gt_bridge_beta", lambda s: 100.0 * s.dropna().mean() if len(s.dropna()) else np.nan),
     )
@@ -471,7 +482,7 @@ def main():
         raise FileNotFoundError("Coder-Level-Dataset-v16.csv not found!")
 
     run_v16_global_coder_audit(coder_files[(16, 0)], meta_df)
-    run_longitudinal_conf_polarization(coder_files, meta_df)
+    print('[INFO] Skipping legacy Part 3; run scripts/wp3_global_coder_forensics_part3.py')
 
 
 if __name__ == "__main__":

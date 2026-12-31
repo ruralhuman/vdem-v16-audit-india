@@ -257,10 +257,10 @@ This bar chart breaks down **which parts of V-Dem’s electoral-democracy score 
 ### What Stands Out & Caveats
 
 * **Zero movement on hard institutional facts:** Suffrage (`v2x_suffr`) and elected executive office (`v2x_elecoff`) have no visible bars.
-* **Largest drops in expert-judged pillars:** Freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.044$) and clean/free-and-fair elections (`v2xel_frefair`, $\approx -0.041$) lead the downward shift, pulling `v2x_polyarchy` ($\approx -0.031$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
+* **Largest drops in expert-judged pillars:** Freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.043$) and clean/free-and-fair elections (`v2xel_frefair`, $\approx -0.042$) lead the downward shift, pulling `v2x_polyarchy` ($\approx -0.032$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
 * **Caveats:** Averages can hide opposing year-specific swings, and no error bars are shown.
 
-> **What this figure shows:** When V-Dem’s historical scores for India move across releases, the revisions are concentrated in subjective expert-coded dimensions rather than formal institutional rules. Factual anchors like suffrage (`v2x_suffr`) and elected office (`v2x_elecoff`) show essentially zero average change across the transition checks, while freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.044$) and free-and-fair elections (`v2xel_frefair`, $\approx -0.041$) experience the largest average downward shifts—pulling the headline `v2x_polyarchy` index down ($\approx -0.031$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
+> **What this figure shows:** When V-Dem’s historical scores for India move across releases, the revisions are concentrated in subjective expert-coded dimensions rather than formal institutional rules. Factual anchors like suffrage (`v2x_suffr`) and elected office (`v2x_elecoff`) show essentially zero average change across the transition checks, while freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.043$) and free-and-fair elections (`v2xel_frefair`, $\approx -0.042$) experience the largest average downward shifts—pulling the headline `v2x_polyarchy` index down ($\approx -0.032$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
 
 ---
 
@@ -268,13 +268,12 @@ This bar chart breaks down **which parts of V-Dem’s electoral-democracy score 
 
 ![WP2 Fig 3](../images/wp2_fig3_india_coder_spread.png)
 
-This line chart tracks **coder disagreement over time** (`Mean Std Dev`) for India across four focus indicators from roughly `1789` to `2025`: `v2csprtcpt` (blue, civil society participation), `v2juhcind` (orange, High Court independence), `v2mecenefm` (green, media censorship effort), and `v2psoppaut` (red, party/opposition autonomy).
+This line chart tracks **coder disagreement over time** (`Inter-Coder Std. Dev.`, raw `0–4` scale) for India across four focus indicators in the deduplicated `v16` coder archive (`1900–2025`): `v2csprtcpt` (civil society participation), `v2juhcind` (High Court independence), `v2mecenefm` (media censorship effort), and `v2psoppaut` (party/opposition autonomy).
 
 ### What Stands Out & Caveats
 
-* **Pre-1900 flat zero:** Reflects coverage gaps, sparse coding, or pre-panel baselines rather than guaranteed unanimity.
-* **20th-century plateaus & late-1970s spike:** Multi-decade steps give way to a sharp shared spike around `1975–1980` (peaking near $1.7$ for `v2psoppaut`).
-* **Modern divergence:** After 2000, series become more jagged, with `v2juhcind` climbing toward $\approx 1.0$.
+* **20th-century plateaus & Emergency-era spike:** Multi-decade steps give way to a sharp shared spike during `1975–1977` (peaking near $1.73–1.77$ for `v2psoppaut` and `v2mecenefm`).
+* **Modern divergence:** After 2005, series diverge sharply, with `v2juhcind` climbing to $\approx 1.30$ and `v2mecenefm` reaching $\approx 1.20–1.40$ by `2024–2025`.
 * **Caveats:** Disagreement $\ne$ error on its own, and small panels can produce narrow spikes.
 
 > **What this figure shows:** Inter-coder disagreement on India's V-Dem focus indicators has shifted dramatically across eras rather than staying constant. After sitting flat at $0.00$ prior to 1900, the four series move in multi-decade plateaus, hit a sharp shared spike around the late 1970s (peaking near $1.7$ for party/opposition autonomy), and then turn more volatile in the 21st century—most visibly as High Court independence dispersion rises toward $\approx 1.0$ in recent years.
@@ -339,8 +338,8 @@ Between 2024 and 2026, **four of V-Dem's five Principal Investigators** (Coppedg
 
 ### Panel A: "The India Effect" on Global Democratic Population Share
 
-* **Solid crimson line (All 179 polities):** Plunges sharply in `2017` when `v16` reclassifies India (~18% of humanity) into Electoral Autocracy—driving a **`−25.35` percentage-point** drop from `52.2%` (`2012`) to `26.8%` (`2025`).
-* **Dashed navy line (Excluding India):** Moves much more gently from `42.0%` to `32.6%` (**`−9.36` pp**)—proving India alone accounts for **`63.1%`** of the headline population-weighted decline.
+* **Solid crimson line (All 179 polities):** Plunges sharply in `2017` when `v16` reclassifies India (~18% of humanity) into Electoral Autocracy—driving a **`−25.74` percentage-point** drop from `52.2%` (`2012`) to `26.4%` (`2025`).
+* **Dashed navy line (Excluding India):** Moves much more gently from `41.7%` to `32.2%` (**`−9.51` pp**)—proving India alone accounts for **`63.1%`** of the headline population-weighted decline.
 
 ### Panel B: `68% HPD` (~1 SD) vs. `95% CI` (`1.96 SD`) Significance Counts
 

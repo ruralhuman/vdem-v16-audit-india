@@ -60,7 +60,7 @@ def load_peers(outputs_dir: Path) -> pd.DataFrame:
 
 def run_global_cy(cy_csv: Path, year: int, n_draws: int, seed: int) -> pd.DataFrame:
     cy = pd.read_csv(cy_csv, low_memory=False)
-    cy = cy[cy["year"] == year].copy()
+    cy = cy[cy["year"] == year].dropna(subset=["v2x_polyarchy"]).copy()
     name_col = "country_name" if "country_name" in cy.columns else "country"
     low_col = "v2x_polyarchy_codelow" if "v2x_polyarchy_codelow" in cy.columns else None
     high_col = "v2x_polyarchy_codehigh" if "v2x_polyarchy_codehigh" in cy.columns else None
@@ -92,6 +92,7 @@ def main() -> None:
 
     summary: dict = {
         "disclaimer": "Sensitivity/diagnostic view only; NOT a substitute for official V-Dem indices.",
+        "independence_note": "Monte Carlo rank draws assume independent Normal errors across countries (ignoring shared IRT posterior covariance); treat as an independence-approximation sensitivity bound.",
     }
 
     if args.cy_csv and args.cy_csv.exists():

@@ -4,8 +4,8 @@ This document records the methodological routing rules, upstream documentation f
 
 ## Year-Routing Rule (`2024` vs. `2025`)
 
-* **Election-day indicators (`v2el*`, excluding `v2elembaut`):** Routed to `2024` (and `2014` baselines where applicable) in `audit_vdem_coder_level.py`, `audit_vdem_coder_cohorts_confidence.py`, and `audit_vdem_beta_weights.py` so comparisons align with India's 2024 general-election coding window rather than non-election `2025` carry-forwards.
-* **EMB autonomy (`v2elembaut`) and annual indicators:** Routed to `2025` (with `2013` baselines where applicable) because `v2elembaut` follows the annual panel cadence rather than the election-day routing branch.
+* **Election-day indicators (`v2el*`, excluding annual EMB items `v2elembaut` and `v2elembcap`):** Routed to `2024` (and `2014` baselines where applicable) in `audit_vdem_coder_level.py`, `audit_vdem_coder_cohorts_confidence.py`, and `audit_vdem_beta_weights.py` so comparisons align with India's 2024 general-election coding window rather than non-election `2025` carry-forwards.
+* **EMB autonomy/capacity (`v2elembaut`, `v2elembcap`) and annual indicators:** Routed to `2025` (with `2013` baselines where applicable) because `v2elembaut` follows the annual panel cadence rather than the election-day routing branch.
 
 ## Variable Name & Convergence Fixes
 

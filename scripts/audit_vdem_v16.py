@@ -62,17 +62,22 @@ df_2025["edi_pure_additive"] = df_2025["v2x_api"]
 df_2025["edi_equal_5_weights"] = (
     df_2025[["v2x_suffr", "v2x_elecoff", "v2xel_frefair", "v2x_frassoc_thick", "v2x_freexp_altinf"]].mean(axis=1)
 )
+df_2025["ldi_no_exp_keep_mult"] = (
+    0.25 * df_2025["v2x_polyarchy"]
+    + 0.25 * df_2025["v2x_liberal"]
+    + 0.5 * df_2025["v2x_polyarchy"] * df_2025["v2x_liberal"]
+)
 df_2025["ldi_linear_no_exp"] = 0.5 * df_2025["v2x_polyarchy"] + 0.5 * df_2025["v2x_liberal"]
 
-for col in ["v2x_polyarchy", "edi_pure_additive", "edi_equal_5_weights", "v2x_libdem", "ldi_linear_no_exp"]:
+for col in ["v2x_polyarchy", "edi_pure_additive", "edi_equal_5_weights", "v2x_libdem", "ldi_no_exp_keep_mult", "ldi_linear_no_exp"]:
     rank = df_2025[col].rank(ascending=False, method="min")[df_2025["country_name"] == "India"].values[0]
     val = df_2025.loc[df_2025["country_name"] == "India", col].values[0]
     print(f"  {col:22s} -> India Score: {val:.3f} | Global Rank: {int(rank)}")
 
 # 4. Peers Ranked 85-115 for Face-Validity Comparison
 peers = df_2025[(df_2025["edi_rank"] >= 85) & (df_2025["edi_rank"] <= 115)].sort_values("edi_rank")
-peers[["edi_rank", "country_name", "v2x_polyarchy", "v2x_libdem", "v2xel_frefair",
-       "v2x_freexp_altinf", "v2x_liberal", "v2x_regime", "v2elfrfair_nr"]].to_csv(
+peers[["edi_rank", "country_name", "v2x_polyarchy", "v2x_polyarchy_codelow", "v2x_polyarchy_codehigh",
+       "v2x_libdem", "v2xel_frefair", "v2x_freexp_altinf", "v2x_liberal", "v2x_regime", "v2elfrfair_nr"]].to_csv(
     "vdem_2025_peers_85_115.csv", index=False
 )
 print("\nExported: india_2010_2025_audit.csv and vdem_2025_peers_85_115.csv")

@@ -108,9 +108,13 @@ def main():
         sub = df[(df["country_id"] == 39) & (df["year"] >= 2014) & (df["v2x_regime"] <= 1)]
         india_first_ea[f"v{maj}"] = int(sub["year"].min()) if len(sub) else None
 
+    common_cids = set.intersection(
+        *(set(frames[m]["country_id"].dropna().astype(int).unique()) for m in range(8, 17))
+    )
     maj_rows = []
     for yr in range(2000, 2026):
         s16 = v16[(v16["year"] == yr) & (v16["v2x_regime"].notna())]
+        s16_bal = s16[s16["country_id"].isin(common_cids)]
         d16 = int((s16["v2x_regime"] >= 2).sum())
         a16 = int((s16["v2x_regime"] <= 1).sum())
         ld16 = int((s16["v2x_regime"] == 3).sum())
@@ -127,6 +131,8 @@ def main():
 
         s10 = frames[10][(frames[10]["year"] == yr) & (frames[10]["v2x_regime"].notna())]
         s15 = frames[15][(frames[15]["year"] == yr) & (frames[15]["v2x_regime"].notna())]
+        s15_bal = s15[s15["country_id"].isin(common_cids)]
+        sc_bal = sc[sc["country_id"].isin(common_cids)] if (contemp_v in frames and "v2x_regime" in frames[contemp_v].columns) else pd.DataFrame()
         maj_rows.append({
             "year": yr,
             "contemp_v": v_c,
@@ -142,6 +148,13 @@ def main():
             "v16_aut": a16,
             "v16_ld": ld16,
             "v16_aut_majority": bool(a16 > d16),
+            "n_balanced_cids": int(len(common_cids)),
+            "bal_contemp_dem": int((sc_bal["v2x_regime"] >= 2).sum()) if len(sc_bal) else np.nan,
+            "bal_contemp_aut": int((sc_bal["v2x_regime"] <= 1).sum()) if len(sc_bal) else np.nan,
+            "bal_v15_dem": int((s15_bal["v2x_regime"] >= 2).sum()) if len(s15_bal) else np.nan,
+            "bal_v15_aut": int((s15_bal["v2x_regime"] <= 1).sum()) if len(s15_bal) else np.nan,
+            "bal_v16_dem": int((s16_bal["v2x_regime"] >= 2).sum()),
+            "bal_v16_aut": int((s16_bal["v2x_regime"] <= 1).sum()),
         })
     maj_df = pd.DataFrame(maj_rows)
     maj_df.to_csv(OUT_DIR / "global_row_majority_history.csv", index=False)
@@ -213,6 +226,13 @@ def main():
         "binary_aut_to_dem_flips": int(((flips_df["binary_dem_aut_flip"]) & (flips_df["direction"] == "upgrade")).sum()),
         "unique_countries_with_any_flip": int(flips_df["country_id"].nunique()),
         "unique_countries_with_binary_flip": int(flips_df[flips_df["binary_dem_aut_flip"]]["country_id"].nunique()),
+        "n_balanced_panel_countries_v8_v16": int(len(common_cids)),
+        "flips_2024_v15_to_v16_n": int(
+            frames[15][frames[15]["year"] == 2024][["country_id", "v2x_regime"]]
+            .merge(v16[v16["year"] == 2024][["country_id", "v2x_regime"]], on="country_id", suffixes=("_15", "_16"))
+            .dropna()
+            .pipe(lambda m: (m["v2x_regime_15"] != m["v2x_regime_16"]).sum())
+        ),
     }
     (OUT_DIR / "global_row_flips_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 

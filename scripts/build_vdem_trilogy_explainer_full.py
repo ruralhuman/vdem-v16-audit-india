@@ -568,13 +568,13 @@ def fig08_population_placebo() -> str:
         "Voting Irregularities\n(Absolute / hybrid wording)",
         "Vote Buying  [NATURAL PLACEBO]\n(Proportional wording: '% of voters')",
     ]
-    r_abs = [0.496, 0.275, 0.242, 0.200, 0.141]
+    r_abs = [0.493, 0.317, 0.314, 0.279, 0.190]
     p_txt = [
-        "partial r = -0.496  (p < 0.0001) — Massive penalty",
-        "partial r = -0.275  (p = 0.005)  — Strong penalty",
-        "partial r = -0.242  (p = 0.003)  — Flows into headline EDI",
-        "partial r = -0.200  (p = 0.004)  — Significant penalty",
-        "partial r = -0.141  (p = 0.152)  — NO PENALTY (vanishes!)",
+        "partial r = -0.493  (p < 0.0001) — Massive penalty",
+        "partial r = -0.317  (p = 0.0054) — Strong penalty",
+        "partial r = -0.314  (p = 0.0027) — Flows into headline EDI",
+        "partial r = -0.279  (p = 0.0037) — Significant penalty",
+        "partial r = -0.190  (p = 0.068)  — PASSES AT 5% (GDP-only p=0.152)",
     ]
     c_p = [CRIMSON, TERRA, NAVY, AMBER, FOREST]
 
@@ -841,14 +841,14 @@ def fig13_india_effect_and_popoviciu() -> str:
 
     style_ax(ax1, "x")
     lbls = [
-        "All 179 Countries Combined\n(Global drop: 52.2% -> 26.8%)",
+        "All 179 Countries Combined\n(Global drop: 52.2% -> 26.4%)",
         "Excluding India Alone\n(Rest of Earth: 178 nations)",
     ]
-    vals = [25.35, 9.36]
+    vals = [25.74, 9.51]
     ax1.barh(lbls, vals, height=0.52, color=[CRIMSON, NAVY], zorder=3)
-    ax1.text(25.35 + 0.9, 0, "-25.35 percentage points (India alone = 63.1% of global headline!)",
+    ax1.text(25.74 + 0.9, 0, "-25.74 percentage points (India alone = 63.1% of global headline!)",
              va="center", fontsize=8.3, fontweight="bold", color=CRIMSON)
-    ax1.text(9.36 + 0.9, 1, "-9.36 percentage points (Drop shrinks nearly two-thirds without India)",
+    ax1.text(9.51 + 0.9, 1, "-9.51 percentage points (Drop shrinks nearly two-thirds without India)",
              va="center", fontsize=8.3, fontweight="bold", color=NAVY)
     ax1.invert_yaxis()
     ax1.set_xlim(0, 74)
@@ -876,7 +876,7 @@ def fig13_india_effect_and_popoviciu() -> str:
         ax2.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.3f}",
                  ha="center", fontsize=8.4, fontweight="bold", color=CRIMSON if i < 6 else FOREST)
 
-    ax2.text(2.5, 0.77, "6 Straight Years Impossible Across 179/179 Nations (1,074 Cells)",
+    ax2.text(2.5, 0.77, "6 Straight Years Impossible Across 179/179 Nations (113,523 All-Yr Cells)",
              ha="center", fontsize=8.5, fontweight="bold", color=CRIMSON,
              bbox=dict(boxstyle="round,pad=0.28", facecolor=CARD_BG, edgecolor=CRIMSON, lw=0.8))
     ax2.text(6.5, 0.28, "Silently fixed\n(Zero errata issued)",
@@ -1378,7 +1378,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <div class="cover-top">
     <table class="cover-kicker-bar"><tr>
       <td>V-Dem Audit Trilogy &middot; Plain-English Visual Guide</td>
-      <td style="text-align:right; color:{NAVY};">Release v1.3.3 &middot; December 2026</td>
+      <td style="text-align:right; color:{NAVY};">Release v1.3.4 &middot; December 2026</td>
     </tr></table>
 
     <h1 class="cover-title">Is India Really an “Autocracy”?</h1>
@@ -1431,7 +1431,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <div class="chart-wrap">
     <img src="data:image/png;base64,{charts['f01']}" alt="The Core Paradox">
-    <div class="caption"><b>Figure 1:</b> V-Dem v16’s own official original-scale scores (<code>*_osp</code>, 0–4) for India in 2025. Five core democratic pillars score 3/4 or 4/4—while three subjective “drag” indicators pull the overall index down.</div>
+    <div class="caption"><b>Figure 1:</b> V-Dem v16’s own official original-scale scores (<code>*_osp</code>, 0–4) for India in 2025. Five core democratic pillars score 3/4 or 4/4 (note: <code>v2elrgstry</code> &amp; <code>v2elfrfair</code> reflect India's 2024 election cycle, and <code>v2elrgstry</code> is flagged unconverged in v16)—while three subjective “drag” indicators pull the composite down.</div>
   </div>
 
   <table class="cols"><tr>
@@ -1608,7 +1608,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </tr></table>
 
   <div class="callout forest">
-    <strong>Fair Nuance (No Overclaiming):</strong> Selective walkout does <em>not</em> explain the entire drop. Remaining coders genuinely lowered their scores on several metrics (plain average among stayers on elections fell from <b>3.37 &rarr; 2.57</b>). The issue is that panel attrition and ideological self-selection systematically amplify the decline—and readers are never warned how thin the room has become.
+    <strong>Fair Nuance (No Overclaiming):</strong> Selective walkout does <em>not</em> explain the entire drop. Remaining coders genuinely lowered their scores on several metrics (on 2014&rarr;2024 elections, all-coder mean fell <b>3.37 &rarr; 2.57</b>: 28.3% from selective exit <b>3.37 &rarr; 3.14</b>, and 71.7% from within-stayer decline <b>3.14 &rarr; 2.57</b>). The issue is that panel attrition and ideological self-selection systematically amplify the decline—and readers are never warned how thin the room has become.
   </div>
 
   <table class="footer"><tr>
@@ -1687,7 +1687,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </div>
 
   <table class="footer"><tr>
-    <td>Source: White Paper I (Flaw #5) &amp; White Paper III (Section 7; Streaming Audit of 824,711 v16 Coder Rows)</td>
+    <td>Source: White Paper I (Flaw #6) &amp; White Paper III (Section 7; Streaming Audit of 824,711 v16 Coder Rows)</td>
     <td style="text-align:right;">mutursprache.de &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
@@ -1728,7 +1728,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </div>
 
   <table class="footer"><tr>
-    <td>Source: White Paper I (Flaws #4 &amp; #6) &amp; White Paper III (Section 7; Global Bridge Network Audit)</td>
+    <td>Source: White Paper I (Flaws #4 &amp; #5) &amp; White Paper III (Section 7; Global Bridge Network Audit)</td>
     <td style="text-align:right;">mutursprache.de &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
@@ -1749,7 +1749,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <div class="chart-wrap">
     <img src="data:image/png;base64,{charts['f08']}" alt="Population Scale Placebo Proof">
-    <div class="caption"><b>Figure 8:</b> Partial correlation between log-population and V-Dem v16 scores across 179 nations after controlling for wealth (GDP/capita) and world region (HC3 robust OLS). Absolute-worded indicators heavily penalize large populations; the proportionally worded placebo indicator shows no significant penalty.</div>
+    <div class="caption"><b>Figure 8:</b> Partial correlation between log-population and V-Dem v16 scores across competitive regimes (EDI &ge; 0.35) after controlling for wealth (GDP/capita) and world region (HC3 robust OLS). Absolute-worded indicators heavily penalize large populations; the proportionally worded placebo indicator shows no significant penalty.</div>
   </div>
 
   <table class="cols"><tr>
@@ -1769,7 +1769,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </div>
 
   <table class="footer"><tr>
-    <td>Source: White Paper I (Flaw #8; HC3 Robust Cross-National OLS Controlling for GDP/Capita &amp; Region)</td>
+    <td>Source: White Paper I (Flaw #11; HC3 Robust Cross-National OLS Controlling for GDP/Capita &amp; Region)</td>
     <td style="text-align:right;">mutursprache.de &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
@@ -1792,7 +1792,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <table class="cols"><tr>
     <td class="card forest-top">
       <div class="ctitle">640M Voters Moved—Score Froze</div>
-      In India’s 2024 general election, over <b>640 million voters</b> ended single-party parliamentary majority (ruling party seat share dropped <b>55.8% &rarr; 44.2%</b>, forcing coalition government). Yet V-Dem’s Clean Elections index stayed frozen (<b>0.310 &rarr; 0.309</b>) because EDI excludes voter turnout, seat shares, and electoral alternation.
+      In India’s 2024 general election, over <b>640 million voters</b> ended single-party parliamentary majority (ruling party seat share dropped <b>55.8% &rarr; 44.2%</b>, forcing coalition government). Yet V-Dem’s Free &amp; Fair Elections indicator (<code>v2elfrfair</code>, IRT) stayed frozen (<b>0.310 &rarr; 0.309</b>; 0&ndash;1 Clean Elections index <code>v2xel_frefair</code> = 0.499 in 2024 / 0.495 in 2025) because EDI excludes voter turnout, seat shares, and electoral alternation.
     </td>
     <td class="card amber-top">
       <div class="ctitle">Peer Anomalies &amp; Unconverged Math</div>
@@ -1806,7 +1806,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </div>
 
   <table class="footer"><tr>
-    <td>Source: White Paper I (Flaws #11, #13 &amp; #14) &middot; V-Dem v16 Pre-Merged Benchmark Columns</td>
+    <td>Source: White Paper I (Flaws #8, #13 &amp; #14) &middot; V-Dem v16 Pre-Merged Legacy-Vintage Benchmark Columns</td>
     <td style="text-align:right;">mutursprache.de &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
@@ -1833,7 +1833,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <table class="cols"><tr>
     <td class="card terra-top">
       <div class="ctitle">Statistically Impossible Coin Flip</div>
-      Across all 179 polities (v5–v16), <b>75.1%</b> of 4,457 fixed historical country-years were revised downward (<i>p</i> = <code>8.2e-247</code> against 50/50 symmetry). Switzerland and Denmark had <b>0 of 20</b> years revised downward; Western baselines averaged <b>-0.0007</b> EDI and <b>+0.0020</b> LDI.
+      Across all 179 polities (v5–v16), <b>153 of 179 countries (85.5%)</b> moved net downward (country-level sign test <i>p</i> = <code>4.3e-23</code>; 75.1% of 4,457 country-years). Switzerland and Denmark had <b>0 of 20</b> years revised downward; Western baselines averaged <b>-0.0007</b> EDI and <b>+0.0020</b> LDI.
     </td>
     <td class="card navy-top">
       <div class="ctitle">49 Nations Retroactively Flipped</div>
@@ -1870,7 +1870,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <table class="cols"><tr>
     <td class="card amber-top">
       <div class="ctitle">Silent Decay Inside Error Bands</div>
-      Only <b>2.70%</b> of global single-year edits—and <b>0 of 62</b> for India—ever crossed a prior 68% error bar in a single release. Yet those invisible annual nudges compounded until India’s fixed 2014 rank fell 14 spots (<b>#59 &rarr; #73</b>) and fixed 2019 flipped below 0.50 (<b>0.507 &rarr; 0.430</b>).
+      Only <b>2.70%</b> of global single-year edits—and <b>0 of 1,402</b> on <code>v2x_polyarchy</code> from v11.0+ for India—ever crossed a prior 68% error bar in a single release. Yet those invisible annual nudges compounded until India’s fixed 2014 rank fell 14 spots (<b>#59 &rarr; #73</b>) and fixed 2019 flipped below 0.50 (<b>0.507 &rarr; 0.430</b>).
     </td>
     <td class="card terra-top">
       <div class="ctitle">The Erased Global Headline Too</div>

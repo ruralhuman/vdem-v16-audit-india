@@ -1,0 +1,132 @@
+{
+  "v15": {
+    "version": "v15",
+    "file": "Coder-Level-Dataset-v15.csv",
+    "coder_raw_rows": 55,
+    "coder_unique_years": 25,
+    "year_min": 2000,
+    "year_max": 2024,
+    "variables": {
+      "v2juhcind": {
+        "n_yrs_2015plus": 10,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.5476,
+        "offset_min_2015plus": -2.8333,
+        "offset_max_2015plus": -2.25,
+        "offset_mean_2015plus": -2.5476,
+        "conf_mean_2014plus": 0.9136,
+        "beta": 0.078,
+        "beta_is_constant": true
+      },
+      "v2exrescon": {
+        "n_yrs_2015plus": 10,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.4559,
+        "offset_min_2015plus": -2.6154,
+        "offset_max_2015plus": -2.3,
+        "offset_mean_2015plus": -2.4559,
+        "conf_mean_2014plus": 0.8273,
+        "beta": 0.109,
+        "beta_is_constant": true
+      },
+      "v2elfrfair": {
+        "n_yrs_2015plus": 2,
+        "coder_mean_2015plus": 0.5,
+        "peer_mean_2015plus": 2.8869,
+        "offset_min_2015plus": -2.9167,
+        "offset_max_2015plus": -1.8571,
+        "offset_mean_2015plus": -2.3869,
+        "conf_mean_2014plus": 0.8833,
+        "beta": 0.191,
+        "beta_is_constant": true
+      },
+      "v2mecenefm": {
+        "n_yrs_2015plus": 10,
+        "coder_mean_2015plus": 1.4,
+        "peer_mean_2015plus": 1.6291,
+        "offset_min_2015plus": -1.0,
+        "offset_max_2015plus": 1.5,
+        "offset_mean_2015plus": -0.2291,
+        "conf_mean_2014plus": 0.8864,
+        "beta": 0.741,
+        "beta_is_constant": true
+      },
+      "v2juncind": {
+        "n_yrs_2015plus": 10,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.4081,
+        "offset_min_2015plus": -2.6,
+        "offset_max_2015plus": -2.25,
+        "offset_mean_2015plus": -2.4081,
+        "conf_mean_2014plus": 0.8273,
+        "beta": 0.103,
+        "beta_is_constant": true
+      }
+    }
+  },
+  "v16": {
+    "version": "v16",
+    "file": "Coder-Level-Dataset-v16.csv",
+    "coder_raw_rows": 259,
+    "coder_unique_years": 126,
+    "year_min": 1900,
+    "year_max": 2025,
+    "variables": {
+      "v2juhcind": {
+        "n_yrs_2015plus": 11,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.5205,
+        "offset_min_2015plus": -2.8333,
+        "offset_max_2015plus": -2.25,
+        "offset_mean_2015plus": -2.5205,
+        "conf_mean_2014plus": 0.9167,
+        "beta": 0.077,
+        "beta_is_constant": true
+      },
+      "v2exrescon": {
+        "n_yrs_2015plus": 11,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.4145,
+        "offset_min_2015plus": -2.6154,
+        "offset_max_2015plus": -2.0,
+        "offset_mean_2015plus": -2.4145,
+        "conf_mean_2014plus": 0.8417,
+        "beta": 0.103,
+        "beta_is_constant": true
+      },
+      "v2elfrfair": {
+        "n_yrs_2015plus": 2,
+        "coder_mean_2015plus": 0.5,
+        "peer_mean_2015plus": 2.8132,
+        "offset_min_2015plus": -2.7692,
+        "offset_max_2015plus": -1.8571,
+        "offset_mean_2015plus": -2.3132,
+        "conf_mean_2014plus": 0.8833,
+        "beta": 0.19,
+        "beta_is_constant": true
+      },
+      "v2mecenefm": {
+        "n_yrs_2015plus": 11,
+        "coder_mean_2015plus": 1.5455,
+        "peer_mean_2015plus": 1.5822,
+        "offset_min_2015plus": -1.0,
+        "offset_max_2015plus": 1.7143,
+        "offset_mean_2015plus": -0.0367,
+        "conf_mean_2014plus": 0.8958,
+        "beta": 0.692,
+        "beta_is_constant": true
+      },
+      "v2juncind": {
+        "n_yrs_2015plus": 11,
+        "coder_mean_2015plus": 0.0,
+        "peer_mean_2015plus": 2.371,
+        "offset_min_2015plus": -2.6,
+        "offset_max_2015plus": -2.0,
+        "offset_mean_2015plus": -2.371,
+        "conf_mean_2014plus": 0.8375,
+        "beta": 0.099,
+        "beta_is_constant": true
+      }
+    }
+  }
+}

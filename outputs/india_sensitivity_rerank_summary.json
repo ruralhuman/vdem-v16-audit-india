@@ -1,5 +1,6 @@
 {
   "disclaimer": "Sensitivity/diagnostic view only; NOT a substitute for official V-Dem indices.",
+  "independence_note": "Monte Carlo rank draws assume independent Normal errors across countries (ignoring shared IRT posterior covariance); treat as an independence-approximation sensitivity bound.",
   "global_csv": "outputs/global_rank_sensitivity_2025.csv",
   "india_global": [
     {
@@ -20,7 +21,7 @@
       "vdem_est": 0.377,
       "boot_rank_median": 21.0,
       "boot_rank_p16": 15.0,
-      "boot_rank_p84": 27.0
+      "boot_rank_p84": 26.0
     }
   ]
 }

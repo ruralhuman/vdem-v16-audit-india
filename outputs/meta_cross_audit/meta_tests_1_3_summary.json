@@ -76,11 +76,11 @@
   },
   "test2": {
     "status": "ok",
-    "n_rows": 20
+    "n_rows": 52
   },
   "test3": {
     "status": "ok",
-    "n_pairs": 79,
+    "n_pairs": 87,
     "matched_polities": 176
   }
 }

@@ -62,11 +62,11 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def infer_version(name: str) -> tuple[str, float]:
-    matches = VERSION_RE.findall(name)
+    v_explicit = re.findall(r"(?:^|[^a-zA-Z0-9])v(\d+(?:\.\d+)?)(?:[^a-zA-Z0-9]|$)", name, re.I)
+    matches = v_explicit or VERSION_RE.findall(name)
     if not matches:
         return ("unknown", -1.0)
-    # Prefer the first v-prefixed or numeric release token like 5, 6, 11.1, 16
-    token = matches[0]
+    token = matches[-1] if v_explicit else matches[0]
     try:
         return (f"v{token}", float(token))
     except ValueError:
@@ -114,6 +114,8 @@ def read_text_with_fallback(raw: bytes) -> tuple[str, str]:
 def iter_csv_members(root: Path) -> Iterable[tuple[Path, str, bytes]]:
     files = sorted(p for p in root.rglob("*") if p.is_file())
     for path in files:
+        if path.name.startswith("._") or "__MACOSX" in path.parts:
+            continue
         suffix = path.suffix.lower()
         if suffix == ".csv":
             yield path, path.name, path.read_bytes()
@@ -134,6 +136,7 @@ def load_india_frame(raw: bytes, member_name: str) -> tuple[pd.DataFrame, dict]:
     df = pd.read_csv(
         io.StringIO(text),
         sep=delimiter,
+        decimal="," if delimiter == ";" else ".",
         low_memory=False,
     )
 
@@ -222,7 +225,7 @@ def compute_retroactive_drift(cy_records: list[dict], indicators: list[str], min
         df = df[df["year_num"] >= min_year].dropna(subset=["year_num"])
         df = df.drop_duplicates(subset=["year_num"], keep="first").set_index("year_num")
         for ind in indicators:
-            if ind in df.columns and ind not in series_by_ind[ind]:
+            if ind in df.columns and v not in series_by_ind[ind]:
                 series_by_ind[ind][v] = pd.to_numeric(df[ind], errors="coerce")
 
     out_rows = []

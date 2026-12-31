@@ -20,7 +20,7 @@ Official source portal: **[V-Dem Reference Documents](https://www.v-dem.net/data
 
 ### Dataset-ZIP Bundled v16 Reference PDFs
 
-In addition to the standalone methodology PDFs above, V-Dem's official `v16` Country-Year ZIP archive bundles three concise release documents cross-referenced in White Papers I–III:
+In addition to the standalone methodology PDFs above, V-Dem's official `v16` dataset ZIP archives (verified from `vdem-archive/extracted/V-Dem-Coder-Level-v16_csv/`) bundle three concise release documents cross-referenced in White Papers I–III:
 
 | Document | Filename | Pages | Size (MB) | SHA-256 (first 16 hex) | Audit Scope |
 | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -30,7 +30,7 @@ In addition to the standalone methodology PDFs above, V-Dem's official `v16` Cou
 
 ---
 
-## 2. Ten V-Dem Annual Democracy Reports (`2017–2026`, `vdem-archive/documents/publications/`)
+## 2. Ten V-Dem Annual Democracy Reports (`2017–2026`, `vdem-archive/democracy-reports/`)
 
 Official source portal: **[V-Dem Democracy Reports Archive](https://www.v-dem.net/publications/democracy-reports/)**.
 
@@ -82,14 +82,14 @@ d3c4130e1042b0ab37365658d7444444cdc5847fc8d9491cf5e08d5ffd4ac8d4  vdem-archive/d
 5727d82d5f81fb9894ecf37c4ab5c6ebabb5047b96559fe468f3d3fb1a5069c0  vdem-archive/extracted/V-Dem-Coder-Level-v16_csv/cautionary_notes.pdf
 b194cf933a8e6fbe09456923cbde6c2a0a42eaaa9631c17505fee794642ce14d  vdem-archive/extracted/V-Dem-Coder-Level-v16_csv/whats_new.pdf
 eb35e94ce180b5fe742568f7eddc9465e4f41fb0458c764df6055d1069879dcb  vdem-archive/extracted/V-Dem-Coder-Level-v16_csv/suggested_citation.pdf
-e12dedb0b1e54384675378c470f069c1bda17f6c5fbbf302704b9e1f062359df  vdem-archive/documents/publications/V-Dem_Democracy_Report_2017_Democracy_at_Dusk.pdf
-60a453d5bf9189d1bcf4335d055d78bc0235c3983481f03a29413c548c4860e5  vdem-archive/documents/publications/V-Dem_Democracy_Report_2018_Democracy_for_All.pdf
-e5a0e9e4f2e558135a8977c4af7a5729c629ad8e33c8dfa31f63f83f0ed47467  vdem-archive/documents/publications/V-Dem_Democracy_Report_2019_Democracy_Facing_Global_Challenges.pdf
-0a0ae6aef47146e080aa53a7580beabb1b36aa3ea780f4c85cf676dffc458049  vdem-archive/documents/publications/V-Dem_Democracy_Report_2020_Autocratization_Surges_Resistance_Grows.pdf
-f2c9df646a05efa242474b6d614b0a3c142bb625837ccc48456a2ebf96a5f965  vdem-archive/documents/publications/V-Dem_Democracy_Report_2021_Autocratization_Turns_Viral.pdf
-120975fb7ea5355ea2c8ad072ae4d5b54ff09e860f9362bd5848121e0cf4c257  vdem-archive/documents/publications/V-Dem_Democracy_Report_2022_Autocratization_Changing_Nature.pdf
-b2917db8e51b80447cd58a91ac0a52d472b80308f8f2a2667e4372170ea45e64  vdem-archive/documents/publications/V-Dem_Democracy_Report_2023_Defiance_in_the_Face_of_Autocratization.pdf
-aa5504c2248ff151ea212e36ff1fecfae6c59efd937aa6aa34b2b237c3bb6a3b  vdem-archive/documents/publications/V-Dem_Democracy_Report_2024_Democracy_Winning_and_Losing_at_the_Ballot.pdf
-39bc1d2eac8a99be9ed6d1fe0e5be370ffeed09adb1648ef219381a5886d0223  vdem-archive/documents/publications/V-Dem_Democracy_Report_2025_25_Years_of_Autocratization_Democracy_Trumped.pdf
-ac69482da0b1ce321435128cdecf311aba03703c6062f205581a76a2edfadc21  vdem-archive/documents/publications/V-Dem_Democracy_Report_2026_Unraveling_The_Democratic_Era.pdf
+e12dedb0b1e54384675378c470f069c1bda17f6c5fbbf302704b9e1f062359df  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2017_Democracy_at_Dusk.pdf
+60a453d5bf9189d1bcf4335d055d78bc0235c3983481f03a29413c548c4860e5  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2018_Democracy_for_All.pdf
+e5a0e9e4f2e558135a8977c4af7a5729c629ad8e33c8dfa31f63f83f0ed47467  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2019_Democracy_Facing_Global_Challenges.pdf
+0a0ae6aef47146e080aa53a7580beabb1b36aa3ea780f4c85cf676dffc458049  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2020_Autocratization_Surges_Resistance_Grows.pdf
+f2c9df646a05efa242474b6d614b0a3c142bb625837ccc48456a2ebf96a5f965  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2021_Autocratization_Turns_Viral.pdf
+120975fb7ea5355ea2c8ad072ae4d5b54ff09e860f9362bd5848121e0cf4c257  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2022_Autocratization_Changing_Nature.pdf
+b2917db8e51b80447cd58a91ac0a52d472b80308f8f2a2667e4372170ea45e64  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2023_Defiance_in_the_Face_of_Autocratization.pdf
+aa5504c2248ff151ea212e36ff1fecfae6c59efd937aa6aa34b2b237c3bb6a3b  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2024_Democracy_Winning_and_Losing_at_the_Ballot.pdf
+39bc1d2eac8a99be9ed6d1fe0e5be370ffeed09adb1648ef219381a5886d0223  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2025_25_Years_of_Autocratization_Democracy_Trumped.pdf
+ac69482da0b1ce321435128cdecf311aba03703c6062f205581a76a2edfadc21  vdem-archive/democracy-reports/V-Dem_Democracy_Report_2026_Unraveling_The_Democratic_Era.pdf
 ```
