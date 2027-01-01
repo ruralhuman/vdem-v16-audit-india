@@ -1,0 +1,21 @@
+Year,PDF_Page,Country,Decimal_Sep,LDI,DCI,DCI_SD,Popoviciu_Violation
+2017,44,Denmark,Period (.),0.844,0.974,0.016,False
+2017,44,India,Period (.),0.488,0.76,0.1,False
+2018,72,Denmark,Period (.),0.841,0.977,0.02,False
+2018,72,India,Period (.),0.429,0.494,0.15,False
+2019,54,Denmark,Period (.),0.846,0.972,0.648,True
+2019,54,India,Period (.),0.417,0.64,0.603,True
+2020,30,Denmark,"Comma (,)",0.858,0.959,0.646,True
+2020,30,India,"Comma (,)",0.364,0.384,0.637,True
+2021,34,Denmark,Period (.),0.88,0.97,0.64,True
+2021,35,India,Period (.),0.34,0.51,0.628,True
+2022,46,Denmark,"Comma (,)",0.88,0.97,0.643,True
+2022,47,India,"Comma (,)",0.36,0.61,0.626,True
+2023,44,Denmark,Period (.),0.89,0.97,0.637,True
+2023,45,India,Period (.),0.31,0.64,0.626,True
+2024,62,Denmark,Period (.),0.88,0.97,0.641,True
+2024,63,India,Period (.),0.28,0.61,0.623,True
+2025,62,Denmark,Period (.),0.88,0.96,0.034,False
+2025,63,India,Period (.),0.29,0.63,0.114,False
+2026,48,Denmark,"Comma (,)",0.88,0.96,0.037,False
+2026,49,India,Period (.),0.26,0.57,0.119,False

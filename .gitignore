@@ -24,3 +24,5 @@ outputs/wp3/*.txt
 local_build/
 
 !docs/source_documents_manifest.csv
+.venv_dr_audit/
+outputs/dr_audit/dr_corpus_pages.jsonl
