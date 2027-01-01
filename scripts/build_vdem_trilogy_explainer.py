@@ -752,7 +752,7 @@ def build_html(charts: dict[str, str]) -> str:
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.4)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.6)</td>
   </tr></table>
 </section>
 
@@ -1076,7 +1076,7 @@ def build_html(charts: dict[str, str]) -> str:
   </tr></table>
 
   <div class="callout navy">
-    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.4</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
+    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.6</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
   </div>
 
   <table class="footer"><tr>

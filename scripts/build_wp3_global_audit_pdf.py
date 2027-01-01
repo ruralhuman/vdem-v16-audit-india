@@ -29,7 +29,7 @@ Integrated v1.3.4 / v1.3.5 corrections:
 Usage:
   DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_FALLBACK_LIBRARY_PATH:-}" \
     python3 scripts/build_wp3_global_audit_pdf.py
-  python3 scripts/build_wp3_global_audit_pdf.py --emit-html docs/wp3-global-audit-full-v1.3.5.html
+  python3 scripts/build_wp3_global_audit_pdf.py --emit-html docs/wp3-global-audit-full-v1.3.6.html
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ CSS = """
     size: A4 portrait;
     margin: 15mm 14mm 16mm 14mm;
     @bottom-left {
-        content: "mutursprache.de (ISSN 3056-6541) · Open-Science White Paper III (V-Dem 2017–2026 Reports & Global Audit · v1.3.5)";
+        content: "mutursprache.de (ISSN 3056-6541) · Open-Science White Paper III (V-Dem 2017–2026 Reports & Global Audit · v1.3.6)";
         font-family: "DejaVu Sans", Arial, sans-serif;
         font-size: 7.0pt;
         color: #5A6778;
@@ -402,7 +402,7 @@ APPENDIX_PATTERNS = [
             "<b>Unofficial RoW cutoff vs. continuous LDI:</b> Between 2012 and 2025, crisp RoW Liberal Democracies plunged <b>&minus;29.5%</b> (44 &rarr; 31), while nations exceeding <code>LDI &gt; 0.50</code> moved just <b>&minus;1.5%</b> (66 &rarr; 65). In 2025, six Electoral Democracies—including Canada (0.736), Portugal (0.717), Brazil (0.704), and the UK (0.689)—outscored Liberal Democracy Italy (0.642).",
         ],
         "wp3_card_03.png",
-        "The Mutiny in the Back Pages — Four-stage disclaimer split and quantitative replication of the four Co-PIs’ objections (Release v1.3.4/v1.3.5).",
+        "The Mutiny in the Back Pages — Four-stage disclaimer split and quantitative replication of the four Co-PIs’ objections (Release v1.3.6).",
     ),
     (
         "Pattern #4 — Moving the Statistical Goalposts (68% vs. 95% Standard)",
@@ -490,13 +490,13 @@ def build_html() -> str:
             f'<ul>{li_html}</ul>'
             f'<div class="page-break"></div>'
             f'<figure class="card-fig"><img src="{cu}" alt="WP3 Card {idx:02d}">'
-            f'<figcaption><b>Figure A.{idx} (Card {idx:02d}/08, Release v1.3.4/v1.3.5):</b> {cap}</figcaption></figure>'
+            f'<figcaption><b>Figure A.{idx} (Card {idx:02d}/08, Release v1.3.6):</b> {cap}</figcaption></figure>'
         )
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 
-<div class="kicker">Comparative Political Methodology &middot; Open-Science Audit White Paper III &middot; Release v1.3.5 (Full Edition)</div>
+<div class="kicker">Comparative Political Methodology &middot; Open-Science Audit White Paper III &middot; Release v1.3.6 (Full Edition)</div>
 <h1>From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem’s Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities</h1>
 <div class="subtitle">Third White Paper: Scaling the India Stress Test Globally — Cross-National Retroactive Drift (v5–v16), Historical Regime Rewriting (RoW), Quantitative Replication of the Four Co-PIs’ Dissent, Worldwide Effective Sample Collapse (Kish <i>N</i><sub>eff</sub>), Upstream CSV Corruption (Popoviciu Violation), Cross-Study Sovereign-Credit Cascade, and Ten-Year Publication-Layer Forensics</div>
 <div class="byline">By Ajay Kumar &nbsp;&middot;&nbsp; Independent Researcher, Münster, Germany &nbsp;&middot;&nbsp; mutursprache.de (ISSN 3056-6541) &nbsp;&middot;&nbsp; CC BY-SA 4.0</div>
@@ -504,7 +504,7 @@ def build_html() -> str:
 <table class="meta-tbl">
   <tbody>
     <tr><th>Author:</th><td>Ajay Kumar (Independent Researcher, Münster, Germany — <i>mutursprache</i>, ISSN 3056-6541)</td></tr>
-    <tr><th>Series &amp; Release Date:</th><td>Third White Paper (White Paper III) — December 26, 2026 (Completing the Open-Science V-Dem Audit Trilogy alongside White Paper I [v16 Single-Release Audit, Dec 23] and White Paper II [v5–v16 Longitudinal Audit, Dec 24]; hardened full rebuild: <b>Release v1.3.4 / v1.3.5</b>, December 31, 2026)</td></tr>
+    <tr><th>Series &amp; Release Date:</th><td>Third White Paper (White Paper III) — December 26, 2026 (Completing the Open-Science V-Dem Audit Trilogy alongside White Paper I [v16 Single-Release Audit, Dec 23] and White Paper II [v5–v16 Longitudinal Audit, Dec 24]; hardened full rebuild: <b>Release v1.3.6</b>, January 1, 2027)</td></tr>
     <tr><th>Audited Corpus &amp; Archive Scope:</th><td>All 10 official V-Dem Annual Democracy Reports (2017–2026; 620 pages, 295,396 words in <code>vdem-archive/democracy-reports/</code>) cross-examined against 36 SHA-256 verified V-Dem CSV archives (23.9 GB, <code>v5–v16</code>) covering all 179 contemporary polities and 824,711 <code>v16</code> coder-level rows (14.9 GB across <code>v9–v16</code>)</td></tr>
     <tr><th>Analytical &amp; Cross-Study Scope:</th><td>Global cross-national stress test (all 179 polities, 6 world regions, G20 &amp; Top-15 populous nations, and 10 longitudinal benchmark polities) paired with publication-layer forensic verification and cross-study linkage to WGI 2026 Sovereign Audit (<code>v2.1</code>, Fitch SRM <i>n</i> = 171) &amp; Grier &amp; Grier (2026) Re-Audit (18-donor SCM)</td></tr>
     <tr><th>Replication Repository:</th><td>https://github.com/ruralhuman/vdem-v16-audit-india (open Python scripts under <code>scripts/wp3_*.py</code> &amp; <code>scripts/meta_audit_tests_1_to_3.py</code>; verified summary tables under <code>outputs/wp3/</code> &amp; <code>outputs/meta_cross_audit/</code>)</td></tr>
@@ -529,16 +529,16 @@ def build_html() -> str:
 
 <h2>1. Introduction: From Single-Country Stress Test to Global &amp; Publication-Layer Audit</h2>
 <p>Any single-country methodological audit faces an immediate and legitimate peer-review test: <i>Does the critique uncover genuine structural flaws in the measurement instrument, or does it merely highlight an unusual outlier?</i> White Paper I (Kumar, 2026a) audited V-Dem Version 16 cross-sectionally through the Republic of India, while White Paper II (Kumar, 2026b) audited 36 multi-version CSVs (<code>v5–v16</code>) to demonstrate 25-of-25 unidirectional downward retroactive drift for India. Both papers deliberately drew a strict scientific boundary: they did not adjudicate domestic Indian political debates, but tested whether V-Dem’s statistical pipeline satisfied its own documented assumptions.</p>
-<p>This Third White Paper removes any remaining single-country ambiguity by extending the forensic pipeline in three decisive directions. First, we scale every core longitudinal and coder-level diagnostic across all 179 contemporary polities, six world regions, the G20, and Earth’s 15 most populous nations. Second, we audit the publication layer—all ten flagship V-Dem Annual Democracy Reports (2017 through 2026, spanning 620 pages and 295,396 words)—directly against V-Dem’s archived Country-Year CSVs (<code>v7–v16</code>). Because journalists, ministries, ESG raters, and parliamentary briefings rarely download 400 MB CSVs or parse 500-page codebooks, the Annual Democracy Reports are the primary transmission belt translating V-Dem’s latent-variable estimates into global governance narratives. Third, in Release <code>v1.3.4/v1.3.5</code>, we connect V-Dem’s upstream measurement flaws directly to downstream policy and market channels (World Bank WGI 2026, Fitch Sovereign Rating Model, and peer-reviewed synthetic-control studies).</p>
+<p>This Third White Paper removes any remaining single-country ambiguity by extending the forensic pipeline in three decisive directions. First, we scale every core longitudinal and coder-level diagnostic across all 179 contemporary polities, six world regions, the G20, and Earth’s 15 most populous nations. Second, we audit the publication layer—all ten flagship V-Dem Annual Democracy Reports (2017 through 2026, spanning 620 pages and 295,396 words)—directly against V-Dem’s archived Country-Year CSVs (<code>v7–v16</code>). Because journalists, ministries, ESG raters, and parliamentary briefings rarely download 400 MB CSVs or parse 500-page codebooks, the Annual Democracy Reports are the primary transmission belt translating V-Dem’s latent-variable estimates into global governance narratives. Third, in Release <code>v1.3.6</code>, we connect V-Dem’s upstream measurement flaws directly to downstream policy and market channels (World Bank WGI 2026, Fitch Sovereign Rating Model, and peer-reviewed synthetic-control studies).</p>
 <p>Cross-examining those ten flagship publications reveals an extraordinary institutional rupture that has gone largely unreported in mainstream media: between 2024 and 2026, four of V-Dem’s own five Principal Investigators (Michael Coppedge, John Gerring, Carl Henrik Knutsen, and Jan Teorell) began publishing formal dissenting commentaries in the back pages of the Democracy Reports, explicitly criticizing the reports’ reliance on unofficial crisp regime categories, population-weighting distortions, neglect of 95% statistical uncertainty, and “inflated language” (DR 2026, p. 42)—at the exact moment front-cover disclaimers were rewritten to distance the reports from the V-Dem Institute itself.</p>
 
 <h2>2. Trilogy Architecture: What White Paper III Adds Beyond White Papers I &amp; II</h2>
 <p>To orient peer reviewers and independent replicators across the full three-paper series, Table 2.1 maps the progression from White Paper I (single-vintage dataset internals) through White Paper II (India longitudinal archive forensics, hardened in <code>v1.3.4</code>) to White Paper III (179-country global generalization, ten-year Democracy Report verification, and cross-study sovereign-credit linkage).</p>
 
-<div class="tbl-cap">Table 2.1: Progression of the Open-Science V-Dem Audit Trilogy (White Papers I, II &amp; III · Hardened v1.3.4/v1.3.5)</div>
+<div class="tbl-cap">Table 2.1: Progression of the Open-Science V-Dem Audit Trilogy (White Papers I, II &amp; III · Hardened v1.3.6)</div>
 <table>
   <thead>
-    <tr><th style="width:17%;">Audit Dimension</th><th style="width:25%;">White Paper I (Dec 23, 2026)</th><th style="width:27%;">White Paper II (Dec 24, 2026)</th><th style="width:31%;">White Paper III (Dec 26, 2026 · v1.3.5)</th></tr>
+    <tr><th style="width:17%;">Audit Dimension</th><th style="width:25%;">White Paper I (Dec 23, 2026)</th><th style="width:27%;">White Paper II (Dec 24, 2026)</th><th style="width:31%;">White Paper III (Dec 26, 2026 · v1.3.6)</th></tr>
   </thead>
   <tbody>
     <tr><td><b>Core Scope</b></td><td>Single-vintage <code>v16</code> snapshot (2 CSVs + 7 <code>v16</code> PDF manuals); India stress test.</td><td>12-release longitudinal archive (36 CSVs, 23.9 GB, <code>v5–v16</code>); India drift &amp; coder churn.</td><td>All 179 polities (<code>v5–v16</code>) + all 10 Annual Democracy Reports (2017–2026, 620 pp., 295,396 words) + WGI/Fitch/SCM cross-study tests.</td></tr>
@@ -555,12 +555,12 @@ def build_html() -> str:
 </div>
 
 <h2>3. Master Inventory of Eight Global &amp; Publication-Layer Patterns</h2>
-<p>Table 3.1 synthesizes the eight verified empirical and documentary patterns uncovered across our 179-country archive audit and ten-year Democracy Report forensics, linking each pattern to its exact hardened <code>v1.3.4/v1.3.5</code> quantitative checksum and Appendix A explainer card.</p>
+<p>Table 3.1 synthesizes the eight verified empirical and documentary patterns uncovered across our 179-country archive audit and ten-year Democracy Report forensics, linking each pattern to its exact hardened <code>v1.3.6</code> quantitative checksum and Appendix A explainer card.</p>
 
 <div class="tbl-cap">Table 3.1: Master Inventory of Verified Global &amp; Publication-Layer Patterns (V-Dem v5–v16 &amp; DR 2017–2026)</div>
 <table>
   <thead>
-    <tr><th style="width:4%;">#</th><th style="width:19%;">Pattern / Structural Flaw</th><th style="width:14%;">Audit Layer</th><th style="width:36%;">Verified Empirical Evidence (v1.3.4/v1.3.5)</th><th style="width:27%;">Institutional / Analytical Impact</th></tr>
+    <tr><th style="width:4%;">#</th><th style="width:19%;">Pattern / Structural Flaw</th><th style="width:14%;">Audit Layer</th><th style="width:36%;">Verified Empirical Evidence (v1.3.6)</th><th style="width:27%;">Institutional / Analytical Impact</th></tr>
   </thead>
   <tbody>
     <tr><td><b>1</b></td><td><b>Asymmetric Global Retroactive Downward Drift</b></td><td>Global CY (<code>v5–v16</code>)</td><td>153/179 nations (85.5%, <i>p</i> = 4.32e-23) &amp; 3,349/4,457 CYs (75.14%, <i>p</i> = 8.24e-247) down vs. earliest; fixed <code>v10</code>: 136/179 (<i>p</i> = 1.91e-12); West 50.0% (&minus;0.0007) vs. Africa 88.2%, MENA 85.7%, Top-15 pop 93.3%.</td><td>Historical baselines are non-stationary and regionally asymmetric; only 2.70% (58/2,148) breach 68% HPD per step.</td></tr>
@@ -724,7 +724,7 @@ def build_html() -> str:
   </tbody>
 </table>
 
-<p><b>Rhetorical Escalation (5.89&times; Headline / 3.09&times; Evaluative-Only), Citation Drift &amp; Cascading Editorial Errors:</b> Text mining all 295,396 words across DR 2017–2026 documents a dramatic transformation in tone (Table 8.1b and Figure 6). Headline alarmist crisis vocabulary surged <b>5.89&times;</b> from 21.33 per 10,000 words (DR 2017) and 29.48 (DR 2018) to 125.56 (DR 2025) and 114.16 (DR 2026), while statistical uncertainty vocabulary remained flat (11.32 &rarr; 11.99 per 10k)—driving the Alarm-to-Uncertainty Ratio from 2.25&times; (2017–2018 mean) to 10.04&times; (2025–2026 mean). To preempt the objection that running headers or technical terms like <i>autocratization</i> mechanically inflate counts, Release <code>v1.3.4</code> stripped all running headers/titles and excluded <code>autocratiz*</code> stems: pure evaluative crisis language still surged <b>3.09&times;</b> (from 6.55/6.34 in 2017–2018 to 20.64/19.21 in 2025–2026). Alongside this rhetorical escalation, editorial verification deteriorated sharply: eight consecutive editions (DR 2018–2025) claimed 71 LDI indicators above a diagram summing to 69; three editions printed factual Indian statutory errors (DR 2018 p. 70 citing IPC &sect;124A to “The Constitution of India 2017”; DR 2021 p. 20 attributing sedition’s life-imprisonment penalty to defamation law; DR 2024 p. 25 conflating UAPA 2019 with CAA 2019 on secularism); DR 2022 p. 15 misprinted India’s transition as “downgrade to electoral democracy in 2020”; Substack/tracker citations appeared in DR 2021, DR 2024, and DR 2026 (where 4 of 5 external URLs point to <code>bylinetimes.com</code>, <code>steadystate1.substack.com</code>, <code>courtwatch.news</code>, and <code>trumpactiontracker.info</code> with zero non-V-Dem academic journal URLs); and DR 2026 deleted the V-Dem Methodology section entirely, twice miscalculated 40 million people as 0.005% of world population instead of 0.5% (a 100&times; decimal error, pp. 19 &amp; 28), printed page-adjacent onset contradictions (India 2008 in Table 4 vs. 2009 on p. 24; Peru 2020 in Table 4 vs. 2021 on p. 23), and verbatim copy-pasted Table 4’s episode-onset column into Table 5’s “Start of Reversal” column (misdating Myanmar’s 2021 coup as 2022 and Libya’s 2013/14 collapse as 2023).</p>
+<p><b>Rhetorical Escalation (5.89&times; Headline / 3.09&times; Evaluative-Only), Citation Drift &amp; Cascading Editorial Errors:</b> Text mining all 295,396 words across DR 2017–2026 documents a dramatic transformation in tone (Table 8.1b and Figure 6). Headline alarmist crisis vocabulary surged <b>5.89&times;</b> from 21.33 per 10,000 words (DR 2017) and 29.48 (DR 2018) to 125.56 (DR 2025) and 114.16 (DR 2026), while statistical uncertainty vocabulary remained flat (11.32 &rarr; 11.99 per 10k)—driving the Alarm-to-Uncertainty Ratio from 2.25&times; (2017–2018 mean) to 10.04&times; (2025–2026 mean). To preempt the objection that running headers or technical terms like <i>autocratization</i> mechanically inflate counts, Release <code>v1.3.4</code> stripped all running headers/titles and excluded <code>autocratiz*</code> and <code>backslid*</code> stems: pure evaluative crisis language still surged <b>3.09&times;</b> (from 6.55/6.34 in 2017–2018 to 20.64/19.21 in 2025–2026). Alongside this rhetorical escalation, editorial verification deteriorated sharply: eight consecutive editions (DR 2018–2025) claimed 71 LDI indicators above a diagram summing to 69; three editions printed factual Indian statutory errors (DR 2018 p. 70 citing IPC &sect;124A to “The Constitution of India 2017”; DR 2021 p. 20 attributing sedition’s life-imprisonment penalty to defamation law; DR 2024 p. 25 conflating UAPA 2019 with CAA 2019 on secularism); DR 2022 p. 15 misprinted India’s transition as “downgrade to electoral democracy in 2020”; Substack/tracker citations appeared in DR 2021, DR 2024, and DR 2026 (where 4 of 5 external URLs point to <code>bylinetimes.com</code>, <code>steadystate1.substack.com</code>, <code>courtwatch.news</code>, and <code>trumpactiontracker.info</code> with zero non-V-Dem academic journal URLs); and DR 2026 deleted the V-Dem Methodology section entirely, twice miscalculated 40 million people as 0.005% of world population instead of 0.5% (a 100&times; decimal error, pp. 19 &amp; 28), printed page-adjacent onset contradictions (India 2008 in Table 4 vs. 2009 on p. 24; Peru 2020 in Table 4 vs. 2021 on p. 23), and verbatim copy-pasted Table 4’s episode-onset column into Table 5’s “Start of Reversal” column (misdating Myanmar’s 2021 coup as 2022 and Libya’s 2013/14 collapse as 2023).</p>
 
 <div class="tbl-cap">Table 8.1b: Ten-Year Forensic Audit of V-Dem Annual Democracy Reports (DR 2017–2026; 620 Pages, 295,396 Words)</div>
 <table>
@@ -773,7 +773,7 @@ def build_html() -> str:
 <h2>10. Addressing Likely Methodological Defenses (Inoculation Matrix)</h2>
 <p>Table 10.1 anticipates the six strongest defenses likely to be offered by Democracy Report authors or V-Dem defenders and resolves each using our verified global, documentary, and cross-study evidence.</p>
 
-<div class="tbl-cap">Table 10.1: Preemptive Counterargument Inoculation Matrix (White Paper III · Hardened v1.3.4/v1.3.5)</div>
+<div class="tbl-cap">Table 10.1: Preemptive Counterargument Inoculation Matrix (White Paper III · Hardened v1.3.6)</div>
 <table>
   <thead>
     <tr><th style="width:33%;">Likely Institutional / Methodological Defense</th><th style="width:67%;">Verified Empirical Rebuttal From White Paper III</th></tr>
@@ -828,7 +828,7 @@ python3 scripts/wp3_make_appendix_cards.py</pre>
 
 <h2>13. Complete Academic References &amp; Recommended Citations</h2>
 <ol>
-  <li>Kumar, A. (2026c, December 26; rev. December 31, 2026). <i>From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem’s Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities</i> (Open-Science Audit White Paper III, Release v1.3.5). mutursprache (ISSN 3056-6541). Repository: https://github.com/ruralhuman/vdem-v16-audit-india.</li>
+  <li>Kumar, A. (2026c, December 26; rev. January 1, 2027). <i>From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem’s Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities</i> (Open-Science Audit White Paper III, Release v1.3.6). mutursprache (ISSN 3056-6541). Repository: https://github.com/ruralhuman/vdem-v16-audit-india.</li>
   <li>Kumar, A. (2026b, December 24; rev. December 31, 2026). <i>When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)</i> (White Paper II). mutursprache (ISSN 3056-6541).</li>
   <li>Kumar, A. (2026a, December 23; rev. December 31, 2026). <i>Measuring Democracy at Scale or Modeling Expert Consensus? A Forensic Methodological Audit of the Varieties of Democracy (V-Dem) v16 Dataset, Measurement Model, and Expert-Coding Pipeline Using India as a Stress Test</i> (White Paper I). mutursprache (ISSN 3056-6541).</li>
   <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2015–2026). <i>V-Dem [Country-Year/Coder-Level] Datasets v5–v16</i>. Varieties of Democracy (V-Dem) Project. v16 DOI: 10.23696/vdemds26 (CC BY-SA 4.0).</li>
@@ -845,7 +845,7 @@ python3 scripts/wp3_make_appendix_cards.py</pre>
   institution = {{mutursprache}},
   issn        = {{3056-6541}},
   date        = {{2026-12-26}},
-  version     = {{1.3.5}},
+  version     = {{1.3.6}},
   url         = {{https://github.com/ruralhuman/vdem-v16-audit-india}},
   note        = {{Completes the V-Dem Audit Trilogy alongside White Papers I and II; CC BY-SA 4.0}}
 }}</pre>
@@ -855,7 +855,7 @@ python3 scripts/wp3_make_appendix_cards.py</pre>
   <div class="app-k">Appendix A &middot; Public-Explainer Companion</div>
   <div class="app-t">Eight Global &amp; Publication-Layer Patterns Explained Simply</div>
 </div>
-<p>Matching White Paper I’s visual companion format, each of the eight global and Democracy Report patterns below pairs a plain-English metaphor and three verified <code>v1.3.4/v1.3.5</code> facts with its dedicated programmatic visual plate (Cards 01 through 08) on the immediately following page.</p>
+<p>Matching White Paper I’s visual companion format, each of the eight global and Democracy Report patterns below pairs a plain-English metaphor and three verified <code>v1.3.6</code> facts with its dedicated programmatic visual plate (Cards 01 through 08) on the immediately following page.</p>
 <div class="notice-box">
   <div class="box-title">Editorial Scope &amp; Fair-Interpretation Caveat</div>
   Critiquing V-Dem’s retroactive baselines, effective coder sample collapse, upstream CSV standard-deviation corruption, and escalating report rhetoric does not dismiss substantive scholarship on democratic governance worldwide. Rather, it echoes the constructive warnings voiced by four of V-Dem’s own five Principal Investigators: separate academic data stewardship from advocacy framing, enforce automated QA bounds, and report statistical uncertainty honestly.
@@ -867,7 +867,7 @@ python3 scripts/wp3_make_appendix_cards.py</pre>
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build full-length publication-grade White Paper III PDF (v1.3.5).")
+    ap = argparse.ArgumentParser(description="Build full-length publication-grade White Paper III PDF (v1.3.6).")
     ap.add_argument("--emit-html", type=Path, default=None, help="Optional path to write rendered HTML manuscript")
     ap.add_argument("--out-pdf", type=Path, default=OUT_PDF, help="Output PDF path")
     args = ap.parse_args()

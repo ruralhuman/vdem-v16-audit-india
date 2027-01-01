@@ -3,7 +3,7 @@
 **Third White Paper (White Paper III)** — Scaling the India Stress Test Globally: Cross-National Retroactive Drift (`v5–v16`), Historical Regime Rewriting (`RoW`), Quantitative Replication of the Four Co-PIs’ Dissent, Worldwide Effective Sample Collapse (Kish $N_{\text{eff}}$), Upstream CSV Corruption (Popoviciu Violation), Cross-Study Sovereign-Credit Cascade, and Ten-Year Publication-Layer Forensics
 
 * **Author:** Ajay Kumar (Independent Researcher, Münster, Germany — *mutursprache*, ISSN 3056-6541)
-* **Series & Edition:** Third White Paper (White Paper III) — December 26, 2026 (hardened rebuild: **Release v1.3.4**, December 31, 2026; **v1.3.5** full-length typography & metadata polish)
+* **Series & Edition:** Third White Paper (White Paper III) — December 26, 2026 (hardened rebuild: **Release v1.3.6**, January 1, 2027 — full-length typography, verified forensic sync & checksums)
 * **Audited Corpus:** All 10 official V-Dem Annual Democracy Reports (2017–2026; 620 pages, 295,396 words in `vdem-archive/democracy-reports/`) cross-examined against 36 SHA-256 verified CSV archives (23.9 GB, `v5–v16`) covering all 179 contemporary polities and 824,711 `v16` coder-level rows (14.9 GB across `v9–v16`)
 * **Cross-Study Linkage:** WGI 2026 Sovereign Audit (`v2.1`, 215 economies / Fitch SRM $n = 171$) & Grier & Grier (2026) Re-Audit (18-donor SCM)
 * **Replication Repository:** https://github.com/ruralhuman/vdem-v16-audit-india (`scripts/wp3_*.py` & `scripts/meta_audit_tests_1_to_3.py`)
@@ -20,7 +20,7 @@ Our First and Second White Papers (Kumar, 2026a, 2026b) audited the Varieties of
 3. **4-of-5 Co-PI Institutional Schism & Uncertainty Standard:** Replicating Coppedge, Gerring, Knutsen & Teorell (DR 2024–2026) confirms India alone accounts for **63.1%** of the 2012–2025 democratic population drop (post-`.bfill()`: **$-25.74$ pp** all vs. **$-9.51$ pp** ex-India). Replacing crisp `RoW` Liberal Democracy cutoffs with continuous `LDI > 0.50` shrinks the 2012–2025 decline from **$-29.5\%$** (`44 -> 31`) to **$-1.5\%$** (`66 -> 65`). Exact two-sided **95% difference tests** cut 10-year LDI declines by **$-32.7\%$** (`52 -> 35`, `74.3%` flat; 1-yr = `2`), while conservative **non-overlapping 95% CIs** cut them by **$-53.8\%$** (`52 -> 24`, `82.7%` flat; 1-yr = `0/179`). Global Clean Elections among electoral regimes (`v2x_elecreg = 1`) rose `+0.0044` (2015–2025).
 4. **Global Kish $N_{\text{eff}}$ Collapse & Bridge Silos:** Under linear `*_beta` weights, **92.2%** of nations fall below Kish $N_{\text{eff}} < 5$ on High Courts (`30.2% <= 3`, median `3.54`, incl. Sweden `2.85` & Australia `2.86`); under IRT Fisher-information **$\beta^2$** weights, that reaches **99.4% (178/179; 64.8% <= 3; India `2.10`)**. Globally, 58/179 polities (32.4%) have zero cross-regional active bridges, and India’s 2025 inter-coder SD (`1.1085`) is **10.86x** Sweden’s (`0.1021`) at identical ~`0.89` confidence.
 5. **Six-Year Upstream CSV Popoviciu Violation (`v9–v14`):** Official CSVs shipped mathematically impossible `v2xdl_delib_sd` (**0.596–0.666** $> 0.500$ maximum on `[0, 1]`) for **179/179 countries**—covering **113,523 / 113,523 all-year historical cells (100.0%)**, including 1,074 terminal-year cells—before silent remediation in `v15` (`0.103`).
-6. **Ten-Year Rhetoric & Verbatim QA Breakdown:** Headline alarmist lexicon density surged **5.89x** (`21.3 -> 125.6` per 10k words; header-stripped evaluative-only ex-`autocratiz*`: **3.09x**), accompanied by four-stage disclaimer distancing, deletion of the Methodology section in DR 2026, partisan Substack/tracker URLs (`DR 2021, 2024, 2026`), `DR 2022` p. 15’s literal typo (*“downgrade to electoral democracy”*), `DR 2026`’s `0.005%` 100x decimal bug (pp. 19, 28), and page-adjacent onset contradictions (`India 2008` Table 4 vs. `2009` p. 24; `Peru 2020` Table 4 vs. `2021` p. 23).
+6. **Ten-Year Rhetoric & Verbatim QA Breakdown:** Headline alarmist lexicon density surged **5.89x** (`21.3 -> 125.6` per 10k words; header-stripped evaluative-only ex-`autocratiz*`/`backslid*`: **3.09x**), accompanied by four-stage disclaimer distancing, deletion of the Methodology section in DR 2026, partisan Substack/tracker URLs (`DR 2021, 2024, 2026`), `DR 2022` p. 15’s literal typo (*“downgrade to electoral democracy”*), `DR 2026`’s `0.005%` 100x decimal bug (pp. 19, 28), and page-adjacent onset contradictions (`India 2008` Table 4 vs. `2009` p. 24; `Peru 2020` Table 4 vs. `2021` p. 23).
 
 ## 1. Introduction: From Single-Country Stress Test to Global & Publication-Layer Audit
 
@@ -28,9 +28,9 @@ Any single-country methodological audit faces an immediate and legitimate peer-r
 
 This Third White Paper removes any remaining single-country ambiguity by extending the forensic pipeline across all 179 contemporary polities, six world regions, the G20, and Earth’s 15 most populous nations, while auditing all ten flagship V-Dem Annual Democracy Reports (2017–2026; 620 pages, 295,396 words) directly against archived Country-Year CSVs (`v7–v16`). Between 2024 and 2026, four of V-Dem’s five Principal Investigators (Michael Coppedge, John Gerring, Carl Henrik Knutsen, and Jan Teorell) published formal dissenting commentaries in the back pages of the Democracy Reports—criticizing unofficial crisp regime categories, population-weighting distortions, neglect of 95% uncertainty, and *“inflated language”* (DR 2026, p. 42)—at the exact moment front-cover disclaimers distanced the reports from the V-Dem Institute itself.
 
-## 2. Trilogy Architecture & Hardened v1.3.4/v1.3.5 Checkpoints
+## 2. Trilogy Architecture & Hardened v1.3.6 Checkpoints
 
-| Audit Dimension | White Paper I (Dec 23, 2026) | White Paper II (Dec 24, 2026 · v1.3.4) | White Paper III (Dec 26, 2026 · v1.3.4/v1.3.5) |
+| Audit Dimension | White Paper I (Dec 23, 2026 · v1.3.6) | White Paper II (Dec 24, 2026 · v1.3.6) | White Paper III (Dec 26, 2026 · v1.3.6) |
 | :--- | :--- | :--- | :--- |
 | **Core Scope** | Single-vintage `v16` snapshot (India stress test) | 12-release longitudinal archive (36 CSVs, 23.9 GB, `v5–v16`) | All 179 polities (`v5–v16`) + all 10 Annual Democracy Reports (2017–2026) |
 | **Retroactive Drift & Regime History** | Flagged hindsight UI conceptually (Flaw #10) | 25/25 downward years (mean `-0.0453`); `0/1,402` step breaches (`v11.0+`); 33 canonical anchor rows | Global asymmetry (`153/179` countries, $p = 4.32 \times 10^{-23}$; `75.14%` of 4,457 CYs); 354 `RoW` flips; balanced $n = 178$ tables |
@@ -48,7 +48,7 @@ This Third White Paper removes any remaining single-country ambiguity by extendi
 | 5 | Global Kish $N_{\text{eff}}$ Collapse & Inverted `*_beta` | `v16` Coder (824k rows) | `92.2%` linear (`99.4%` $\beta^2$, `64.8% <= 3`, India `2.10`) below $N_{\text{eff}} < 5$ on High Courts; `86.6%` on Media (`17` silent breaches). Local > Bridge `*_beta` in `60.3%`. | Nominal `*_nr` conceals severe effective-jury collapse across 8–9 in 10 nations. |
 | 6 | Global Bridge-Coder Isolation & Polarization Gap | `v9–v16` Coders (14.9 GB) | `58/179` nations (32.4%) have `0` cross-regional active bridges (India `0/21`, Canada `0/7`, S. Korea `0/14` vs. USA `52.2%`). India SD (`1.1085`) = `10.86x` Sweden (`0.1021`). | Global league tables conflate consensual Western panels with unanchored, polarized panels at ~`0.89` confidence. |
 | 7 | Six-Year Popoviciu SD Violation in Official CSVs | `v9–v16` CY CSVs + PDFs | Official CSVs (`v9–v14`) shipped `v2xdl_delib_sd = 0.596–0.666` ($> 0.500$ on `[0, 1]`) for `179/179` nations (**113,523 / 113,523 all-year cells**; `1,074` terminal-year); silently fixed in `v15` (`0.103`). | Proves absence of automated bounds validation in V-Dem’s release pipeline and zero errata governance. |
-| 8 | Rhetorical Escalation & Editorial Breakdown | 10 DR PDFs (295,396 words) | Alarmist density jumped `21.3 -> 125.6/10k` (`5.89x`; header-stripped evaluative-only ex-`autocratiz*`: `3.09x`); `69 vs. 71` bug (8 yrs); 3 Indian legal errors; DR 2026 dropped Methodology, `0.005%` 100x bug, Table 5 copy-paste & onset clashes. | Documents systematic shift from academic reporting to partisan/activist framing amid collapsing editorial QA. |
+| 8 | Rhetorical Escalation & Editorial Breakdown | 10 DR PDFs (295,396 words) | Alarmist density jumped `21.3 -> 125.6/10k` (`5.89x`; header-stripped evaluative-only ex-`autocratiz*`/`backslid*`: `3.09x`); `69 vs. 71` bug (8 yrs); 3 Indian legal errors; DR 2026 dropped Methodology, `0.005%` 100x bug, Table 5 copy-paste & onset clashes. | Documents systematic shift from academic reporting to partisan/activist framing amid collapsing editorial QA. |
 
 ## 4. Global Retroactive Revision Drift Across 179 Polities (`v5–v16`)
 
@@ -77,7 +77,7 @@ Streaming all 824,711 global rows of `Coder-Level-Dataset-v16.csv` confirms that
 ## 8. Forensic Quality-Control & Rhetoric Audit of Ten Flagship Democracy Reports (2017–2026)
 
 * **All-Years Popoviciu Violation (`v9–v14`):** Official archived CSVs violated Popoviciu’s `0.500` ceiling on `[0, 1]` across **113,523 / 113,523 all-year cells (100.0%)**, including `1,074` terminal-year cells (`0.596–0.666`), before silent remediation in `v15` (`0.103`).
-* **Rhetoric & Verbatim Defects:** Headline alarmist density rose **5.89x** (`21.3 -> 125.6/10k`; header-stripped evaluative-only ex-`autocratiz*`: **3.09x**). Additional `v1.3.4` deep-audit findings include `DR 2022` p. 15’s literal typo (*“downgrade to electoral democracy in 2020”*), `DR 2026` pp. 23–24’s onset contradictions (`India 2008` Table 4 vs. `2009` prose; `Peru 2020` Table 4 vs. `2021` prose), and `DR 2026`’s external URLs (`4/5` pointing to `bylinetimes.com`, `steadystate1.substack.com`, `courtwatch.news`, and `trumpactiontracker.info`).
+* **Rhetoric & Verbatim Defects:** Headline alarmist density rose **5.89x** (`21.3 -> 125.6/10k`; header-stripped evaluative-only ex-`autocratiz*`/`backslid*`: **3.09x**). Additional `v1.3.4` deep-audit findings include `DR 2022` p. 15’s literal typo (*“downgrade to electoral democracy in 2020”*), `DR 2026` pp. 23–24’s onset contradictions (`India 2008` Table 4 vs. `2009` prose; `Peru 2020` Table 4 vs. `2021` prose), and `DR 2026`’s external URLs (`4/5` pointing to `bylinetimes.com`, `steadystate1.substack.com`, `courtwatch.news`, and `trumpactiontracker.info`).
 
 ![WP3 Figure 5](images/wp3_fig5_conf_polarization_and_sd_bug.png)
 ![WP3 Figure 6](images/wp3_fig6_rhetoric_and_defect_timeline.png)
@@ -113,7 +113,7 @@ python3 scripts/wp3_make_figures.py && python3 scripts/wp3_make_appendix_cards.p
 
 ## 11. References
 
-1. Kumar, A. (2026c). *From Academic Index to Advocacy Megaphone?* (White Paper III, Release `v1.3.4`/`v1.3.5`). *mutursprache* (ISSN 3056-6541).
+1. Kumar, A. (2026c). *From Academic Index to Advocacy Megaphone?* (White Paper III, Release `v1.3.6`). *mutursprache* (ISSN 3056-6541).
 2. Kumar, A. (2026a, 2026b). White Papers I & II (V-Dem Audit Trilogy). *mutursprache* (ISSN 3056-6541).
 3. Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2015–2026). *V-Dem Datasets v5–v16*. DOI: `10.23696/vdemds26`.
 4. Lindberg, S. I., et al. (2017–2026). *V-Dem Annual Democracy Reports 2017–2026* (incl. Co-PI commentaries, DR 2024–2026, pp. 41–43).

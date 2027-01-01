@@ -414,7 +414,7 @@ This figure summarizes the automated forensic text audit of all **10 V-Dem Annua
 
 * **Solid crimson line (Alarmist lexicon per 10,000 words):** Climbs **`5.89×`** from `21.3` (`2017`) and `29.5` (`2018`) to **`125.6` (`2025`)** and **`114.2` (`2026`)**.
 * **Dashed navy line (Statistical uncertainty lexicon per 10,000 words):** Stays flat near `9.4–13.1`, pushing the **Alarm-to-Uncertainty Ratio** from `2.25×` (`2017–2018`) to `10.04×` (`2025–2026`).
-* **Dash-dot amber line (Header-stripped evaluative only, ex-`autocratiz*`):** Isolates evaluative crisis terms after stripping headers/running titles and shows a **`3.09×`** surge.
+* **Dash-dot amber line (Header-stripped evaluative only, ex-`autocratiz*`/`backslid*`):** Isolates evaluative crisis terms after stripping headers/running titles and shows a **`3.09×`** surge.
 * **Shaded background bands:** Mark the four-stage escalation of front-cover disclaimers—from `Stage 0` (none in `2017`) to `Stage 2` (`2025–2026`), which distances the Democracy Report from **the V-Dem Institute itself**.
 
 ### Panel B: Ten-Year Forensic Audit Matrix (`DR 2017–2026`)

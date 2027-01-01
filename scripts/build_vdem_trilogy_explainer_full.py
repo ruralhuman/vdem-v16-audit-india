@@ -1378,7 +1378,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <div class="cover-top">
     <table class="cover-kicker-bar"><tr>
       <td>V-Dem Audit Trilogy &middot; Plain-English Visual Guide</td>
-      <td style="text-align:right; color:{NAVY};">Release v1.3.4 &middot; December 2026</td>
+      <td style="text-align:right; color:{NAVY};">Release v1.3.6 &middot; January 2027</td>
     </tr></table>
 
     <h1 class="cover-title">Is India Really an “Autocracy”?</h1>
@@ -1456,7 +1456,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.4)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.6)</td>
   </tr></table>
 </section>
 
@@ -2080,7 +2080,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </table>
 
   <div class="callout navy" style="margin-top:12px;">
-    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.4</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
+    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.6</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
     <b>Repository:</b> <code>github.com/ruralhuman/vdem-v16-audit-india</code> &nbsp;&middot;&nbsp; <b>Publication:</b> <code>mutursprache.de</code> (ISSN 3056-6541)
   </div>
 
@@ -2106,7 +2106,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       </td>
       <td class="back-meta-card terra">
         <div class="k">Open-Science Archive</div>
-        <div class="v"><b>GitHub (v1.3.4)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
+        <div class="v"><b>GitHub (v1.3.6)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
       </td>
       <td class="back-meta-card forest">
         <div class="k">Edition &amp; License</div>

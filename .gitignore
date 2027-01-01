@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *.csv
 !outputs/*.csv
+!outputs/wp3/*.csv
+!outputs/meta_cross_audit/*.csv
+!docs/cross_version_outputs/*.csv
 *.zip
 .DS_Store
 # Local V-Dem archives and model audit data (keep checksum manifest tracked)

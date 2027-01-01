@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone WeasyPrint Builder — V-Dem Figure Explainers PDFs (v1.3.4)
+Standalone WeasyPrint Builder — V-Dem Figure Explainers PDFs (v1.3.6)
 Reads docs/figure-explainers.md and compiles two clean, zero-LaTeX-leak PDFs:
   1. releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf  (9 figs)
   2. releases/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf     (6 figs)
@@ -250,7 +250,7 @@ def main() -> None:
     wp12 = wp12.replace("# V-Dem Figure Explainers (White Papers I, II & III)", "# V-Dem Figure Explainers (White Papers I & II)")
     wp12 = re.sub(
         r"Non-expert, publication-ready walkthroughs for all fifteen quantitative figures.*?\n",
-        "Non-expert, publication-ready walkthroughs for all nine quantitative figures across **White Paper I** (`v16` single-release India audit, 6 figures) and **White Paper II** (`v5–v16` longitudinal India audit, 3 figures). *Release `v1.3.4` — December 2026.*\n",
+        "Non-expert, publication-ready walkthroughs for all nine quantitative figures across **White Paper I** (`v16` single-release India audit, 6 figures) and **White Paper II** (`v5–v16` longitudinal India audit, 3 figures). *Release `v1.3.6` — January 2027.*\n",
         wp12,
         count=1,
     )
@@ -261,7 +261,7 @@ def main() -> None:
     render_pdf(
         wp12,
         REL_DIR / "VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf",
-        "V-Dem Figure Explainers — White Papers I & II (v1.3.4)",
+        "V-Dem Figure Explainers — White Papers I & II (v1.3.6)",
         r"\bWP[12]\s+Fig\s+\d+",
     )
 
@@ -273,7 +273,7 @@ def main() -> None:
     wp3 = (
         "# V-Dem Figure Explainers — White Paper III (Global & 10-Year Democracy Reports Audit)\n\n"
         "Non-expert, publication-ready walkthroughs for all six 300-DPI quantitative figures in **White Paper III** "
-        "(`v5–v16` across 179 polities and `DR 2017–2026`). *Release `v1.3.4` — December 2026.*\n\n"
+        "(`v5–v16` across 179 polities and `DR 2017–2026`). *Release `v1.3.6` — January 2027.*\n\n"
         + (f"## Quick Index\n\n{wp3_idx}\n\n" if wp3_idx else "")
         + m_wp3.group(1).strip()
         + "\n"
@@ -281,7 +281,7 @@ def main() -> None:
     render_pdf(
         wp3,
         REL_DIR / "VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf",
-        "V-Dem Figure Explainers — White Paper III (Global Audit, v1.3.4)",
+        "V-Dem Figure Explainers — White Paper III (Global Audit, v1.3.6)",
         r"\bWP3\s+Fig\s+\d+",
     )
 

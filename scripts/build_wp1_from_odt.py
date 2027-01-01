@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Non-Destructive White Paper I ODT Patcher & LibreOffice PDF Builder (v1.3.4)
+Non-Destructive White Paper I ODT Patcher & LibreOffice PDF Builder (v1.3.6)
 Reads the master .odt source in iCloud Drive (never modifies the original!),
 applies verified v1.3.4 XML text fixes & swaps embedded updated PNGs matching
 wp1_fig1, wp1_fig2, and wp1_flaw_11..14, writes a clean v14 .odt copy, and
@@ -50,7 +50,7 @@ TEXT_FIXES = [
     # Add GitHub repository reference on p. 1 metadata table if missing
     (
         "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) — matching and respecting the V-Dem",
-        "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · Repo: https://github.com/ruralhuman/vdem-v16-audit-india (v1.3.4) — matching and respecting the V-Dem",
+        "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · Repo: https://github.com/ruralhuman/vdem-v16-audit-india (v1.3.6) — matching and respecting the V-Dem",
     ),
     # Standardize WGI legacy vintage note
     (
@@ -86,7 +86,7 @@ TEXT_FIXES = [
     ),
     (
         "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI 4 NEON)",
-        "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI — RELEASE v1.3.4)",
+        "AI ASSISTANCE DISCLAIMER (GOOGLE GEMINI — RELEASE v1.3.6)",
     ),
 ]
 
@@ -115,7 +115,7 @@ def convert_image_bytes(src_png: Path, target_ext: str) -> bytes:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--odt", type=Path, default=DEFAULT_ODT)
-    ap.add_argument("--out-odt", type=Path, default=REPO / "releases" / "VDem_v16_Methodological_Audit_India_v14-v1.3.4.odt")
+    ap.add_argument("--out-odt", type=Path, default=REPO / "releases" / "VDem_v16_Methodological_Audit_India_v14-v1.3.6.odt")
     ap.add_argument("--out-pdf", type=Path, default=REPO / "releases" / "VDem_v16_Methodological_Audit_India_mutursprache-v13-clean.pdf")
     args = ap.parse_args()
 

@@ -17,9 +17,10 @@ All compiled publication PDFs (six primary editions plus the 8-page Visual Expla
 | **White Paper III** | 179-country global audit (`v5–v16`) & 10-year Democracy Reports forensics (`2017–2026`; 6 figures + 8 Appendix A cards) | [`VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/VDem_Democracy_Reports_2017-2026_Global_Audit_mutursprache-v1.0-clean.pdf) | [`docs/wp3-democracy-reports-global-audit.md`](./docs/wp3-democracy-reports-global-audit.md) |
 | **WP1–WP2 Figure Explainers** | Non-expert walkthrough for WP1 Figs 1–6 & WP2 Figs 1–3 (12 pages) | [`VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **WP3 Figure Explainers** | Non-expert walkthrough for WP3 Figs 1–6 (7 pages) | [`VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/VDem_WP3_Figure_Explainers_Global_mutursprache-v1.0-clean.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities) |
+| **8-Page Visual Explainer Summary** | Concise plain-English illustrated synthesis of White Papers I–III (8 pages) | [`VDem_India_Trilogy_Visual_Explainer_8pp.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/VDem_India_Trilogy_Visual_Explainer_8pp.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **Full Visual Explainer Guide** | Non-expert illustrated synthesis of White Papers I–III (17 pages, 14 charts, analogies & glossary) | [`VDem_India_Trilogy_Visual_Explainer_Full.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/VDem_India_Trilogy_Visual_Explainer_Full.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 
-* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/PATCH_ERRATA_VDEM_v1.3.4.md`](./docs/PATCH_ERRATA_VDEM_v1.3.4.md) for the full changelog).
+* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.3.6/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/RELEASE_NOTES_v1.3.6.md`](./docs/RELEASE_NOTES_v1.3.6.md) and [`docs/PATCH_ERRATA_VDEM_v1.3.4.md`](./docs/PATCH_ERRATA_VDEM_v1.3.4.md) for full release notes and errata).
 
 ## Exact Source Versions & Data Handling
 
@@ -95,45 +96,55 @@ See [`PromptGuide.md`](./PromptGuide.md) for the full six-step gated prompt sequ
 ├── requirements.txt                              # Python package dependencies (WP1–WP3)
 ├── SHA256SUMS.txt                                # Tracked-artifact SHA-256 checksum manifest (WP1–WP3)
 ├── docs/
+│   ├── RELEASE_NOTES_v1.3.6.md                   # v1.3.6 forensic cleanup & rebuilt-PDF release notes
+│   ├── RELEASE_NOTES_v1.3.3.md                   # Historical v1.3.3 release notes
+│   ├── RELEASE_NOTES_v1.3.0.md                   # Historical v1.3.0 trilogy release notes
+│   ├── PATCH_ERRATA_VDEM_v1.3.4.md               # v1.3.4–v1.3.6 errata & patch ledger
 │   ├── coder-77283-diagnostic-appendix.md        # Reconciled Coder 77283 appendix
 │   ├── grok-v16-reconciliation-note.md           # Corrections for Grok v16 .docx files
 │   ├── cross-version-india-audit.md              # WP2 cross-version v5–v16 India audit report
 │   ├── wp3-democracy-reports-global-audit.md     # WP3 global & 10-year Democracy Reports summary
+│   ├── wp2-longitudinal-full-v1.3.6.html         # Full-length standalone HTML companion (WP2)
+│   ├── wp3-global-audit-full-v1.3.6.html         # Full-length standalone HTML companion (WP3)
 │   ├── figure-explainers.md                      # Companion Markdown figure explainers (WP1–WP3, 15 figs)
 │   ├── SOURCE_DOCUMENTS.md                       # Catalog & SHA-256 hashes of all audited V-Dem PDFs
 │   ├── source_documents_manifest.csv             # Machine-readable SHA-256 manifest of V-Dem source PDFs
-│   ├── PATCH_ERRATA_VDEM_v1.3.4.md               # v1.3.4–v1.3.6 errata & patch ledger
 │   ├── NOTES.md                                  # Workspace & audit notes
 │   └── cross_version_outputs/                    # WP2 36-CSV inventory, anchor matrix & drift CSVs
 ├── scripts/
-│   ├── audit_vdem_beta_weights.py               # WP1 IRT *_beta reliability weights & focus-5 dossiers
-│   ├── audit_vdem_coder_cohorts_confidence.py   # WP1 cohort classification, bridge footprint & confidence audit
-│   ├── audit_vdem_coder_level.py                # WP1 chunked coder-level extract, turnover & LOCO leverage
-│   ├── audit_vdem_coder_level_v9_v16.py         # WP2 Layer B chunked v9–v16 coder-level audit
-│   ├── audit_vdem_cross_version_india.py        # WP2 Layer A/C cross-version v5–v16 India audit
-│   ├── audit_vdem_v16.py                        # WP1 baseline CY audit, HPD overlap, counterfactuals & peers
-│   ├── audit_vdem_v16_deep.py                   # WP1 population-scale correlations, benchmarks & low-coder audit
-│   ├── make_audit_figures.py                    # WP1 & WP2 publication figure generator
-│   ├── reconcile_audit_nuances.py               # WP2 HPD scoping & v11.1 duplicate reconciliation
-│   ├── update_repo_and_appendices.py            # Appendix generator & metadata sync
-│   ├── vdem_v5_v16_audit.py                     # WP2 recursive v5–v16 inventory, drift, HPD & beta audit
-│   ├── wp3_audit_dci_sd_bug_csv.py              # WP3 6-year Popoviciu v2xdl_delib_sd upstream CSV audit
-│   ├── wp3_copi_sensitivity_matrix.py           # WP3 quantitative replication of 4-of-5 Co-PI dissent (v16)
-│   ├── wp3_global_coder_forensics.py            # WP3 global v16 Kish N_eff, *_beta & cross-regional bridges
-│   ├── wp3_global_coder_forensics_part3.py      # WP3 10-polity v9–v16 confidence vs. polarization panel
-│   ├── wp3_global_retroactive_drift.py          # WP3 179-country retroactive drift audit (v5–v16)
-│   ├── wp3_make_appendix_cards.py               # WP3 8 programmatic Appendix A infographic plates
-│   ├── wp3_make_figures.py                      # WP3 6 high-DPI quantitative figures (300 DPI)
-│   ├── wp3_pdf_report_forensics.py              # WP3 automated 10-year Democracy Report PDF-vs.-CSV audit
-│   └── wp3_row_vintage_flips.py                 # WP3 global RoW flips & erased autocracy majority (v8–v16)
-│   ├── build_figure_explainers_pdf.py           # WeasyPrint builder for WP1–WP2 & WP3 figure explainer PDFs
-│   ├── build_wp1_from_odt.py                    # Non-destructive ODT XML/image patcher + LibreOffice PDF export
-│   ├── build_wp2_longitudinal_pdf.py            # WeasyPrint builder for WP2 from live CSVs & 300-DPI figs
-│   └── build_wp3_global_audit_pdf.py            # WeasyPrint builder for WP3 from live CSVs, figs & cards
+│   ├── audit_vdem_v16.py                         # WP1 baseline CY audit, HPD overlap, counterfactuals & peers
+│   ├── audit_vdem_v16_deep.py                    # WP1 population-scale correlations, benchmarks & low-coder audit
+│   ├── audit_vdem_coder_level.py                 # WP1 chunked coder-level extract, turnover & LOCO leverage
+│   ├── audit_vdem_coder_cohorts_confidence.py    # WP1 cohort classification, bridge footprint & confidence audit
+│   ├── audit_vdem_beta_weights.py                # WP1 IRT *_beta reliability weights & focus-5 dossiers
+│   ├── sensitivity_rerank_india.py               # WP1 20,000-draw rank uncertainty simulation
+│   ├── verify_coder_77283.py                     # Local verification script for Coder 77283
+│   ├── audit_vdem_cross_version_india.py         # WP2 Layer A/C cross-version v5–v16 India audit
+│   ├── audit_vdem_coder_level_v9_v16.py          # WP2 Layer B chunked v9–v16 coder-level audit
+│   ├── vdem_v5_v16_audit.py                      # WP2 recursive v5–v16 inventory, drift, HPD & beta audit
+│   ├── reconcile_audit_nuances.py                # WP2 HPD scoping & v11.1 duplicate reconciliation
+│   ├── wp3_global_retroactive_drift.py           # WP3 179-country retroactive drift audit (v5–v16)
+│   ├── wp3_row_vintage_flips.py                  # WP3 global RoW flips & erased autocracy majority (v8–v16)
+│   ├── wp3_copi_sensitivity_matrix.py            # WP3 quantitative replication of 4-of-5 Co-PI dissent (v16)
+│   ├── wp3_global_coder_forensics.py             # WP3 global v16 Kish N_eff, *_beta & cross-regional bridges
+│   ├── wp3_global_coder_forensics_part3.py       # WP3 10-polity v9–v16 confidence vs. polarization panel
+│   ├── wp3_pdf_report_forensics.py               # WP3 automated 10-year Democracy Report PDF-vs.-CSV audit
+│   ├── wp3_audit_dci_sd_bug_csv.py               # WP3 6-year Popoviciu v2xdl_delib_sd upstream CSV audit
+│   ├── meta_audit_tests_1_to_3.py                # Cross-study synthesis suite (V-Dem × WGI × Fitch × Grier)
+│   ├── wp1_make_figures.py / wp1_make_flaw_cards_11_14.py  # WP1 reproducible figures & Cards #11–#14
+│   ├── make_audit_figures.py                     # WP1 & WP2 300-DPI publication figure generator
+│   ├── wp3_make_figures.py / wp3_make_appendix_cards.py    # WP3 6 figures & 8 Appendix A plates
+│   ├── build_wp1_from_odt.py                     # Non-destructive ODT XML/image patcher + LibreOffice PDF export
+│   ├── build_wp2_longitudinal_pdf.py             # WeasyPrint builder for WP2 full PDF & HTML companion
+│   ├── build_wp3_global_audit_pdf.py             # WeasyPrint builder for WP3 full PDF & HTML companion
+│   ├── build_figure_explainers_pdf.py            # WeasyPrint builder for WP1–WP2 & WP3 figure explainer PDFs
+│   └── build_vdem_trilogy_explainer*.py          # WeasyPrint builders for 8-page & 17-page Visual Explainers
 ├── outputs/
 │   ├── *.csv / *.json                            # WP1 & WP2 derived verification tables
 │   ├── wp3/                                      # WP3 global drift, RoW, Co-PI, coder & PDF audit tables
-│   └── meta_cross_audit/                         # Cross-study Tests 1–3 outputs (v1.3.4)
+│   └── meta_cross_audit/                         # Cross-study Tests 1–3 outputs
+├── figures/
+│   └── cross_audit/                              # Cross-study editorial plates (01, 03, 04)
 └── images/
     ├── README.md                                 # Descriptions & provenance for all WP1–WP3 figures
     ├── wp1_fig*.png / wp1_flaw_*.png             # WP1 6 figures & 14 Appendix A cards
