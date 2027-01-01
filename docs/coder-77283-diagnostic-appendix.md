@@ -4,7 +4,7 @@
 
 ## 1. Identification & Coverage
 - **Coder ID:** `77283` (`country_id = 39`, `country_text_id = IND`)
-- **Presence & Back-Coding (Verified via `scripts/verify_coder_77283.py`):** In `Coder-Level-Dataset-v15.csv`, Coder `77283` had `55` raw India rows spanning `25` unique years (`2000–2024`). In `Coder-Level-Dataset-v16.csv`, that expanded to `259` raw India rows spanning `126` unique years (`1900–2025`), confirming `100` years of historical back-coding between `v15` and `v16`.
+- **Presence & `v15` Pre-2000 Truncation (Verified via `outputs/coder_beta_summary.csv` & `scripts/verify_coder_77283.py`):** Coder `77283` already had `248` India rows in `v12`, `252` in `v13`, and `254` in `v14` before dipping to `55` rows (`2000–2024`) in `Coder-Level-Dataset-v15.csv` and returning to `259` rows (`1900–2025`, `126` unique years) in `Coder-Level-Dataset-v16.csv`. The same ~200-row dip in `v15` occurred for Coders `13691` (`256 → 56 → 260`) and `91735` (`251 → 41 → 253`), proving **`v15` omitted/truncated pre-2000 coder-level rows** rather than Coder `77283` newly back-coding 100 years between `v15` and `v16`.
 - **Year coverage:** `1900–2025` (`126` unique years in the `v16` extract).
 
 ## 2. Rating History on Key Variables
@@ -23,10 +23,10 @@
 <!-- CODER_77283_EXPLAINER_START -->
 ## 5. Plain-English Explainer (For Non-Experts)
 
-> Think of V-Dem's score for India as a group mixtape made from several experts. Coder `77283` is the rater who stayed locked at the basement (`0`) on courts and executive checks for a decade while most peers sat higher. Rather than a secret manual veto, V-Dem's math applies automatic "volume knobs" (`*_beta`) based on model fit—turning `77283` way down (`0.077`) while giving high-discrimination raters like `91735` much more headroom (`3.185`). And because some numbers come from filtered slices or extract-level notes rather than a fresh byte-for-byte reprint, it's a diagnostic clue about how the model behaves, not a verdict on a person.
+> Think of V-Dem's score for India as a group mixtape made from several experts. Coder `77283` is the rater who stayed locked at the basement (`0`) on courts and executive checks for a decade while most peers sat higher. Rather than a secret manual veto, V-Dem's math applies automatic "volume knobs" (`*_beta`) based on model fit—turning `77283` way down (`0.077`) while giving high-discrimination raters like `91735` much more headroom (`3.185`). Directly verified against the local `v12–v16` coder archives (`outputs/coder_77283_local_verification.json` and `outputs/coder_beta_summary.csv`), this is a diagnostic clue about how the IRT model weights extreme disagreement, not a verdict on a person.
 
 - **Smoke alarm vs. panel:** A decade-long `0` alongside higher peer ratings flags a persistent outlier, not automatic proof of bad faith or a clean bill of health.
 - **Volume knobs, not a gag order (`*_beta`):** IRT discrimination adjusts effective weight automatically during model fitting rather than acting as a manual editor's mute button.
-- **Confidence ≠ accuracy (`*_conf`):** High self-reported certainty (~`0.884`) measures conviction, not agreement with peers or latent truth.
-- **Receipt stub vs. full ledger:** Filtered slice counts (such as `v15`'s `55`-row summary slice vs. `v16`'s `259` rows) need explicit scope labels before they are read as full-panel totals.
+- **Confidence ≠ accuracy (`*_conf`):** High self-reported certainty (`0.8375–0.9167` across the five audited indicators in `v16`) measures personal conviction, not agreement with peers or latent truth.
+- **Archive truncation vs. back-coding:** Comparing `v15`'s `55` rows against `v16`'s `259` rows without checking `v12–v14` (`248–254` rows) falsely looks like 100 years of new back-coding; longitudinal cross-checks prove `v15` truncated pre-2000 rows across multiple India coders.
 <!-- CODER_77283_EXPLAINER_END -->

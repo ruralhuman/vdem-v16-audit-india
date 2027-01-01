@@ -1,0 +1,16 @@
+country_name,v2x_regime,v2x_libdem,v2x_polyarchy,anomaly_type
+Canada,2.0,0.736,0.84,ED_with_LDI_above_min_LD
+Portugal,2.0,0.717,0.822,ED_with_LDI_above_min_LD
+Brazil,2.0,0.704,0.784,ED_with_LDI_above_min_LD
+United Kingdom,2.0,0.689,0.772,ED_with_LDI_above_min_LD
+Jamaica,2.0,0.679,0.805,ED_with_LDI_above_min_LD
+Poland,2.0,0.645,0.768,ED_with_LDI_above_min_LD
+Italy,3.0,0.642,0.745,LD_with_LDI_below_max_ED
+Cyprus,3.0,0.664,0.773,LD_with_LDI_below_max_ED
+Trinidad and Tobago,3.0,0.668,0.786,LD_with_LDI_below_max_ED
+Barbados,3.0,0.679,0.797,LD_with_LDI_below_max_ED
+Seychelles,3.0,0.68,0.76,LD_with_LDI_below_max_ED
+Taiwan,3.0,0.704,0.801,LD_with_LDI_below_max_ED
+Lithuania,3.0,0.712,0.786,LD_with_LDI_below_max_ED
+Iceland,3.0,0.72,0.807,LD_with_LDI_below_max_ED
+Japan,3.0,0.734,0.819,LD_with_LDI_below_max_ED

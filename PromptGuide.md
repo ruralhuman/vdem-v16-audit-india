@@ -1,6 +1,6 @@
 # V-Dem v16 Cross-Model Audit Prompt Guide
 
-A reproducible, model-agnostic prompt guide for running the forensic methodological audit of **V-Dem v16** (DOI: `10.23696/vdemds26`) using **India (`country_id == 39`)** as a stress test, and comparing whether other LLMs reach the same or different conclusions relative to **Google Gemini 4 Neon**.
+A reproducible, model-agnostic prompt guide for running the forensic methodological audit of **V-Dem v16** (DOI: `10.23696/vdemds26`) using **India (`country_id == 39`)** as a stress test, and comparing whether other LLMs reach the same or different conclusions relative to **Google Gemini**.
 
 ---
 
@@ -52,17 +52,17 @@ Run each prompt in order. After executing the generated Python script locally, p
 > Write `audit_vdem_beta_weights.py` using `india_coder_level_2012_2025.csv` and `india_coder_profiles_v16.csv` to compare Bridge vs. India-Only `*_beta` means, `beta`-weighted means, and Spearman correlations between raw scores and `*_beta` in 2024/25 (`india_coder_beta_weights_summary.csv`), plus individual coder dossiers for `v2elfrfair`, `v2elembaut`, `v2mecenefm`, `v2cltrnslw`, and `v2juhcind` (`india_coder_beta_dossiers_focus5.csv`).
 
 ### Prompt 6 — Cross-Model Comparison Check (Paste After Prompts 1–5)
-> Compare your script outputs, flaw taxonomy, and interpretation of India's #106 ranking against the Google Gemini 4 Neon baseline. Highlight any numeric differences, cohort/bridge classification disagreements, or framing divergences.
+> Compare your script outputs, flaw taxonomy, and interpretation of India's #106 ranking against the Google Gemini baseline. Highlight any numeric differences, cohort/bridge classification disagreements, or framing divergences.
 
 ---
 
-## 3. Baseline Reference Checkpoints (Google Gemini 4 Neon)
+## 3. Baseline Reference Checkpoints (Google Gemini)
 
 * **2025 EDI (`v2x_polyarchy`):** `0.377 [0.333, 0.422]`, Rank `#106` (25 overlapping countries across Ranks `#92–#119`)
 * **2025 LDI (`v2x_libdem`):** `0.260`, Rank `#105`
 * **Counterfactual Polyarchy:** Pure additive `0.631` (Rank `#106`), equal-weighted 5-pillar `0.707` (Rank `#107`), multiplicative `0.123` (`-75.1%`)
 * **Global 2025 Coder Deficits:** `v2juhcind` `nr < 5` = `48.0%` (`86/179`); 2025 election countries `nr <= 3` = `21.3%–23.4%`
-* **Population-Scale Placebo (Competitive, `EDI >= 0.35`, `n=107`):** GDP-only `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` `p = 0.152`; with 6-region FE: `v2elpeace` `r = -0.493` (`p < 0.0001`) vs. `v2elvotbuy` `r = -0.190` (`p = 0.068`, null at `α = 0.05`)
+* **Population-Scale Placebo (Competitive, `EDI >= 0.35`, `n=107`):** GDP-only `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` `p = 0.152`; with 6-region FE: `v2elpeace` `r = -0.493` (`p < 0.0001`) vs. `v2elvotbuy` `r = -0.190` (`p = 0.068`, null at `α = 0.05`; note: globally across all `n=157` polities with 6-region FE, `v2elvotbuy` reaches `r = -0.160`, `p = 0.034`)
 * **Coder-Level Forensics:** 824,711 global rows scanned; 39 active India coders (2012–2025); `7/7` active bridge coders strictly South Asian; `v2juhcind` Kish `N_eff = 2.83` (top 2 coders = `80.2%` weight)
 
 ---
@@ -70,7 +70,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 ## 4. Script Edge Cases & Comparison Rubric
 
 ### Known Script Edge Cases to Flag for Testers
-* In `audit_vdem_v16_deep.py`, baseline lookups for `2025`, `2013`, and `2014` are guarded via `get_india_year_row()` (see `docs/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
+* In `audit_vdem_v16_deep.py`, baseline lookups for `2013` and `2014` are guarded via `get_india_year_row()` (see `docs/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
 * In `audit_vdem_beta_weights.py`, election-related `v2el*` indicators (except annual EMB metrics `v2elembaut` and `v2elembcap`) default to `yr = 2024`, whereas `v2elembaut`/`v2elembcap` use `2025`.
 
 ### Scoring Agreement vs. Divergence Across Models

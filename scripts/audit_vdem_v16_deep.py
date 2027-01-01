@@ -183,9 +183,11 @@ for v in UNCONVERGED_V16:
     if v in ind_ts.columns:
         nr_col = f"{v}_nr"
         sd_col = f"{v}_sd"
-        # Use latest non-null year for election-specific vars like v2elrgstry
+        # Use latest non-null year for election-specific vars, preferring the latest
+        # actually coded row (non-null *_nr) over carried-forward non-election rows
         sub = ind_ts.dropna(subset=[v])
-        last_row = sub.iloc[-1] if len(sub) else None
+        sub_nr = sub.dropna(subset=[nr_col]) if nr_col in sub.columns else pd.DataFrame()
+        last_row = sub_nr.iloc[-1] if len(sub_nr) else (sub.iloc[-1] if len(sub) else None)
         last_yr = int(last_row["year"]) if last_row is not None else None
         last_val = last_row[v] if last_row is not None else np.nan
         last_nr = last_row[nr_col] if (last_row is not None and nr_col in sub.columns) else np.nan

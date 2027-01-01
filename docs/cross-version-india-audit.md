@@ -10,7 +10,7 @@
 
 ## 1. Archive & Schema Inventory
 
-Historical Country-Year CSVs (`v5`–`v15`, within the 36-CSV / 37-release cross-version inventory) were extracted from official V-Dem archive bundles into `vdem-archive/extracted/` and paired with the local `V-Dem-CY-Full+Others-v16.csv` baseline. Every archive contained all seven target columns (`country_name`, `year`, `v2x_polyarchy`, `v2x_libdem`, `v2x_partipdem`, `v2x_delibdem`, `v2x_egaldem`) with zero missing core columns.
+Historical Country-Year CSVs (`v5`–`v15`, within the 36-CSV cross-version inventory) were extracted from official V-Dem archive bundles into `vdem-archive/extracted/` and paired with the local `V-Dem-CY-Full+Others-v16.csv` baseline. Standard Country-Year CSVs contained all seven target columns (`country_name`, `year`, `v2x_polyarchy`, `v2x_libdem`, `v2x_partipdem`, `v2x_delibdem`, `v2x_egaldem`); note that `V-Dem-DS-CY+Others-v6.csv` requires semicolon delimiters (`sep=";"`) and European decimal commas (`decimal=","`), while the 9 Coder-Level CSVs intentionally omit aggregate Country-Year index columns (as recorded in `header_inventory.csv`).
 
 * **Archive naming quirk noted:** `Country-Year_V-Dem_CSV_4.zip` extracts `V-Dem-DS-CY-v5.csv` (278.8 MB).
 
@@ -54,7 +54,7 @@ Comparing `v16` against the earliest available archive release for each overlapp
 
 ## 3. Methodological Limitations & Caveats
 
-1. **Vintage confounding in `earliest_v`:** `v16_minus_earliest` compares `v16` against different starting releases (`v5.0` for 2000–2012, `v6.2` for 2013, `v7.0` for 2014–2016, up to `v15.0` for 2024). The replication script also emits a fixed-vintage `v16_minus_v10` column for common years.
+1. **Vintage confounding in `earliest_v`:** `v16_minus_earliest` compares `v16` against different starting releases (`v5.0` for 2000–2012, `v6.1` for 2013 in WP2's `india_retroactive_drift.csv` [mean `-0.0453`] vs. semicolon-parsed `v6.0` in WP3's `global_retroactive_drift_summary.json` [mean `-0.04553`], `v7.0` for 2014–2016, up to `v15.0` for 2024). The replication script also emits a fixed-vintage `v16_minus_v10` column for common years.
 
 2. **Non-identifiability from Country-Year CSVs alone:** Aggregate CSVs show *which* sub-components moved, not whether the shift came from newly recruited coder panels, threshold/DIF re-estimation, prior changes (`U(-6, 6)` → `N(0, 6)` in `v15 → v16`), or posterior draw aggregation.
 
@@ -83,7 +83,7 @@ Comparing `v16` against the earliest available archive release for each overlapp
 ## External Archive Cross-Version Audit (v5–v16, Dec 2026)
 
 - **Archive & Integrity**: 36 CSVs (~23.9 GB) across Core, `Full+Others`, `Other`, and Coder-Level on `<external-archive>`, verified against `vdem-archive/SHA256SUMS.txt` with overlapping sub-releases (`v11`/`v11.1`, `v6`/`v6.1`/`v6.2`, `v7`/`v7.1`) retained in `header_inventory.csv`.
-- **Layer A (Country-Year Drift)**: Refreshed `header_inventory.csv` (37 releases), `india_anchor_matrix.csv` (62 rows), `india_component_decomp.csv` (18 rows), and `india_retroactive_drift.csv` (26 rows).
+- **Layer A (Country-Year Drift)**: Refreshed `header_inventory.csv` (36 unique CSVs), `india_anchor_matrix.csv` (33 deduplicated rows), `india_component_decomp.csv` (18 rows), and `india_retroactive_drift.csv` (26 rows).
 - **Layer B (Coder-Level India, `country_id = 39`, 1789–terminal year)**:
   - `v9` (`2018`): 2,187 rows, 39 unique coders (8.67/yr)
   - `v10` (`2019`): 2,576 rows, 41 unique coders (10.16/yr)
@@ -99,6 +99,6 @@ Comparing `v16` against the earliest available archive release for each overlapp
 - **Figures**: `images/wp2_fig1_india_country_year_drift.png`, `images/wp2_fig2_india_component_decomp.png`, and `images/wp2_fig3_india_coder_spread.png` generated and verified.
 
 ### Coverage & Schema Note: `outputs/india_coder_level_indicator_spread.csv`
-* **Observed span:** 7,529 rows from `1789` to `2025` (`year`), including 198 rows in `1789–1799` (134 non-null cells in the 1780s; 1,340 in the 1790s).
-* **1789–1799 slice:** Restricted to 2 indicators (`v2csprtcpt`, `v2psoppaut`) across 9 releases (`v9.0`–`v16.0`, including `v11.1`), with 11 rows per `(indicator, version)` pair.
+* **Observed span:** `5,696` data rows (5,697 lines) from `1789` to `2025` (`year`) across 8 deduplicated releases (`v9.0`–`v16.0`, excluding duplicate `v11.1`).
+* **1789–1799 slice:** Restricted to 2 indicators (`v2csprtcpt`, `v2psoppaut`) across the 8 deduplicated releases (`v9.0`–`v16.0`, excluding byte-identical `v11.1`), with 11 rows per `(indicator, version)` pair.
 * **Decade plateaus:** Flat counts reflect fixed indicator-by-release grids (180 rows/decade in `1790–1890`; 390 in `1930–1990`) before expanding in `2000–2019` (555 in 2000s; 715 in 2010s).

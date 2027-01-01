@@ -195,7 +195,7 @@ def build_card_11() -> None:
           <td style="width:48%;">
             <div class="bar-wrap">
               <div class="bar-fill" style="width:{w_pct:.1f}%; background:{color};"></div>
-              <span class="bar-val-inline" style="left:{min(w_pct+2.0, 52.0):.1f}%; color:{'#ffffff' if w_pct > 56 else '#1e293b'}; left:{'10px' if w_pct > 56 else f'{w_pct+2.2:.1f}%'};">
+              <span class="bar-val-inline" style="color:{'#ffffff' if w_pct > 56 else '#1e293b'}; left:{'10px' if w_pct > 56 else f'{w_pct+2.2:.1f}%'};">
                 r = {pr:+.3f} ({p_str})
               </span>
             </div>
@@ -233,7 +233,7 @@ def build_card_11() -> None:
         </table>
         <div class="subnote">
           <strong>Unified Specification:</strong> All 5 rows use identical HC3 robust OLS controlling for <code>log10(GDP/cap)</code> + 6-region fixed effects (<code>n=107</code>).
-          Under GDP-only controls, <code>v2elvotbuy</code> is even weaker (<code>r = &minus;0.141, p = 0.152 n.s.</code>). 100&times; population penalty on <code>v2elpeace</code>: <strong>{v2elpeace_100x:+.3f} IRT pts</strong>.
+          Under GDP-only controls, <code>v2elvotbuy</code> is even weaker (<code>r = &minus;0.141, p = 0.152 n.s.</code>; note: across all <code>n=157</code> polities with 6-region FE, <code>v2elvotbuy</code> is <code>r = &minus;0.160, p = 0.034</code>). 100&times; population penalty on <code>v2elpeace</code>: <strong>{v2elpeace_100x:+.3f} IRT pts</strong>.
         </div>
       </div>
     </div>
@@ -244,8 +244,8 @@ def build_card_11() -> None:
         <td><div class="box box-top-red" style="height:142px;">
           <div class="small-kicker">100&times; POPULATION INCREASE</div>
           <div class="small-sub">Automatic EDI Drag</div>
-          <div class="big-num big-red">&minus;0.091 to &minus;0.125</div>
-          <div class="box-text">Scaling from 14.5M to 1.45B imposes a <strong>&minus;0.091</strong> (competitive) to <strong>&minus;0.125</strong> (all 171) EDI drag&mdash;enough to cross 0.50 alone.</div>
+          <div class="big-num big-red">&minus;0.091 to &minus;0.129</div>
+          <div class="box-text">Scaling from 14.5M to 1.45B imposes a <strong>&minus;0.091</strong> (competitive, n=107) to <strong>&minus;0.129</strong> (all 172; &minus;0.125 on Fitch n=171) EDI drag&mdash;enough to cross 0.50 alone.</div>
         </div></td>
         <td class="spacer"></td>
         <td><div class="box box-top-navy" style="height:142px;">
@@ -315,7 +315,7 @@ def build_card_12() -> None:
           <div style="margin-bottom:7px;">
             <span class="mini-chip"><div class="v">1.00</div><div class="k">Suffrage</div></span>
             <span class="mini-chip"><div class="v">1.00</div><div class="k">Elected</div></span>
-            <span class="mini-chip"><div class="v">0.58</div><div class="k">Assoc.</div></span>
+            <span class="mini-chip"><div class="v">0.59</div><div class="k">Assoc.</div></span>
             <span class="mini-chip"><div class="v">0.50</div><div class="k">Clean El.</div></span>
             <span class="mini-chip"><div class="v">0.46</div><div class="k">Media</div></span>
           </div>
@@ -382,7 +382,7 @@ def build_card_12() -> None:
     html = card_shell(
         "12", "",
         'The Multiplying <span class="accent">Report Card</span> Cliff',
-        'Score 100%, 100%, 58%, 50%, and 46% on five exams and your average is 71%&mdash;a solid pass. Multiply those five unrounded fractions together and you crash to 12.3%.',
+        'Score 100%, 100%, 59%, 50%, and 46% on five exams and your average is 71%&mdash;a solid pass. Multiply those five unrounded means and you crash to 13.2% (12.3% after V-Dem\'s draw-wise MCMC multiplication).',
         body,
         "V-Dem Full+Others v16 &amp; Structure of Aggregation v16",
     )
@@ -552,10 +552,10 @@ def build_card_14() -> None:
         </div></td>
         <td class="spacer"></td>
         <td><div class="box box-top-amber" style="height:132px;">
-          <div class="small-kicker">RANKS #94 &amp; #103 &bull; THIN JURIES</div>
-          <div class="small-sub">PNG &amp; Ivory Coast</div>
+          <div class="small-kicker">RANKS #97 &amp; #103 &bull; THIN JURIES</div>
+          <div class="small-sub">Singapore &amp; Ivory Coast</div>
           <div class="big-num big-amber">nr = 3 Coders!</div>
-          <div class="box-text">Papua New Guinea (#94, Clean Elections 0.270) &amp; Ivory Coast (#103, 0.333) outrank India while breaching V-Dem's &le; 3 coder floor.</div>
+          <div class="box-text">Singapore (#97) &amp; Ivory Coast (#103, Clean Elections 0.333) outrank India despite breaching V-Dem's &le; 3 election-coder floor (while PNG #94 scores just 0.270 on Clean Elections).</div>
         </div></td>
         <td class="spacer"></td>
         <td><div class="box box-top-navy" style="height:132px;">

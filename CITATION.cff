@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this audit repository, scripts, white papers, or prompt guide, please cite it as below."
 type: software
 title: "V-Dem Forensic Methodological Audit Trilogy (v5–v16 & 2017–2026 Democracy Reports)"
-version: "1.3.5"
+version: "1.3.6"
 date-released: "2026-12-31"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"

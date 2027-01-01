@@ -107,8 +107,13 @@ SOCIAL_VIDEO_DOMAINS = (
     "twitter.com", "x.com", "facebook.com", "youtube.com", "youtu.be",
 )
 
+OFFICIAL_VDEM_URL_TOKENS = (
+    "v-dem.net", "vdeminstitute", "vdemproject", "v-dem-institute",
+)
+
 ACTIVIST_BLOG_DOMAINS = SUBSTACK_TRACKER_DOMAINS + ADVOCACY_LEGAL_DOMAINS + SOCIAL_VIDEO_DOMAINS
 
+# Excludes both autocratiz* and backslid* constructs to isolate purely evaluative alarmism
 EVALUATIVE_ALARM_ONLY_PATTERNS = [
     p for p in ALARM_PATTERNS if "autocratiz" not in p and "backslid" not in p
 ]
@@ -158,8 +163,11 @@ def discover_democracy_report_pdfs(extra_dir: str = None) -> dict:
     return dict(sorted(found.items()))
 
 
-def classify_domain(domain: str) -> str:
+def classify_domain(domain: str, full_url: str = "") -> str:
     d = domain.lower().lstrip("www.")
+    u_low = full_url.lower()
+    if any(tok in u_low or tok in d for tok in OFFICIAL_VDEM_URL_TOKENS):
+        return "academic_institutional"
     if any(k in d for k in SUBSTACK_TRACKER_DOMAINS):
         return "substack_partisan_tracker"
     if any(k in d for k in ADVOCACY_LEGAL_DOMAINS):
@@ -325,7 +333,7 @@ def audit_single_pdf(year: int, pdf_path: Path):
     dom_counts = Counter()
     activist_urls = []
     for u, dom in urls:
-        cat = classify_domain(dom)
+        cat = classify_domain(dom, u)
         cat_counts[cat] += 1
         dom_counts[(cat, dom)] += 1
         if cat in ("substack_partisan_tracker", "advocacy_legal_commentary", "social_video_platform"):
@@ -340,23 +348,22 @@ def audit_single_pdf(year: int, pdf_path: Path):
     start_app = max(0, n_pages // 2 - 2)
     for pidx in range(start_app, n_pages):
         ptxt = page_texts[pidx]
-        # Only inspect pages that look like appendix score tables (have SD+/- or DCI/LDI/EDI header or many country rows)
-        if not re.search(r"(?i)(SD\s*\+/[-–]|SD\+/|Liberal\s+Democracy\s+Index|Deliberative|Table\s+A|Appendix|LDI|EDI)", ptxt):
+        # Require explicit SD/DCI table header to avoid matching normal index scores (DR 2017/2018)
+        if not re.search(r"(?i)(SD\s*\+/[-–]|SD\s*±|DCI\b|Deliberative\s+Component)", ptxt):
             continue
         for line in ptxt.splitlines():
-            # Count decimals on the line (appendix table rows have >= 4 decimal numbers)
-            decs = re.findall(r"\b0\.\d{2,3}\b", line)
-            if len(decs) < 4:
+            # Support both 0.623 and leading-dot .623 formats printed in DR 2019-2024 tables
+            decs = re.findall(r"(?<!\d)0?\.\d{3}\b", line)
+            if len(decs) < 6:
                 continue
-            # Check for impossible SDs (in DR 2019-2024 DCI SD column sits near end of row or paired with DCI score)
-            # In DR 2019 Tables A2-A5 and DR 2020-2024 DCI SD+/-, values are 0.59x to 0.74x
-            # Avoid false positives on real index scores by checking if a line has >= 1 value in [0.590, 0.740] AND a tiny score (<0.15) OR explicit SD pattern
-            # Better: inspect with regex matching a score + 3-digit SD in [0.590, 0.740] on rows that also have normal small SDs (0.01-0.09)
-            small_sds = [float(x) for x in decs if 0.005 <= float(x) <= 0.120]
-            huge_3dig = [float(x) for x in decs if len(x) == 5 and 0.590 <= float(x) <= 0.745]
-            if small_sds and huge_3dig:
+            vals = [float(x) for x in decs]
+            # In DCI tables, normal SD columns sit in [0.005, 0.150] while corrupted DCI SDs sit in [0.590, 0.745]
+            # Require SD column token positioning (typically alternating score/SD pairs with >=2 normal SDs)
+            small_sds = [v for v in vals if 0.005 <= v <= 0.120]
+            tail_sd_candidates = [v for v in vals[1::2] if 0.590 <= v <= 0.745]
+            if len(small_sds) >= 2 and tail_sd_candidates:
                 corrupted_sd_pages.add(pidx + 1)
-                corrupted_sd_rows.append((pidx + 1, line.strip()[:120], huge_3dig))
+                corrupted_sd_rows.append((pidx + 1, line.strip()[:120], tail_sd_candidates))
 
     # 6. Targeted forensic checks (exact quotes & defect flags)
     def find_snippet(pattern, flags=re.IGNORECASE):
@@ -389,7 +396,7 @@ def audit_single_pdf(year: int, pdf_path: Path):
     # Check DR 2026 Table 4 vs Table 5 copy-paste explicitly
     if year == 2026:
         for idx, pt in enumerate(page_texts):
-            if re.search(r"Table\s+5[:.\s].*Bell-?Turn|Start\s+of\s+Reversal", pt, flags=re.IGNORECASE):
+            if re.search(r"Table\s+5[:.\s][^\n]{0,80}(?:Bell-?Turn|U-?Turn|Reversal)", pt, flags=re.IGNORECASE):
                 defects["table5_reversal_copy_paste_check"].append({
                     "page": idx + 1,
                     "excerpt": re.sub(r"\s+", " ", pt)[:900],

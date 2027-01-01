@@ -12,7 +12,7 @@ Outputs written to --out-dir (default: docs/cross_version_outputs):
 Usage:
   python3 scripts/audit_vdem_cross_version_india.py \
     --archive-dir "$PWD/vdem-archive/extracted" \
-    --v16-csv "$PWD/vdem-v16-cross-model-audit-Qwen4-35B-A3B-MLX/V-Dem-CY-Full+Others-v16.csv" \
+    --v16-csv "$PWD/vdem-archive/extracted/V-Dem-CY-FullOthers-v16_csv/V-Dem-CY-Full+Others-v16.csv" \
     --out-dir "$PWD/docs/cross_version_outputs"
 """
 
@@ -71,14 +71,33 @@ def version_label(vk: Tuple[int, ...]) -> str:
     return "v" + ".".join(str(x) for x in vk)
 
 
+def detect_csv_format(path: str) -> Tuple[str, str]:
+    """Detect CSV delimiter and decimal mark (handles V-Dem v6 sep=';' and decimal=',')."""
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        header = f.readline()
+        sample_lines = [f.readline() for _ in range(5)]
+    sep = ";" if header.count(";") > header.count(",") else ","
+    decimal = "," if (sep == ";" and any(re.search(r";\s*-?\d+,\d+", ln) for ln in sample_lines)) else "."
+    return sep, decimal
+
+
 def discover_sources(archive_dir: str, v16_csv: str) -> List[Tuple[Tuple[int, ...], str]]:
     csvs = [
         p for p in sorted(glob.glob(os.path.join(archive_dir, "**", "*.csv"), recursive=True))
         if not os.path.basename(p).startswith("._") and "__MACOSX" not in p.split(os.sep)
     ]
-    sources = [(parse_version(p), p) for p in csvs]
+    seen_real = set()
+    sources: List[Tuple[Tuple[int, ...], str]] = []
+    for p in csvs:
+        rp = os.path.realpath(p)
+        if rp not in seen_real:
+            seen_real.add(rp)
+            sources.append((parse_version(p), p))
     if v16_csv and os.path.exists(v16_csv):
-        sources.append(((16,), v16_csv))
+        rp16 = os.path.realpath(v16_csv)
+        if rp16 not in seen_real:
+            seen_real.add(rp16)
+            sources.append(((16,), v16_csv))
     sources.sort(key=lambda item: item[0])
     return sources
 
@@ -100,8 +119,9 @@ def canonical_cy_sources(sources: List[Tuple[Tuple[int, ...], str]]) -> List[Tup
 def build_header_inventory(sources: List[Tuple[Tuple[int, ...], str]], base_dir: str) -> pd.DataFrame:
     rows = []
     for vk, path in sources:
+        sep, _ = detect_csv_format(path)
         with open(path, newline="", encoding="utf-8", errors="replace") as f:
-            hdr = set(next(csv.reader(f)))
+            hdr = set(next(csv.reader(f, delimiter=sep)))
         present = [c for c in CORE_TARGETS if c in hdr]
         missing = [c for c in CORE_TARGETS if c not in hdr]
         rows.append(
@@ -129,11 +149,12 @@ def build_anchor_matrix(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.DataFr
     ]
     records = []
     for vk, path in sources:
-        hdr = set(pd.read_csv(path, nrows=0).columns)
+        sep, dec = detect_csv_format(path)
+        hdr = set(pd.read_csv(path, nrows=0, sep=sep).columns)
         if "v2x_polyarchy" not in hdr:
             continue
         usecols = [c for c in want if c in hdr]
-        df = pd.read_csv(path, usecols=usecols, low_memory=False)
+        df = pd.read_csv(path, usecols=usecols, sep=sep, decimal=dec, low_memory=False)
         vnum = version_float(vk)
         vlab = version_label(vk)
         fname = os.path.basename(path)
@@ -175,8 +196,9 @@ def build_component_decomp(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.Dat
     loaded = {}
     for vk, path in sources:
         vnum = version_float(vk)
+        sep, dec = detect_csv_format(path)
         try:
-            hdr = set(pd.read_csv(path, nrows=0).columns)
+            hdr = set(pd.read_csv(path, nrows=0, sep=sep).columns)
         except Exception as exc:
             print(f'[WARN] Skipping unreadable CSV {path}: {exc}')
             continue
@@ -184,7 +206,7 @@ def build_component_decomp(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.Dat
             continue
         cols = ['country_name', 'year'] + [c for c in POLY_COMPONENTS if c in hdr]
         try:
-            df = pd.read_csv(path, usecols=cols, low_memory=False)
+            df = pd.read_csv(path, usecols=cols, sep=sep, decimal=dec, low_memory=False)
         except Exception as exc:
             print(f'[WARN] Skipping mismatched CSV {path}: {exc}')
             continue
@@ -219,10 +241,11 @@ def build_component_decomp(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.Dat
 def build_retroactive_drift(sources: List[Tuple[Tuple[int, ...], str]]) -> pd.DataFrame:
     series = {}
     for vk, path in sources:
-        hdr = set(pd.read_csv(path, nrows=0).columns)
+        sep, dec = detect_csv_format(path)
+        hdr = set(pd.read_csv(path, nrows=0, sep=sep).columns)
         if "v2x_polyarchy" not in hdr:
             continue
-        df = pd.read_csv(path, usecols=["country_name", "year", "v2x_polyarchy"], low_memory=False)
+        df = pd.read_csv(path, usecols=["country_name", "year", "v2x_polyarchy"], sep=sep, decimal=dec, low_memory=False)
         ind = df[df["country_name"] == "India"].dropna(subset=["v2x_polyarchy"]).set_index("year")["v2x_polyarchy"]
         series[version_float(vk)] = ind
 

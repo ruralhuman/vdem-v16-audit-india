@@ -105,7 +105,7 @@ python3 scripts/wp3_row_vintage_flips.py
 python3 scripts/wp3_copi_sensitivity_matrix.py
 python3 scripts/wp3_global_coder_forensics.py
 python3 scripts/wp3_global_coder_forensics_part3.py
-python3 scripts/wp3_pdf_report_forensics.py --pdf-dir "$HOME/Downloads"
+python3 scripts/wp3_pdf_report_forensics.py --pdf-dir ./vdem-archive/democracy-reports
 python3 scripts/wp3_audit_dci_sd_bug_csv.py
 python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta_cross_audit
 python3 scripts/wp3_make_figures.py && python3 scripts/wp3_make_appendix_cards.py

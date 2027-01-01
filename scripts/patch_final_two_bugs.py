@@ -208,7 +208,7 @@ def audit_all(repo: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fix remaining 2 micro-bugs in WP3 Table 9.2 and WP3 Explainers.")
-    ap.add_argument("--repo-dir", type=Path, default=Path("/Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo"))
+    ap.add_argument("--repo-dir", type=Path, default=Path(__file__).resolve().parent.parent)
     args = ap.parse_args()
     repo = args.repo_dir.expanduser().resolve()
 

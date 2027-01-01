@@ -25,9 +25,9 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent
 IMG = REPO / "images"
+import os
 DEFAULT_ODT = Path(
-    "/Users/r3dhuman/Library/Mobile Documents/com~apple~CloudDocs/mutursprache/articles/v-dem/report/gemini/"
-    "VDem_v16_Methodological_Audit_India_Ajay_Kumar-v13.odt"
+    os.environ.get("VDEM_WP1_ODT", str(REPO / "local_build" / "VDem_v16_Methodological_Audit_India_Ajay_Kumar-v13.odt"))
 )
 LO_BIN = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
 

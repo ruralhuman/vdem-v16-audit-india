@@ -17,4 +17,4 @@ This document records the methodological routing rules, upstream documentation f
 
 ## Coverage & Schema Quirks
 
-* **`outputs/india_coder_level_indicator_spread.csv` (`1789–2025`):** Contains 7,529 rows and is **not** empty in the late 1700s—`1789–1799` has 198 rows limited to `v2csprtcpt` and `v2psoppaut` across `v9.0–v16.0` (11 rows per indicator/version). Flat decade row counts (`180` in `1790–1890`, `390` in `1930–1990`) reflect fixed indicator-by-release grids rather than missing late-18th-century records.
+* **`outputs/india_coder_level_indicator_spread.csv` (`1789–2025`):** Contains `5,696` data rows across 8 deduplicated releases (`v9.0–v16.0`, excluding byte-identical `v11.1`) and is **not** empty in the late 1700s—`1789–1799` is limited to `v2csprtcpt` and `v2psoppaut` (11 rows per indicator/version). Flat decade row counts (`180` in `1790–1890`, `390` in `1930–1990`) reflect fixed indicator-by-release grids rather than missing late-18th-century records.

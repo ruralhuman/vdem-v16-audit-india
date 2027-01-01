@@ -170,12 +170,15 @@ def load_india_frame(raw: bytes, member_name: str) -> tuple[pd.DataFrame, dict]:
 def compute_hpd_breaches(cy_records: list[dict], indicators: list[str]) -> pd.DataFrame:
     """Check single-step consecutive version revisions against prior 68% HPD bounds."""
     rows = []
-    # Map version -> DataFrame indexed by year_num (or hist_date_str)
+    # Always index Country-Year frames by integer year_num so adjacent vintages
+    # with different historical_date schemas (e.g. v6.0->v6.1, v6.2->v7.0) align cleanly.
     by_ver: dict[float, pd.DataFrame] = {}
     for rec in sorted(cy_records, key=lambda r: (r["version_num"], r["member_name"])):
         v = rec["version_num"]
         df = rec["df"].copy()
-        key_col = "hist_date_str" if "hist_date_str" in df.columns and df["hist_date_str"].notna().any() else "year_num"
+        if "year_num" not in df.columns:
+            continue
+        key_col = "year_num"
         df = df.dropna(subset=[key_col]).drop_duplicates(subset=[key_col], keep="first").set_index(key_col)
         by_ver[v] = df
 

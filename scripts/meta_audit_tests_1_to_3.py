@@ -19,8 +19,8 @@ Tests executed:
            V-Dem retroactive drift predict wider sovereign credit blur and WGI vintage shifts.
 
 Usage:
-  python3 meta_audit_tests_1_to_3.py --workspace /Volumes/4tbSuperDrive/v-dem-workspace --discover-only
-  python3 meta_audit_tests_1_to_3.py --workspace /Volumes/4tbSuperDrive/v-dem-workspace
+  python3 meta_audit_tests_1_to_3.py --workspace .. --discover-only
+  python3 meta_audit_tests_1_to_3.py --workspace ..
 """
 
 from __future__ import annotations
@@ -277,21 +277,28 @@ def run_scm_panel(
 
 def extract_grier_governance_donors(found: Dict[str, object]) -> List[str]:
     """Dynamically extract Grier & Grier's exact 18 governance donor ISO3 codes from local repo."""
-    # Priority 1: Grier's exact 18-donor governance list from grier_audit_wjp_rule_of_law.json (includes GRC/MYS/BEN)
+    def _find_iso_list(obj):
+        if isinstance(obj, list) and 17 <= len(obj) <= 19 and all(isinstance(x, str) and len(x) == 3 and x.isalpha() for x in obj):
+            return [x.upper() for x in obj]
+        if isinstance(obj, dict):
+            for v in obj.values():
+                res = _find_iso_list(v)
+                if res:
+                    return res
+        return None
+
+    # Priority 1: Grier's exact 18-donor governance list from JSON artifacts
     for key in ["grier_wjp_json", "grier_wgi_json"]:
         jp = found.get(key)
         if isinstance(jp, Path) and jp.exists():
             data = json.loads(jp.read_text(encoding="utf-8"))
-            def find_iso_list(obj):
-                if isinstance(obj, list) and 17 <= len(obj) <= 19 and all(isinstance(x, str) and len(x) == 3 and x.isalpha() for x in obj):
-                    return [x.upper() for x in obj]
-                if isinstance(obj, dict):
-                    for v in obj.values():
-                        res = find_iso_list(v)
-                        if res:
-                            return res
-                return None
-            iso_list = find_iso_list(data)
+            for k in ["donors", "governance_donors", "matched_donors", "donor_isos", "pool_isos"]:
+                if k in data and isinstance(data[k], list) and len(data[k]) >= 15:
+                    codes = sorted(set(str(x).upper() for x in data[k]))
+                    if "IND" not in codes:
+                        codes.append("IND")
+                    return sorted(codes)
+            iso_list = _find_iso_list(data)
             if iso_list:
                 if "IND" not in iso_list:
                     iso_list.append("IND")
@@ -306,35 +313,6 @@ def extract_grier_governance_donors(found: Dict[str, object]) -> List[str]:
             codes = sorted(set(df[iso_col].dropna().astype(str).str.strip().str.upper()))
             if "IND" in codes and len(codes) >= 15:
                 return codes
-
-    # Priority 2: grier_audit_wjp_rule_of_law.json or phase4b_local_wgi.json
-    for key in ["grier_wjp_json", "grier_wgi_json"]:
-        jp = found.get(key)
-        if isinstance(jp, Path) and jp.exists():
-            data = json.loads(jp.read_text(encoding="utf-8"))
-            txt = json.dumps(data)
-            # Look for explicit donor lists
-            for k in ["donors", "governance_donors", "matched_donors", "donor_isos", "pool_isos"]:
-                if k in data and isinstance(data[k], list) and len(data[k]) >= 15:
-                    codes = sorted(set(str(x).upper() for x in data[k]))
-                    if "IND" not in codes:
-                        codes.append("IND")
-                    return sorted(codes)
-            # Search nested dicts for 18-item ISO3 list
-            def find_iso_list(obj):
-                if isinstance(obj, list) and 17 <= len(obj) <= 19 and all(isinstance(x, str) and len(x) == 3 and x.isalpha() for x in obj):
-                    return [x.upper() for x in obj]
-                if isinstance(obj, dict):
-                    for v in obj.values():
-                        res = find_iso_list(v)
-                        if res:
-                            return res
-                return None
-            iso_list = find_iso_list(data)
-            if iso_list:
-                if "IND" not in iso_list:
-                    iso_list.append("IND")
-                return sorted(set(iso_list))
     return []
 
 
@@ -940,7 +918,7 @@ def run_test_3(found: Dict[str, object], out_dir: Path) -> Tuple[pd.DataFrame, D
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Cross-Study Forensic Audit Suite (Tests 1–3)")
-    ap.add_argument("--workspace", type=str, default="/Volumes/4tbSuperDrive/v-dem-workspace", help="Root workspace directory containing all 3 audit repos")
+    ap.add_argument("--workspace", type=str, default=str(Path(__file__).resolve().parents[2]), help="Root workspace directory containing all 3 audit repos")
     ap.add_argument("--extra-dir", type=str, action="append", default=[], help="Additional archive directories to scan (e.g. ~/Downloads)")
     ap.add_argument("--out-dir", type=str, default="outputs_meta_tests_1_3", help="Output directory for CSV/JSON results")
     ap.add_argument("--grier-donors-file", type=str, default=None, help="Explicit path to Grier governance_panel.csv if outside workspace")

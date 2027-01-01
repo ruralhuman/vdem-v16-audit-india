@@ -2,7 +2,7 @@
 
 This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.3.4`).
 
-> **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini 4 Neon baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
+> **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
 
 ---
 
@@ -39,24 +39,24 @@ vdem-archive/
 │   ├── V-Dem-Coder-Level-v16_csv/
 │   │   └── Coder-Level-Dataset-v16.csv
 │   └── ... (unpacked v5–v15 Country-Year & v9–v15 Coder-Level CSV folders)
-└── documents/
-    ├── method-documentation/
-    │   ├── codebook_v16.pdf
-    │   ├── countryunit_v16.pdf
-    │   ├── methodology_v16.pdf
-    │   ├── Organization_Management_v16.pdf
-    │   └── structureofaggregation_v16.pdf
-    └── publications/
-        ├── V-Dem_Democracy_Report_2017_Democracy_at_Dusk.pdf
-        ├── V-Dem_Democracy_Report_2018_Democracy_for_All.pdf
-        ├── V-Dem_Democracy_Report_2019_Democracy_Facing_Global_Challenges.pdf
-        ├── V-Dem_Democracy_Report_2020_Autocratization_Surges_Resistance_Grows.pdf
-        ├── V-Dem_Democracy_Report_2021_Autocratization_Turns_Viral.pdf
-        ├── V-Dem_Democracy_Report_2022_Autocratization_Changing_Nature.pdf
-        ├── V-Dem_Democracy_Report_2023_Defiance_in_the_Face_of_Autocratization.pdf
-        ├── V-Dem_Democracy_Report_2024_Democracy_Winning_and_Losing_at_the_Ballot.pdf
-        ├── V-Dem_Democracy_Report_2025_25_Years_of_Autocratization_Democracy_Trumped.pdf
-        └── V-Dem_Democracy_Report_2026_Unraveling_The_Democratic_Era.pdf
+├── documents/
+│   └── method-documentation/
+│       ├── codebook_v16.pdf
+│       ├── countryunit_v16.pdf
+│       ├── methodology_v16.pdf
+│       ├── Organization_Management_v16.pdf
+│       └── structureofaggregation_v16.pdf
+└── democracy-reports/
+    ├── V-Dem_Democracy_Report_2017_Democracy_at_Dusk.pdf
+    ├── V-Dem_Democracy_Report_2018_Democracy_for_All.pdf
+    ├── V-Dem_Democracy_Report_2019_Democracy_Facing_Global_Challenges.pdf
+    ├── V-Dem_Democracy_Report_2020_Autocratization_Surges_Resistance_Grows.pdf
+    ├── V-Dem_Democracy_Report_2021_Autocratization_Turns_Viral.pdf
+    ├── V-Dem_Democracy_Report_2022_Autocratization_Changing_Nature.pdf
+    ├── V-Dem_Democracy_Report_2023_Defiance_in_the_Face_of_Autocratization.pdf
+    ├── V-Dem_Democracy_Report_2024_Democracy_Winning_and_Losing_at_the_Ballot.pdf
+    ├── V-Dem_Democracy_Report_2025_25_Years_of_Autocratization_Democracy_Trumped.pdf
+    └── V-Dem_Democracy_Report_2026_Unraveling_The_Democratic_Era.pdf
 ```
 
 ### Pre-Flight Verification of Downloaded Source PDFs
@@ -102,7 +102,7 @@ python3 scripts/audit_vdem_beta_weights.py
 | Script | Key Outputs | Verified Checksum |
 | :--- | :--- | :--- |
 | `audit_vdem_v16.py` | `india_2010_2025_audit.csv`, `vdem_2025_peers_85_115.csv` | 2025 EDI `0.377 [0.333, 0.422]` (`#106`); 25 overlapping peers (`#92–#119`); LDI `0.260` (`#105`); additive `0.631` vs. multiplicative `0.123`. |
-| `audit_vdem_v16_deep.py` | `vdem_2025_population_ols_hc3.csv`, `india_2010_2025_benchmarks.csv`, `india_unconverged_v16_audit.csv`, `vdem_2025_global_low_coder_audit.csv` | Competitive `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` null (`p = 0.152`); `23` unconverged v16 variables; `v2juhcind` `nr < 5 = 48.0%`. |
+| `audit_vdem_v16_deep.py` | `vdem_2025_population_ols_hc3.csv`, `india_2010_2025_benchmarks.csv`, `india_unconverged_v16_audit.csv`, `vdem_2025_global_low_coder_audit.csv` | Competitive (`EDI >= 0.35`, `n=107`) `v2elpeace` partial `r = -0.496` (`p < 0.0001`) vs. `v2elvotbuy` null (`p = 0.152` GDP-only / `p = 0.068` w/ region FE; all-country `n=157` w/ region FE `p = 0.034`); `23` unconverged v16 variables; `v2juhcind` `nr < 5 = 48.0%`. |
 | `audit_vdem_coder_level.py` | `india_coder_level_2012_2025.csv`, `india_coder_turnover_cohort_audit.csv`, `india_coder_loco_polarization_audit.csv` | `824,711` global rows streamed; `39` active India coders (`2012–2025`); LOCO leverage up to `±0.45–0.50` on 5-coder panels. |
 | `audit_vdem_coder_cohorts_confidence.py` | `india_coder_profiles_v16.csv`, `india_coder_cohort_bridge_summary.csv`, `india_coder_confidence_audit.csv` | `7/7` active India bridge coders strictly South Asian (`0` OECD/Western/East Asian/LatAm links). |
 | `audit_vdem_beta_weights.py` | `india_coder_beta_weights_summary.csv`, `india_coder_beta_dossiers_focus5.csv` | `v2juhcind` Kish `N_eff = 2.83` (top 2 coders = `80.2%` weight); India-only mean `*_beta` > bridge mean on `14/20` indicators. |
@@ -133,7 +133,7 @@ python3 scripts/reconcile_audit_nuances.py --outputs-dir ./outputs --readme ./RE
 * **Archive Inventory:** `36` official CSVs (`~23.9 GB`); `Coder-Level-Dataset-v11.1.csv` shares an identical SHA-256 digest with `v11.csv` (`is_duplicate=True`); `V-Dem-DS-CY+Others-v6.csv` uses `sep=";"` and European decimal commas (`decimal=","`).
 * **Retroactive Drift (`2000–2024`):** `25/25` overlapping calendar years revised downward (`v16 − earliest`), mean `-0.0453`, deepest trough `-0.1244` on fixed year `2016` (vs. `v7.0`).
 * **Anchor-Year HPD Transitions:** Canonical `india_anchor_matrix.csv` (`33` deduplicated rows) and `0/1,402` breaches on `v2x_polyarchy` (`>= v11.0`; `468/26,223` = `1.78%` across all indicators `v5–v16`).
-* **Coder-Level Longitudinal Panel (`v9–v16`):** `india_coder_level_indicator_spread.csv` contains `7,529` rows (`1789–2025`); v13 coder surge reaches `47` active India coders.
+* **Coder-Level Longitudinal Panel (`v9–v16`):** `india_coder_level_indicator_spread.csv` contains `5,696` data rows (`1789–2025`, 8 deduplicated releases excluding `v11.1`); v13 coder surge reaches `47` active India coders.
 
 ---
 

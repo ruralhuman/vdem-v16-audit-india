@@ -315,7 +315,7 @@ CARDS = [
         "s1_left": ("pill-green", "EARLY ERA (DR 2017&ndash;2018)", "tag-green", "2.25&times; Alarm Ratio", "box-top-green",
                     "Early editions averaged <strong>25.4 alarmist terms per 10,000 words</strong> (21.3 in 2017; 29.5 in 2018) vs. 11.3 uncertainty terms&mdash;an academic ratio of <strong>2.25&times;</strong> with zero activist Substacks or trackers."),
         "s1_right": ("pill-red", "RECENT ERA (DR 2025&ndash;2026)", "tag-red", "10.04&times; Alarm Ratio", "box-top-red",
-                     "Recent editions surged to <strong>125.6 (2025)</strong> &amp; <strong>114.2 (2026)</strong> per 10k words (header-stripped evaluative-only ex-autocratiz*: <strong>3.09&times;</strong>) while uncertainty stayed flat&mdash;drawing Co-PI rebuke of <em>&ldquo;inflated language.&rdquo;</em>"),
+                     "Recent editions surged to <strong>125.6 (2025)</strong> &amp; <strong>114.2 (2026)</strong> per 10k words (header-stripped evaluative-only ex-autocratiz*/backslid*: <strong>3.09&times;</strong>) while uncertainty stayed flat&mdash;drawing Co-PI rebuke of <em>&ldquo;inflated language.&rdquo;</em>"),
         "step2_head": "VERIFIED DEFECT PERSISTENCE ACROSS THE 10 ANNUAL EDITIONS (0&ndash;10 EDITION SCALE)",
         "bars": [
             ("Major Table, Math, or Copy-Paste Errors (DR 2017&ndash;20, 2022&ndash;26)", "9 of 10 Editions (90%)", "tag-navy", 90, "#1b365d"),

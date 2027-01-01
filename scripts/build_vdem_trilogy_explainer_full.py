@@ -208,15 +208,15 @@ def fig02_tie_band() -> str:
     style_ax(ax, "x")
 
     peers = [
-        ("#86  Nigeria  (Electoral Democracy)", 0.505, 0.440, 0.556, FOREST),
+        ("#86  Nigeria  (Electoral Democracy)", 0.505, 0.436, 0.554, FOREST),
         ("#92  Sierra Leone  (Autocracy)", 0.471, 0.412, 0.523, NAVY),
-        ("#93  Mexico  (Autocracy)", 0.468, 0.418, 0.524, NAVY),
-        ("#95  Indonesia  (Autocracy)", 0.463, 0.405, 0.520, NAVY),
-        ("#99  Hungary  (Autocracy)", 0.422, 0.362, 0.464, NAVY),
-        ("#104  Philippines  (Autocracy)", 0.392, 0.342, 0.431, NAVY),
+        ("#93  Mexico  (Autocracy)", 0.469, 0.418, 0.525, NAVY),
+        ("#95  Indonesia  (Autocracy)", 0.462, 0.405, 0.521, NAVY),
+        ("#99  Hungary  (Autocracy)", 0.421, 0.362, 0.463, NAVY),
+        ("#104  Philippines  (Autocracy)", 0.392, 0.343, 0.431, NAVY),
         ("#106  INDIA  (Point Rank)", 0.377, 0.333, 0.422, CRIMSON),
-        ("#107  Iraq  (Autocracy)", 0.369, 0.328, 0.417, NAVY),
-        ("#113  El Salvador  (Autocracy)", 0.321, 0.282, 0.358, NAVY),
+        ("#107  Iraq  (Autocracy)", 0.369, 0.327, 0.417, NAVY),
+        ("#113  El Salvador  (Autocracy)", 0.321, 0.282, 0.357, NAVY),
         ("#119  Serbia  (Autocracy)", 0.300, 0.272, 0.336, NAVY),
     ]
 
@@ -287,7 +287,7 @@ def fig03_formula_cliff() -> str:
         "0.707  (Comfortably ABOVE 0.50)",
         "0.631  (Comfortably ABOVE 0.50)",
         "0.377  (Pulled BELOW 0.50 -> 'Autocracy')",
-        "0.123  (-75.1% crash from multiplying decimals)",
+        "0.123  (-80.5% vs. additive; -75.1% vs. 2010 MPI)",
         "0.476  (Before exponent cascade)",
         "0.260  (Compounded penalty)",
     ]
@@ -709,7 +709,7 @@ def fig11_india_history_rewritten() -> str:
 
     style_ax(ax_top, "y")
     yrs = np.array([2000, 2002, 2004, 2006, 2008, 2010, 2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2024])
-    delta = np.array([-0.027, -0.028, -0.018, -0.018, -0.016, -0.059, -0.051, -0.074, -0.105, -0.124, -0.083, -0.075, -0.077, -0.060, -0.015, -0.017])
+    delta = np.array([-0.027, -0.028, -0.018, -0.018, -0.016, -0.060, -0.051, -0.074, -0.104, -0.124, -0.083, -0.075, -0.077, -0.060, -0.015, -0.017])
 
     ax_top.axhline(0.0, color=TEXT, linewidth=1.2, linestyle="--", zorder=3)
     ax_top.fill_between(yrs, delta, 0, color=LIGHT_TERRA, alpha=0.55, zorder=2)
@@ -1516,7 +1516,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <p class="lead">V-Dem combines five democratic pillars (Suffrage, Elected Officials, Clean Elections, Freedom of Association, Freedom of Expression) into one score. How you combine decimals changes whether a country lands above or below the 0.50 “Autocracy” cliff.</p>
 
   <div class="analogy">
-    <strong>Plain-English Analogy &mdash; Multiplying Exam Grades:</strong> Suppose a student scores 100%, 100%, 58%, 50%, and 46% on five exams. Their average is a solid <b>71% (Pass)</b>. Multiply those five decimals together (1.0 &times; 1.0 &times; 0.58 &times; 0.50 &times; 0.46) and the score crashes to <b>13% (Fail)</b> (unrounded India inputs: <b>12.3%</b>).
+    <strong>Plain-English Analogy &mdash; Multiplying Exam Grades:</strong> Suppose a student scores 100%, 100%, 59%, 50%, and 46% on five exams. Their average is a solid <b>71% (Pass)</b>. Multiply India’s five unrounded pillar means together (1.000 &times; 0.996 &times; 0.586 &times; 0.495 &times; 0.458) and the product crashes to <b>13.2% (Fail)</b>—and V-Dem’s draw-wise MCMC multiplication pulls published <code>v2x_mpi</code> even lower to <b>12.3%</b>.
   </div>
 
   <div class="chart-wrap">
@@ -1549,7 +1549,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       <tr>
         <td><b>Multiplicative Half (<code>v2x_mpi</code>)</b></td>
         <td><b>0.123</b></td>
-        <td><b style="color:{CRIMSON};">No (-75.1% crash)</b></td>
+        <td><b style="color:{CRIMSON};">No (-80.5% vs. API; -75.1% vs. 2010)</b></td>
         <td>Multiplying decimals below 1.0 compounds penalties steeply—dragging the half-score near zero.</td>
       </tr>
       <tr>

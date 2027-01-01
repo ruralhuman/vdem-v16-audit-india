@@ -217,7 +217,7 @@ print("="*90)
 conf_rows = []
 for v in [c for c in TARGET_INDICATORS if c in conf_map]:
     ccol = conf_map[v]
-    late_yr = 2024 if (v.startswith("v2el") and v != "v2elembaut") else 2025
+    late_yr = 2024 if (v.startswith("v2el") and v not in {"v2elembaut", "v2elembcap"}) else 2025
     sub = ind_recent[(ind_recent["year"] == late_yr)][["coder_id", v, ccol]].dropna()
     if len(sub) < 3:
         continue
@@ -256,8 +256,8 @@ dossier_frames = []
 for v in FOCUS_INDICATORS:
     if v not in ind_recent.columns:
         continue
-    early_yr = 2014 if (v.startswith("v2el") and v != "v2elembaut") else 2013
-    late_yr = 2024 if (v.startswith("v2el") and v != "v2elembaut") else 2025
+    early_yr = 2014 if (v.startswith("v2el") and v not in {"v2elembaut", "v2elembcap"}) else 2013
+    late_yr = 2024 if (v.startswith("v2el") and v not in {"v2elembaut", "v2elembcap"}) else 2025
     ccol = conf_map.get(v)
 
     s_late = ind_recent[(ind_recent["year"] == late_yr) & (ind_recent[v].notna())][

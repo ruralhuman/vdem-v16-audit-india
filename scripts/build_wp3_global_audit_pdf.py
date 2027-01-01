@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 from pathlib import Path
 import pandas as pd
 import weasyprint
@@ -52,7 +53,7 @@ def img_uri(name: str) -> str:
     p = IMG / name
     if not p.exists():
         raise FileNotFoundError(f"Missing required image: {p}")
-    return p.as_uri()
+    return f"images/{name}"
 
 
 def load_cross_study_tables() -> tuple[str, str]:
@@ -113,8 +114,11 @@ def load_cross_study_tables() -> tuple[str, str]:
     pred_labels = {
         "v2x_polyarchy_sd": "V-Dem EDI Posterior SD (v2x_polyarchy_sd)",
         "wp3_global_v16_kish_ne_raw_sd": "V-Dem Raw Inter-Coder SD (4-Indicator Mean)",
+        "wp3_global_v16_kish_ne__raw_sd": "V-Dem Raw Inter-Coder SD (4-Indicator Mean)",
         "wp3_global_v16_kish_ne_max_min_beta_ratio": "V-Dem IRT Weight Ratio (Max/Min *_beta)",
+        "wp3_global_v16_kish_ne__max_min_beta_ratio": "V-Dem IRT Weight Ratio (Max/Min *_beta)",
         "wp3_global_v16_kish_ne_neff_ratio": "V-Dem Kish Effective Sample Ratio (N_eff / nr)",
+        "wp3_global_v16_kish_ne__neff_ratio": "V-Dem Kish Effective Sample Ratio (N_eff / nr)",
     }
     p_t3 = META / "test3_coder_to_credit_noise.csv"
     if p_t3.exists():
@@ -633,7 +637,7 @@ def build_html() -> str:
 <p>A forensic reading of front-cover disclaimers across all ten Democracy Reports reveals an accelerating four-stage institutional split inside Gothenburg. <b>Stage 0 (DR 2017):</b> No disclaimer; the report spoke directly for the V-Dem Project. <b>Stage 1a (DR 2018–2022):</b> Added that views <i>“do not necessarily reflect an official position of the V-Dem Project or the V-Dem Steering Committee.”</i> <b>Stage 1b (DR 2023–2024):</b> Dropped the qualifier “necessarily” while still branding the report “a signature publication of the V-Dem Institute.” <b>Stage 2 (DR 2025–2026):</b> Stripped “signature publication” and printed an all-caps <code>DISCLAIMER: The views and opinions expressed in the Democracy Report do not reflect an official position of the larger V-Dem Project, the V-Dem Steering Committee, or the V-Dem Institute</code>—coinciding with Staffan I. Lindberg stepping down as Institute Director to house the Democracy Report, RoW, ERT, and V-Party under a separate policy center.</p>
 <p>Simultaneously, four of V-Dem’s five Principal Investigators (Coppedge, Gerring, Knutsen, &amp; Teorell) inserted formal dissenting essays inside DR 2024, DR 2025, and DR 2026 (pp. 41–43), explicitly critiquing <i>“particular aggregation procedures, lack of attention to uncertainty, and inflated language—which lead to some interpretations that we do not endorse”</i> (DR 2026, p. 42). Executing <code>scripts/wp3_copi_sensitivity_matrix.py</code> on <code>v16</code> quantitatively verifies all four pillars of the Co-PI rebellion (Table 6.1 and Figure 3):</p>
 <ol>
-  <li><b>Population-Weighting Distortion (“The India Effect”):</b> Between 2012 and 2025, equal-weighted global EDI fell a modest &minus;0.0452 (0.5280 &rarr; 0.4828), whereas population-weighted EDI plunged &minus;0.1091 (0.4885 &rarr; 0.3794). Using the hardened post-<code>.bfill()</code> population series, the headline share of humanity living in democracies fell <b>&minus;25.74 percentage points</b> (52.2% &rarr; 26.4%); excluding India alone shrinks that drop to <b>&minus;9.51 pp</b> (41.7% &rarr; 32.2%), proving India alone accounts for <b>63.1%</b> of the entire global population headline.</li>
+  <li><b>Population-Weighting Distortion (“The India Effect”):</b> Between 2012 and 2025, equal-weighted global EDI fell a modest &minus;0.0452 (0.5280 &rarr; 0.4828), whereas population-weighted EDI plunged &minus;0.1107 (0.4874 &rarr; 0.3767). Using the hardened post-<code>.bfill()</code> population series, the headline share of humanity living in democracies fell <b>&minus;25.74 percentage points</b> (52.2% &rarr; 26.4%); excluding India alone shrinks that drop to <b>&minus;9.51 pp</b> (41.7% &rarr; 32.2%), proving India alone accounts for <b>63.1%</b> of the entire global population headline.</li>
   <li><b>Crisp RoW Cutoffs vs. Continuous Thresholds &amp; Low Face Validity:</b> The Co-PIs emphasize that RoW is not an official V-Dem index. From 2012 to 2025, crisp RoW Liberal Democracies dropped <b>&minus;29.5%</b> (44 &rarr; 31), whereas countries exceeding <code>LDI &gt; 0.50</code> declined just <b>&minus;1.5%</b> (66 &rarr; 65). In 2025, six Electoral Democracies—Canada (0.736), Portugal (0.717), Brazil (0.704), United Kingdom (0.689), Jamaica (0.679), and Poland (0.645)—scored strictly higher on LDI than Liberal Democracy Italy (0.642), with nine Liberal Democracies (including Cyprus 0.664, Trinidad &amp; Tobago 0.668, Barbados 0.679, Seychelles 0.680, Taiwan 0.704, Lithuania 0.712, Iceland 0.720, and Japan 0.734) scoring below Electoral Democracy Canada.</li>
   <li><b>The 68% vs. 95% Significance Double Standard (Exact Diff &amp; Non-Overlapping CIs):</b> Main reports declare “statistically significant” decline using non-overlapping 68% HPD (~1 SD) intervals. In <code>v1.3.4</code>, we report both formal 95% benchmarks side by side: an <b>exact two-sided 95% difference test</b> (|&Delta;| &gt; 1.96&middot;&radic;(sd<sub>0</sub><sup>2</sup> + sd<sub>1</sub><sup>2</sup>)) cuts 10-year LDI declines by <b>&minus;32.7%</b> (52 &rarr; 35, leaving 133/179 or 74.3% unchanged; 1-yr = 2) and EDI declines by &minus;35.3% (51 &rarr; 33), while conservative <b>non-overlapping 95% CIs</b> (&plusmn;1.96 SD) cut 10-year LDI declines by <b>&minus;53.8%</b> (52 &rarr; 24, leaving 148/179 or 82.7% unchanged), cut EDI declines by &minus;56.9% (51 &rarr; 22), and eliminate 100% of 2024–2025 LDI declines (0/179; 178 unchanged, 1 increase).</li>
   <li><b>Direct Contradiction on Clean Elections Inside DR 2026:</b> DR 2026’s main narrative (p. 12) warns that electoral cleanliness “retracts dramatically,” yet on page 43 the Co-PIs observe a “flat trend for the Clean Elections index.” Conditioning on countries actually holding elections (<code>v2x_elecreg = 1</code>) in <code>v16</code> confirms that global mean <code>v2xel_frefair</code> actually increased <b>+0.0044</b> (0.5767 &rarr; 0.5811) from 2015 to 2025.</li>
@@ -672,8 +676,8 @@ def build_html() -> str:
     <tr class="hi-row"><td><code>v2juhcind</code> (High Court, 2025)</td><td class="num">179</td><td class="num">5.0</td><td class="num"><b>3.54 / 2.67</b></td><td class="num">48.0%</td><td class="num"><b>92.2% / 99.4%</b></td><td class="num"><b>30.2% / 64.8%</b></td><td class="num">8</td><td class="num"><b>60.3%</b></td></tr>
     <tr><td><code>v2mecenefm</code> (Media Cens., 2025)</td><td class="num">179</td><td class="num">5.0</td><td class="num">3.62 / 2.59</td><td class="num">36.9%</td><td class="num">86.6% / 96.6%</td><td class="num">26.3% / 66.5%</td><td class="num"><b>17</b></td><td class="num">47.9%</td></tr>
     <tr><td><code>v2cltrnslw</code>&dagger; (Transp. Laws, 2025)</td><td class="num">179</td><td class="num">5.0</td><td class="num">3.75 / 2.73</td><td class="num">40.8%</td><td class="num">83.8% / 97.8%</td><td class="num">27.4% / 59.8%</td><td class="num">6</td><td class="num">47.1%</td></tr>
-    <tr><td><code>v2elembaut</code> (EMB Auton., 2025)</td><td class="num">179</td><td class="num">5.0</td><td class="num">3.98 / 2.89</td><td class="num">34.6%</td><td class="num">77.1% / 92.7%</td><td class="num">18.4% / 54.2%</td><td class="num">1</td><td class="num">58.2%</td></tr>
-    <tr><td><code>v2elfrfair</code> (Elections, 2024)</td><td class="num">59</td><td class="num">6.0</td><td class="num">4.99 / 3.90</td><td class="num">10.2%</td><td class="num">50.8% / 72.9%</td><td class="num">0.0% / 23.7%</td><td class="num">0</td><td class="num">57.4%</td></tr>
+    <tr><td><code>v2elembaut</code> (EMB Auton., 2025)</td><td class="num">179</td><td class="num">5.0</td><td class="num">3.98 / 2.89</td><td class="num">34.6%</td><td class="num">77.1% / 92.7%</td><td class="num">18.4% / 53.6%</td><td class="num">1</td><td class="num">58.2%</td></tr>
+    <tr><td><code>v2elfrfair</code> (Elections, 2024)</td><td class="num">59</td><td class="num">6.0</td><td class="num">4.99 / 3.90</td><td class="num">10.2%</td><td class="num">50.8% / 72.9%</td><td class="num">0.0% / 20.3%</td><td class="num">0</td><td class="num">57.4%</td></tr>
   </tbody>
 </table>
 
@@ -872,7 +876,9 @@ def main() -> None:
     if args.emit_html is not None:
         out_html = args.emit_html if args.emit_html.is_absolute() else REPO / args.emit_html
         out_html.parent.mkdir(parents=True, exist_ok=True)
-        out_html.write_text(doc_html, encoding="utf-8")
+        rel_img_prefix = os.path.relpath(IMG, out_html.parent).replace(os.sep, '/')
+        emit_html_str = doc_html.replace('src="images/', f'src="{rel_img_prefix}/')
+        out_html.write_text(emit_html_str, encoding="utf-8")
         print(f"[HTML] {out_html}")
 
     out_pdf = args.out_pdf if args.out_pdf.is_absolute() else REPO / args.out_pdf

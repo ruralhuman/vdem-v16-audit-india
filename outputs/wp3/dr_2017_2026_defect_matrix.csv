@@ -1,0 +1,11 @@
+report_year,dataset_version,disclaimer_stage,has_methodology_sec,has_copi_dissent,corrupted_sd_rows,corrupted_sd_pages_n,ldi_71_claims,decimal_0005_bug,india_legal_error_flagged,activist_urls_n,csv_dci_sd_gt_050_countries
+2017,v7,Stage 0: None,True,False,519,12,0,False,False,0,0
+2018,v8,Stage 1a: 'do not necessarily reflect' (Project/Steering),True,False,533,12,1,False,True,0,0
+2019,v9,Stage 1a: 'do not necessarily reflect' (Project/Steering),True,False,993,12,1,False,False,2,179
+2020,v10,Stage 1a: 'do not necessarily reflect' (Project/Steering),True,False,0,0,1,False,False,0,179
+2021,v11,Stage 1a: 'do not necessarily reflect' (Project/Steering),True,False,151,2,1,False,False,4,179
+2022,v12,Stage 1a: 'do not necessarily reflect' (Project/Steering),True,False,0,0,1,False,False,0,179
+2023,v13,Stage 1b: 'signature publication of Institute; do not reflect' (Project/Steering),True,False,154,2,1,False,False,0,179
+2024,v14,Stage 1b: 'signature publication of Institute; do not reflect' (Project/Steering),True,True,0,0,1,False,True,2,179
+2025,v15,"Stage 2: 'DISCLAIMER: do not reflect Project, Steering, OR V-Dem Institute'",True,True,0,0,1,False,False,0,0
+2026,v16,"Stage 2: 'DISCLAIMER: do not reflect Project, Steering, OR V-Dem Institute'",False,True,0,0,0,True,False,4,0

@@ -106,7 +106,7 @@ def audit_pdfs(repo: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fix explainer HTML leaks, sync text, and rebuild full PDFs.")
-    ap.add_argument("--repo-dir", type=Path, default=Path("/Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo"))
+    ap.add_argument("--repo-dir", type=Path, default=Path(__file__).resolve().parent.parent)
     ap.add_argument("--run", action="store_true", help="Rebuild all PDFs, audit them, and refresh checksums")
     args = ap.parse_args()
     repo = args.repo_dir.expanduser().resolve()

@@ -104,15 +104,15 @@ def chart_p2_tie_and_cliff() -> str:
     style_ax(ax2)
 
     peers = [
-        ("#86 Nigeria (ED)", 0.505, 0.440, 0.556, FOREST),
+        ("#86 Nigeria (ED)", 0.505, 0.436, 0.554, FOREST),
         ("#92 Sierra Leone", 0.471, 0.412, 0.523, NAVY),
-        ("#93 Mexico", 0.468, 0.418, 0.524, NAVY),
-        ("#95 Indonesia", 0.463, 0.405, 0.520, NAVY),
-        ("#99 Hungary", 0.422, 0.362, 0.464, NAVY),
-        ("#104 Philippines", 0.392, 0.342, 0.431, NAVY),
+        ("#93 Mexico", 0.469, 0.418, 0.525, NAVY),
+        ("#95 Indonesia", 0.462, 0.405, 0.521, NAVY),
+        ("#99 Hungary", 0.421, 0.362, 0.463, NAVY),
+        ("#104 Philippines", 0.392, 0.343, 0.431, NAVY),
         ("#106 INDIA", 0.377, 0.333, 0.422, TERRA),
-        ("#107 Iraq", 0.369, 0.328, 0.417, NAVY),
-        ("#113 El Salvador", 0.321, 0.282, 0.358, NAVY),
+        ("#107 Iraq", 0.369, 0.327, 0.417, NAVY),
+        ("#113 El Salvador", 0.321, 0.282, 0.357, NAVY),
         ("#119 Serbia", 0.300, 0.272, 0.336, NAVY),
     ]
     ax1.axvspan(0.333, 0.422, color=LIGHT_TERRA, alpha=0.45, label="India 68% band [0.333–0.422]")
@@ -381,7 +381,7 @@ def chart_p6_drift_and_rewrites() -> str:
     ax1.set_title("A. Symmetric West vs. Downward Global South", fontsize=9.4, fontweight="bold", color=NAVY, loc="left", pad=8)
 
     yrs = np.array([2000, 2002, 2004, 2006, 2008, 2010, 2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2024])
-    delta = np.array([-0.027, -0.028, -0.018, -0.018, -0.016, -0.059, -0.051, -0.074, -0.105, -0.124, -0.083, -0.075, -0.077, -0.060, -0.015, -0.017])
+    delta = np.array([-0.027, -0.028, -0.018, -0.018, -0.016, -0.060, -0.051, -0.074, -0.104, -0.124, -0.083, -0.075, -0.077, -0.060, -0.015, -0.017])
     ax2.axhline(0.0, color=TEXT, linewidth=1.0, linestyle="--")
     ax2.fill_between(yrs, delta, 0, color=LIGHT_TERRA, alpha=0.55)
     ax2.plot(yrs, delta, color=CRIMSON, marker="o", linewidth=2.2, markersize=4.6)
@@ -781,7 +781,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card forest-top">
       <div class="ctitle">Adding vs. Multiplying Math</div>
-      Average India’s 5 pillars equally and India scores <b>0.707</b>; V-Dem’s own additive score is <b>0.631</b>—both well above 0.50. Multiplying decimals (MPI) crashes <b>-75.1%</b> to <b>0.123</b>, pulling the blend to 0.377.
+      Average India’s 5 pillars equally and India scores <b>0.707</b>; V-Dem’s own additive score is <b>0.631</b>—both well above 0.50. Multiplying decimals (MPI) crashes <b>-80.5%</b> below additive <code>v2x_api</code> to <b>0.123</b> (-75.1% vs. 2010 MPI 0.494), pulling the blend to 0.377.
     </td>
   </tr></table>
 

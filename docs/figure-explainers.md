@@ -196,8 +196,8 @@ Think of Panel A as a **divergence chart** comparing two different scorecards fo
   * **Rule of law (`v2x_rule`, solid red circles):** Tracks closely with the orange line—flat around $\approx 0.60$–$0.61$ through 2014, then slides down to $\approx 0.41$ by 2023–2024.
 * **Right axis ($-0.6$ to $+0.6$) — World Bank Worldwide Governance Indicators (WGI):**
   * **Government Effectiveness (`e_wbgi_gee`, green diamonds):** Moves in the *opposite* direction—climbing from roughly $-0.1$ in 2010 to around $+0.4$–$0.5$ after 2015, dipping slightly around 2021, and staying elevated ($\approx 0.4$) through 2024.
-  * **Rule of Law (`e_wbgi_rle`, dark blue triangles):** Dips modestly ($\approx 0.05$ down to $\approx -0.25$ around 2021) before recovering toward $\approx 0.0$ in 2024—a much shallower, partial reversal than V-Dem’s drop.
-  * **Corruption Control (`e_wbgi_cce`, dotted teal downward triangles):** Actually *improves* from roughly $-0.45$ in 2011–2012 to around $-0.3$ in 2023–2024.
+  * **Rule of Law (`e_wbgi_rle`, dark blue triangles):** Dips modestly ($+0.063$ in 2010 down to $-0.184$ in 2021) before recovering to $-0.039$ in 2024—a much shallower, partial reversal than V-Dem’s drop.
+  * **Corruption Control (`e_wbgi_cce`, dotted teal downward triangles):** Actually *improves* from roughly $-0.50$ (`-0.491` in 2011; `-0.503` in 2012) to `-0.295` in 2024.
 
 **Plain-language takeaway:** If India’s state capacity and basic administrative order had collapsed the way V-Dem’s steep lines suggest, you would expect World Bank effectiveness and corruption-control indicators to fall alongside it. Instead, the two measurement systems split sharply after 2014.
 
