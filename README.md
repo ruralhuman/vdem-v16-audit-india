@@ -559,6 +559,45 @@ This figure summarizes the automated forensic text audit of all **10 V-Dem Annua
 
 > **What this figure shows:** Over ten annual editions, V-Dem's flagship Democracy Reports grew nearly six times more alarmist in vocabulary while uncertainty disclosure stayed flat, editorial QA errors persisted across years, the Methodology section was dropped in 2026, and four of five Principal Investigators broke publicly with the reports' framing.
 
+### 10-Year Democracy Reports Forensic Companion (DR 2017–2026)
+
+#### DR Fig 1 — Rhetorical Escalation, India Focus & Verified QA Defect Density
+
+![DR Fig 1](images/dr_forensics/fig1_rhetoric_and_defects.png)
+
+* **Panel A:** Tracks headline alarmist lexicon density (dark navy bars, `18.4 → 112.3` per 10k words in DR 2025; `97.9` in DR 2026), header-stripped evaluative-only density excluding `autocratiz*`/`backslid*` (dashed amber), and the Alarmism-to-Uncertainty ratio (crimson diamonds, up to `11.83×`) across the 2024–2026 Co-PI dissent era, with the Lindberg exit callout shifted clear of the legend.
+* **Panel B:** Pairs India/Indian mentions (`328` total) against programmatically verified QA defect hits (`71` across `43` rules, peaking at `15` hits in DR 2026).
+
+#### DR Fig 2 — Six-Year Popoviciu Bound Violation & Mixed Separators
+
+![DR Fig 2](images/dr_forensics/fig2_popoviciu_six_year_bug.png)
+
+* **Mathematical ceiling (`σ = 0.50`):** Traces printed Deliberative Component Index SDs (`DCI SD`) for Denmark and India across DR 2017–2026, highlighting the 6-year impossible window (DR 2019–2024; `179/179` polities, `113,523` CSV cells, `0` errata), the silent DR 2025 fix, and mixed comma/period separators in DR 2026 Table A2 (`0,037` on p. 48 vs. `0.119` on p. 49).
+
+#### DR Fig 3 — The Shrinking Tape Measure (India Revisions vs. Report Dates)
+
+![DR Fig 3](images/dr_forensics/fig3_india_shrinking_tape_measure.png)
+
+* **Cross-study synthesis:** Contrasts retroactive `v5–v16` dataset drift (Panel A, `25/25` years down) against published report EDI/LDI trajectories and shifting breakdown/onset dates (Panel B).
+
+#### DR Fig 4 — Ten-Year Forensic Audit Matrix (12 Defect & Governance Categories)
+
+![DR Fig 4](images/dr_forensics/fig4_forensic_matrix_10yr.png)
+
+* **Edition-by-edition heatmap:** Maps verified defects (`×`) and formal 4-of-5 Co-PI dissent commentaries (`D`) across DR 2017–2026.
+
+#### DR Fig 5 — Statistical Photo-Finish Around India (Ranks #85–#115, `v16`)
+
+![DR Fig 5](images/dr_forensics/fig5_india_peers_uncertainty_band.png)
+
+* **Uncertainty band overlap:** Plots 2025 Electoral Democracy point estimates and 68% HPD whiskers around India (`#106`, `[0.333, 0.422]`) against the `0.50` RoW cutoff.
+
+#### DR Fig 6 — Downstream Sovereign Credit-Rating Blur Propagation (`n = 171`)
+
+![DR Fig 6](images/dr_forensics/fig6_downstream_credit_noise_propagation.png)
+
+* **Capital-market linkage:** Displays FDR-corrected correlations between upstream V-Dem coder fragility (`v2x_polyarchy_sd` `ρ = +0.461`, `raw_sd` `ρ = +0.262`, `max_min_beta_ratio` `ρ = +0.255`, `neff_ratio` `ρ = -0.182`) and Fitch SRM 90% empirical rating blur.
+
 ## Visual Gallery (Appendix A Public-Explainer Plates)
 
 For detailed walkthroughs of all 15 quantitative charts (`WP1 Figs 1–6`, `WP2 Figs 1–3`, and `WP3 Figs 1–6`), see [Figure Explainers](#figure-explainers) above. The table below collects every Appendix A infographic plate across the trilogy.
