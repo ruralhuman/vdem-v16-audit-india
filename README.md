@@ -8,7 +8,7 @@ Open-science replication repository for the three-part methodological audit of t
 
 ## Published White Papers & Companion Releases (`v1.4.0`)
 
-All compiled publication PDFs (six primary editions plus the 8-page Visual Explainer summary, 10 PDFs total) and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.3.6`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0)** (PDF binaries are kept out of Git history via `.gitignore`):
+All compiled publication PDFs (six primary editions plus the 8-page Visual Explainer summary, 10 PDFs total) and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0)** (PDF binaries are kept out of Git history via `.gitignore`):
 
 | Document | Scope | Release PDF (`v1.4.0`) | Markdown / HTML Companion |
 | :--- | :--- | :--- | :--- |
@@ -145,7 +145,7 @@ vdem-github-repo/
 
 ## Figure Explainers
 
-Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.3.6`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0) and in [`docs/explainers/figure-explainers.md`](./docs/explainers/figure-explainers.md)).
+Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0) and in [`docs/explainers/figure-explainers.md`](./docs/explainers/figure-explainers.md)).
 
 ### WP1 Fig 1 — Multiplicative Drag & Coder Attrition
 
