@@ -1,0 +1,430 @@
+# V-Dem Figure Explainers (White Papers I, II & III)
+
+Non-expert, publication-ready walkthroughs for all fifteen quantitative figures across the complete V-Dem audit trilogy: **White Paper I** (`v16` single-release India audit, 6 figures), **White Paper II** (`v5–v16` longitudinal India audit, 3 figures), and **White Paper III** (`2017–2026` Democracy Reports & 179-country global audit, 6 figures).
+
+> **Notation & Scope:** Mathematical and statistical symbols use LaTeX formatting (e.g., $n$, $r$, $p$, $\Delta_0$). All entries reflect the underlying audit charts and distinguish raw coder summaries from IRT-calibrated indices.
+
+## Quick Index
+
+* [WP1 Fig 1: Multiplicative Drag & Coder Attrition](#wp1-fig-1--multiplicative-drag--coder-attrition)
+* [WP1 Fig 2: Selective Attrition Bias & Rating Polarization](#wp1-fig-2--selective-attrition-bias--rating-polarization)
+* [WP1 Fig 3: Bridge vs. India-Only Coders](#wp1-fig-3--bridge-vs-india-only-coders)
+* [WP1 Fig 4: League-Table Ranks & 68% HPD Overlap](#wp1-fig-4--league-table-ranks--68-hpd-overlap)
+* [WP1 Fig 5: Partial Residuals for Population & GDP](#wp1-fig-5--partial-residuals-for-population--gdp)
+* [WP1 Fig 6: V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits](#wp1-fig-6--v-dem-collapse-vs-world-bank-wgi--coder-count-deficits)
+* [WP2 Fig 1: Country-Year Retroactive Drift (2000–2025)](#wp2-fig-1--country-year-retroactive-drift-20002025)
+* [WP2 Fig 2: Mean Sub-Component Delta Across Transition Checks](#wp2-fig-2--mean-sub-component-delta-across-transition-checks)
+* [WP2 Fig 3: Inter-Coder Dispersion Over Time](#wp2-fig-3--inter-coder-dispersion-over-time)
+* [WP3 Fig 1: Global Retroactive Downward Drift (v5–v16, 179 Polities)](#wp3-fig-1--global-retroactive-downward-drift-v5v16-179-polities)
+* [WP3 Fig 2: Retroactive Regime Rewriting (RoW, v8–v16) & Erased Autocracy Majority](#wp3-fig-2--retroactive-regime-rewriting-row-v8v16--erased-autocracy-majority)
+* [WP3 Fig 3: Replicating the Four Co-PIs' Dissent on V-Dem v16](#wp3-fig-3--replicating-the-four-co-pis-dissent-on-v-dem-v16)
+* [WP3 Fig 4: Global Effective Sample Collapse (Kish N_eff) & Bridge Silos (v16)](#wp3-fig-4--global-effective-sample-collapse-kish-n_eff--cross-regional-bridge-silos-v16)
+* [WP3 Fig 5: Cross-National Coder Polarization (v16) & 6-Year CSV SD Bug](#wp3-fig-5--cross-national-coder-polarization-v16--the-6-year-upstream-csv-sd-bug-v9v14)
+* [WP3 Fig 6: Rhetorical Escalation, Institutional Distancing & Defect Matrix (DR 2017–2026)](#wp3-fig-6--rhetorical-escalation-institutional-distancing--ten-year-defect-matrix-dr-20172026)
+
+---
+
+## WP1 Fig 1 — Multiplicative Drag & Coder Attrition
+
+![WP1 Fig 1](../../images/wp1/wp1_fig6_multiplicative_drag_and_nr.png)
+
+This figure connects **how V-Dem combines scores** (Panel A) to **how many experts are actually left doing the rating** (Panel B) for India from 2010 to 2025.
+
+### Panel A: Multiplicative Drag on Electoral Democracy (2010–2025)
+
+* **Additive Polyarchy (`v2x_api`, blue circles):** Cushions weak areas; sits at **0.631** in 2025 (above the $0.50$ RoW cutoff).
+* **Electoral Democracy (`v2x_polyarchy`, red squares + 68% HPD band):** Hybrid headline index; drops to **0.377** in 2025.
+* **Multiplicative Polyarchy (`v2x_mpi`, dashed orange triangles):** Multiplies components so low pillars drag the index sharply; falls to **0.123** in 2025.
+
+### Panel B: Expert Coder Attrition (`*_nr`, 2010–2025)
+
+* **EMB Autonomy (`v2elembaut_nr`, green):** Drops from $21$ (2010) to **11** (2025).
+* **Media Censorship (`v2mecenefm_nr`, purple):** Drops from $18$ (2010) to **8** (2025).
+* **Transparent Laws (`v2cltrnslw_nr`, red) & High Court Independence (`v2juhcind_nr`, brown):** Both fall from $18$ (2010) down to **5** in 2025.
+
+### Caveats & Summary Explainer
+
+* **Formula vs. reality:** Aggregation sensitivity illustrates how cutoffs depend on math, not that a formula is inherently invalid.
+* **Coder count ($n_r$) $\ne$ coder quality:** Lower counts raise variance and small-sample risk without proving directional bias on their own.
+
+> **What this figure shows:** India's 2010–2025 V-Dem trajectory reflects both **aggregation-rule sensitivity** and **shrinking expert panels**. In **Panel A**, V-Dem's headline Electoral Democracy Index ($0.377$ in 2025, inside its 68% uncertainty band) lands between a more forgiving additive index ($0.631$, still above the $0.50$ cutoff) and a harsh multiplicative index ($0.123$). In **Panel B**, active coder counts (`*_nr`) fall steadily across the same period—from $18$–$21$ in 2010 down to $11$ for EMB Autonomy, $8$ for Media Censorship, and $5$ for both Transparent Laws and High Court Independence in 2025.
+
+---
+
+## WP1 Fig 2 — Selective Attrition Bias & Rating Polarization
+
+![WP1 Fig 2](../../images/wp1/wp1_fig5_attrition_bias_and_polarization.png)
+
+This figure pairs two diagnostics about the experts who rate India in V-Dem: **who left the panel over the last decade** (Panel A) and **how sharply the remaining experts disagree with one another** (Panel B).
+
+### Panel A: Selective Attrition Bias (Exiting vs. Remaining Coders)
+
+Think of Panel A as a **survivorship check** on a $0$–$4$ raw rating scale (higher = better/more democratic):
+
+* **Green bar:** Coders who *exited* after the `2013/14` baseline—and started out noticeably more optimistic.
+* **Slate-blue bar:** Coders who *remained* on the panel at the `2013/14` baseline.
+* **Rust-red bar:** Those same *remaining* coders at the `2024/25` latest reading.
+* **$\Delta_0$ label:** The starting gap between exiting and remaining coders at baseline (from **+0.86** on Election Free & Fair and **+0.75** on EMB Autonomy down to **+0.21** on Opposition Autonomy).
+
+### Panel B: Raw Expert Rating Polarization (2024–2025)
+
+Panel B shows **100% stacked bars** of how active India coders split across the $0$–$4$ codebook scale ($0$ = worst in dark red, $4$ = best in dark blue), with internal numbers showing exact coder counts:
+
+* **Wide dispersion on top items:** **Election Free & Fair** (`v2elfrfair`, $n = 14$) spans every rung ($2, 1, 2, 5, 4$); **EMB Autonomy** (`v2elembaut`, $n = 11$) hits all five rungs ($3, 4, 2, 1, 1$); **High Court Independence** (`v2juhcind`, $n = 5$) spans $0$–$3$ ($1, 1, 1, 2$).
+* **Tighter clustering at the bottom:** **CSO Repression** (`v2csreprss`, $n = 8$) and **Harassment of Journalists** (`v2meharjrn`, $n = 8$) sit in the lower-middle bands with zero coders at $3$ or $4$.
+
+### Caveats & Summary Explainer
+
+* **Raw counts, not final indices:** Unadjusted ordinal coder ratings and small $n$ counts ($5$–$14$) prior to IRT estimation.
+* **Attrition $\ne$ proof of bias alone:** A positive $\Delta_0$ shows differential exit, not *why* coders left (retirement, non-response, or topic shifts).
+
+> **What this figure shows:** India's V-Dem expert panel reflects both **selective attrition** and **wide coder disagreement** on core indicators. In **Panel A**, coders who exited after the `2013/14` baseline consistently started with higher $0$–$4$ scores than remaining coders (gaps from $+0.21$ on Opposition Autonomy to $+0.86$ on Election Free & Fair), while remaining coders also moved downward by `2024/25`. In **Panel B**, active `2024–2025` raters remain strongly polarized on indicators like Election Free & Fair and EMB Autonomy—spanning nearly the full $0$–$4$ scale—whereas CSO Repression and Harassment of Journalists cluster more tightly in the lower-middle bands.
+
+---
+
+## WP1 Fig 3 — Bridge vs. India-Only Coders
+
+![WP1 Fig 3](../../images/wp1/wp1_fig4_bridge_vs_india_only_coders.png)
+
+This figure compares two groups of V-Dem experts who rated India on five core indicators: **Cross-Country Bridge Coders (South Asia)** (blue-slate bars, experts who also score neighboring countries to anchor scales) versus **India-Only Coders (Uncalibrated)** (red-rust bars, experts focused only on India). The central takeaway is that **who is on the panel—and how long they have been rating—strongly shapes both the level of India's scores and how sharply they appear to fall**.
+
+### Panel A: Latest Score Level ($0$–$4$ Scale, 2024/2025)
+
+Panel A shows average raw expert scores (higher = more democratic/independent/transparent). On **4 of the 5 indicators**, bridge coders rate India substantially higher than India-only coders:
+
+* **High Court Independence ($2013 \to 2025$, $n=5$):** Bridge coders average **2.67** ($n=3$) vs. **0.50** ($n=2$) for India-only coders.
+* **Transparent Laws ($2013 \to 2025$, $n=5$):** Bridge coders average **3.00** ($n=2$) vs. **1.33** ($n=3$) for India-only coders.
+* **Media Censorship ($2013 \to 2025$, $n=8$):** Bridge coders average **2.33** ($n=3$) vs. **1.00** ($n=5$) for India-only coders.
+* **Election Free & Fair ($2014 \to 2024$, $n=14$):** Bridge coders average **3.14** ($n=7$) vs. **2.00** ($n=7$) for India-only coders.
+* **EMB Autonomy ($2013 \to 2025$, $n=11$):** The one reversal—bridge coders average **1.00** ($n=4$), lower than **1.57** ($n=7$) for India-only coders.
+
+### Panel B: 10–12 Year Trajectory (Mean Within-Coder Change, $2013/14 \to 2024/25$)
+
+Panel B tracks **average change among coders present across the window** (bars left of $0.0$ mean scores fell):
+
+* **High Court Independence:** Bridge coders show **+0.00** (no net change) vs. **-2.50** for India-only coders.
+* **Transparent Laws:** **-0.50** (bridge) vs. **-1.33** (India-only).
+* **Media Censorship:** **-0.67** (bridge) vs. **-2.40** (India-only).
+* **Election Free & Fair:** **-0.14** (bridge) vs. **-1.00** (India-only).
+* **EMB Autonomy:** The reverse again—bridge coders drop **-2.25**, a steeper fall than **-1.29** for India-only coders.
+
+### Caveats & Summary Explainer
+
+* **Very small $n$ counts:** Several bars rest on only 2 to 7 coders per subgroup, so one or two raters can swing averages dramatically.
+* **Raw vs. IRT-calibrated scores:** These are *raw* expert means before V-Dem's measurement model weights, anchors, or adjusts for coder reliability.
+
+> **What this figure shows:** Expert assessments of India in V-Dem split sharply depending on whether raters are regional South Asian bridge coders or India-only coders. In **Panel A** (2024/2025 raw $0$–$4$ means), bridge coders assign much higher scores than India-only coders on High Court Independence ($2.67$ vs. $0.50$), Transparent Laws ($3.00$ vs. $1.33$), Media Censorship ($2.33$ vs. $1.00$), and Election Free & Fair ($3.14$ vs. $2.00$), while rating EMB Autonomy lower ($1.00$ vs. $1.57$). In **Panel B** (10–12 year within-coder changes), India-only coders register steep drops on courts ($-2.50$), media ($-2.40$), and elections ($-1.00$), whereas bridge coders show $+0.00$ on courts and $-0.14$ on elections—but a steeper $-2.25$ drop on EMB autonomy. Small sample sizes ($n=2$ to $n=7$ per group) mean these gaps should be read as diagnostic evidence of coder-panel sensitivity rather than a definitive verdict on any single institution.
+
+---
+
+## WP1 Fig 4 — League-Table Ranks & 68% HPD Overlap
+
+![WP1 Fig 4](../../images/wp1/wp1_fig3_ranks_85_120_hpd_overlap.png)
+
+This chart makes a simple point about **false precision**: a single headline rank (like **#106**) looks exact, yet once you plot each country’s uncertainty range, India sits inside a wide statistical tie band.
+
+### How to Read the Chart
+
+* **Horizontal axis ($0.25$ to $0.65$):** V-Dem’s 2025 Electoral Democracy Index (`v2x_polyarchy`), where higher scores mean higher estimated electoral democracy.
+* **Vertical axis (top to bottom):** Countries ranked from **#85 (Fiji)** down to **#120 (Türkiye)**, with **#106 India** highlighted in a horizontal rose band.
+* **Dots and whiskers:** Each dot is the best-estimate score; each horizontal bar is the **68% HPD (Highest Posterior Density) interval**—roughly the plausible range around that estimate given model uncertainty.
+* **Shaded vertical column ($0.333$ to $0.422$):** India’s own 68% uncertainty band around its $0.377$ point estimate.
+* **Green dashed line ($0.50$):** V-Dem’s "Regimes of the World" (RoW) electoral-democracy cutoff.
+
+### What Stands Out & Caveats
+
+* **Wide overlap band:** The bracket on the right marks **25 countries (ranks #92–#119)** whose 68% intervals overlap India’s band—spanning a 28-rank neighborhood.
+* **Color-coded groups:**
+  * **Dark red (`#106 India`):** Point estimate $0.377$, interval $[0.333, 0.422]$.
+  * **Blue/slate:** Countries whose uncertainty ranges overlap India’s band (including peers like Sierra Leone, Mexico, Indonesia, Philippines, Ukraine, Iraq, and Pakistan).
+  * **Green (`#85–#87`):** Countries above the $0.50$ cutoff whose bars sit outside India’s interval.
+  * **Grey:** Countries outside India’s interval on either side (some electoral autocracies, plus tied/borderline rows like `#117` and `#120`).
+* **Overlap is not proof of equality:** Two uncertainty bars touching does not prove two countries have identical institutions—only that the model cannot cleanly separate them at a 68% confidence/credibility level.
+* **Tied rank numbers:** `#117` appears twice (Gabon, Pakistan) and `#120` appears three times (Central African Rep., Comoros, Türkiye), showing how rounded scores compress the bottom of the slice.
+
+> **What this figure shows:** Treating V-Dem’s #106 rank for India as an exact, decisive gap over dozens of neighbors overstates what the data can actually resolve. Each horizontal bar shows a country’s 2025 electoral-democracy estimate and its 68% uncertainty interval (HPD). India’s estimate ($0.377$, band $0.333$–$0.422$) overlaps with **25 countries across ranks #92–#119**, illustrating why league-table positions in the middle of the pack should be read as broad uncertainty neighborhoods rather than razor-sharp rankings.
+
+---
+
+## WP1 Fig 5 — Partial Residuals for Population & GDP
+
+![WP1 Fig 5](../../images/wp1/wp1_fig2_partial_residuals_pop_gdp.png)
+
+This figure tests whether a country’s **population size** is associated with lower V-Dem scores *after* accounting for how rich the country is (GDP per capita). In plain terms, it asks: **do bigger countries get penalized on V-Dem scores even when you compare them to countries at the same income level?**
+
+### How to Read Both Charts
+
+Each dot is a country. Both axes use **residuals**—meaning “what is left over after subtracting out GDP per capita”:
+
+* **Horizontal axis (left/right):** *Population surprise.* Dots further to the **right** have much larger populations than you would expect for their income level (e.g., India, China, USA, Indonesia, Brazil). Dots near $0$ are typical for their income (e.g., Denmark, Sweden, Switzerland).
+* **Vertical axis (up/down):** *V-Dem score surprise.* Dots **above $0$** score higher than expected for their income; dots **below $0$** score lower than expected.
+* **Red trendline:** The overall slope across countries. A downward tilt means larger-than-expected populations tend to line up with lower-than-expected V-Dem scores.
+
+### Panel A: Electoral Violence (`v2elpeace`) vs. Population ($n = 157$)
+
+* **What it measures:** Whether elections are relatively peaceful (higher = less electoral violence/intimidation).
+* **The pattern:** A clear downward slope (**slope $= -0.484$**, **partial $r = -0.388$**, **$p < 0.0001$**).
+* **Notable outliers:** Small-to-mid European countries (Denmark, Switzerland, Sweden) sit near the center/slightly positive; populous countries (India, USA, Brazil, Nigeria, Indonesia, Mexico) cluster on the right and mostly below the line—with **India** sitting far to the right and around $-1.1$ to $-1.2$ (and Mexico even lower on the vertical axis).
+
+### Panel B: Electoral Democracy (`v2x_polyarchy`) vs. Population ($n = 171$)
+
+* **What it measures:** V-Dem’s headline electoral democracy index.
+* **The pattern:** A much gentler, yet still statistically detectable, downward slope (**slope $= -0.070$**, **partial $r = -0.228$**, **$p = 0.0011$**).
+* **Notable outliers:** **China** is far to the right and well below the line ($\approx -0.48$), while **Brazil** is well *above* the line ($\approx +0.27$) despite a large population. **India** sits far right and slightly below zero (around $-0.08$).
+
+### Caveats & Summary Explainer
+
+* **Correlation is not proof of causation (or bias):** Even if the slope is statistically significant, a scatter plot alone cannot separate *measurement/scale effects* (e.g., more elections, larger media ecosystems, harder-to-monitor logistics) from *real-world governance differences*.
+* **High-leverage endpoints:** A handful of massive countries (especially India on the right in both panels, and China in Panel B) pull strongly on regression lines.
+
+> **What this figure shows:** Even after adjusting for income per capita, more populous countries tend to receive lower V-Dem scores—most noticeably on electoral violence (**Panel A**, partial $r = -0.388$, $p < 0.0001$) and, more modestly, on the headline electoral democracy index (**Panel B**, partial $r = -0.228$, $p = 0.0011$). Each point represents a country’s “leftover” score once GDP per capita is removed, so moving right signals a larger population than income alone would predict and moving down signals a lower V-Dem score than expected. India sits near the far right edge in both panels—markedly below expected electoral-peace levels in Panel A and slightly below the income-adjusted baseline in Panel B—while major exceptions like Brazil (above the line in Panel B) show that population size does not dictate every country’s outcome.
+
+---
+
+## WP1 Fig 6 — V-Dem Collapse vs. World Bank WGI & Coder-Count Deficits
+
+![WP1 Fig 6](../../images/wp1/wp1_fig1_india_vdem_vs_wgi_coder_deficits.png)
+
+This figure pairs two side-by-side charts to make a single core argument: **V-Dem’s steep downgrade of India does not match other major governance benchmarks (Panel A), and that downgrade happens inside a global system where a large share of countries are rated by very small expert panels (Panel B).**
+
+### Panel A: India’s V-Dem Drop vs. World Bank Governance Scores (2010–2024)
+
+Think of Panel A as a **divergence chart** comparing two different scorecards for India over the same 15-year window:
+
+* **Left axis ($0.30$ to $0.75$) — V-Dem scores:**
+  * **Electoral democracy (`v2x_polyarchy`, dashed orange squares):** Starts high ($\approx 0.67$ in 2010–2011), drops sharply after 2014, and levels off near $\approx 0.38$–$0.40$ in the early 2020s.
+  * **Rule of law (`v2x_rule`, solid red circles):** Tracks closely with the orange line—flat around $\approx 0.60$–$0.61$ through 2014, then slides down to $\approx 0.41$ by 2023–2024.
+* **Right axis ($-0.6$ to $+0.6$) — World Bank Worldwide Governance Indicators (WGI):**
+  * **Government Effectiveness (`e_wbgi_gee`, green diamonds):** Moves in the *opposite* direction—climbing from roughly $-0.1$ in 2010 to around $+0.4$–$0.5$ after 2015, dipping slightly around 2021, and staying elevated ($\approx 0.4$) through 2024.
+  * **Rule of Law (`e_wbgi_rle`, dark blue triangles):** Dips modestly ($+0.063$ in 2010 down to $-0.184$ in 2021) before recovering to $-0.039$ in 2024—a much shallower, partial reversal than V-Dem’s drop.
+  * **Corruption Control (`e_wbgi_cce`, dotted teal downward triangles):** Actually *improves* from roughly $-0.50$ (`-0.491` in 2011; `-0.503` in 2012) to `-0.295` in 2024.
+
+**Plain-language takeaway:** If India’s state capacity and basic administrative order had collapsed the way V-Dem’s steep lines suggest, you would expect World Bank effectiveness and corruption-control indicators to fall alongside it. Instead, the two measurement systems split sharply after 2014.
+
+> **Reading caveat:** Panel A uses a **dual y-axis**—two different scales stacked on one plot—which makes visual slopes easy to over-interpret unless you check the numbers on each side.
+
+### Panel B: Global 2025 Coder-Count Deficits
+
+Panel B zooms out from India to ask a **sample-size / staffing question** across V-Dem’s 2025 indicators:
+
+* Each horizontal bar shows the **percentage of coded countries in 2025** that fall short of V-Dem’s typical coder-count expectations:
+  * **Amber/yellow + dark red total ($n_r < 5$):** Below the “5-coder assumption” often treated as a comfortable baseline in casual readings.
+  * **Dark red segment ($n_r \le 3$):** Countries crossing a stricter “do not use” / very-thin-panel threshold (the parenthetical numbers in the labels).
+* **Highest-deficit items shown:**
+  * **High Court Independence ($n = 179$):** **48.0%** below 5 coders (**11.2%** at 3 or fewer).
+  * **Electoral Violence ($n = 47^*$) & Vote Buying ($n = 47^*$):** Roughly **40.4%–42.6%** below 5 coders, with **21.3%–23.4%** at 3 or fewer (the asterisk/dagger notes indicate smaller election-subset denominators or special indicator caveats).
+  * **Media Censorship ($n = 179$) & Barriers to Parties ($n = 179$):** Lower than court independence, yet still **36.9%** and **29.6%** below 5 coders.
+
+**Plain-language takeaway:** A headline democracy rank can look like a precise, objective measurement, yet on many core inputs—especially judicial independence and election-specific items—a third to nearly half of countries sit below a 5-coder cushion.
+
+### Summary Explainer
+
+> **What this figure shows:** V-Dem’s sharp downward curve for India after 2014 stands out against more resilient—or rising—World Bank governance scores, while global 2025 data reveals widespread thin-panel staffing across core indicators.
+>
+> On the left (**Panel A**), India’s V-Dem electoral democracy and rule-of-law scores fall steeply between 2014 and the early 2020s. Over the same period, the World Bank’s Government Effectiveness score rises substantially, Corruption Control edges upward from its early-2010s trough, and World Bank Rule of Law dips much less dramatically before rebounding.
+>
+> On the right (**Panel B**), horizontal bars show why caution is warranted when treating V-Dem sub-scores as uniformly well-sampled. In 2025, nearly half of coded countries (**48.0%**) fall below a 5-coder threshold on High Court Independence, and roughly three to four in ten fall short across several electoral and institutional measures—including a dark-red subset of countries at three coders or fewer. Together, the two panels argue that divergence from external benchmarks should be read alongside panel-size constraints and scale differences (not as automatic proof of total institutional collapse).
+
+---
+
+## WP2 Fig 1 — Country-Year Retroactive Drift (2000–2025)
+
+![WP2 Fig 1](../../images/wp2/wp2_fig1_india_country_year_drift.png)
+
+This chart shows **retroactive revision drift**—how much V-Dem’s latest release (`v16`) changed India’s past electoral democracy scores (`v2x_polyarchy`) compared to earlier releases.
+
+### How to Read & What Stands Out
+
+* **Axes & series:** Horizontal axis is historical year ($2000$–$2025$); vertical axis is `v16` minus an earlier release (below $0.00$ = downward revision; above $0.00$ = upward revision). Solid crimson is `v16 − earliest`; dashed navy is `v16 − v10`.
+* **Mostly downward revisions:** Almost all points sit below zero, with `v16 − earliest` reaching a trough near $-0.12$ around **2016** before rebounding toward $0.00$ in **2023–2024**.
+* **Vintage sensitivity:** In `2000–2004`, `v16 − v10` is more negative than `v16 − earliest`, and around `2010–2011` it rises near or slightly above $0.00$.
+
+### Caveats & Summary Explainer
+
+* **IRT re-estimation:** New coders, anchors, or priors can revise historical years without proving bad faith.
+* **Changing baselines:** `v16 − earliest` mixes different starting vintages across years.
+
+> **What this figure shows:** Historical scores for India in V-Dem are not frozen in time; later releases frequently revise past years downward. Comparing `v16` against the earliest available release (`v16 − earliest`, crimson) shows persistent negative deltas across `2000–2024`, reaching their deepest trough around `2016` (`-0.1244`) before narrowing toward `2023–2024`. Comparing against a single fixed vintage (`v16 − v10`, navy) shows similar mid-to-late-2010s downward pressure while highlighting how sensitive revision deltas are to the chosen reference release.
+
+---
+
+## WP2 Fig 2 — Mean Sub-Component Delta Across Transition Checks
+
+![WP2 Fig 2](../../images/wp2/wp2_fig2_india_component_decomp.png)
+
+This bar chart breaks down **which parts of V-Dem’s electoral-democracy score shifted** across the audited release transitions, with negative bars extending left from $0.00$.
+
+### What Stands Out & Caveats
+
+* **Zero movement on hard institutional facts:** Suffrage (`v2x_suffr`) and elected executive office (`v2x_elecoff`) have no visible bars.
+* **Largest drops in expert-judged pillars:** Freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.043$) and clean/free-and-fair elections (`v2xel_frefair`, $\approx -0.042$) lead the downward shift, pulling `v2x_polyarchy` ($\approx -0.032$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
+* **Caveats:** Averages can hide opposing year-specific swings, and no error bars are shown.
+
+> **What this figure shows:** When V-Dem’s historical scores for India move across releases, the revisions are concentrated in subjective expert-coded dimensions rather than formal institutional rules. Factual anchors like suffrage (`v2x_suffr`) and elected office (`v2x_elecoff`) show essentially zero average change across the transition checks, while freedom of expression/information (`v2x_freexp_altinf`, $\approx -0.043$) and free-and-fair elections (`v2xel_frefair`, $\approx -0.042$) experience the largest average downward shifts—pulling the headline `v2x_polyarchy` index down ($\approx -0.032$) alongside a smaller average shift in freedom of association (`v2x_frassoc_thick`, $\approx -0.007$).
+
+---
+
+## WP2 Fig 3 — Inter-Coder Dispersion Over Time
+
+![WP2 Fig 3](../../images/wp2/wp2_fig3_india_coder_spread.png)
+
+This line chart tracks **coder disagreement over time** (`Inter-Coder Std. Dev.`, raw `0–4` scale) for India across four focus indicators in the deduplicated `v16` coder archive (`1900–2025`): `v2csprtcpt` (civil society participation), `v2juhcind` (High Court independence), `v2mecenefm` (media censorship effort), and `v2psoppaut` (party/opposition autonomy).
+
+### What Stands Out & Caveats
+
+* **20th-century plateaus & Emergency-era spike:** Multi-decade steps give way to a sharp shared spike during `1975–1977` (peaking near $1.73–1.77$ for `v2psoppaut` and `v2mecenefm`).
+* **Modern divergence:** After 2005, series diverge sharply, with `v2juhcind` climbing to $\approx 1.30$ and `v2mecenefm` reaching $\approx 1.20–1.40$ by `2024–2025`.
+* **Caveats:** Disagreement $\ne$ error on its own, and small panels can produce narrow spikes.
+
+> **What this figure shows:** Inter-coder disagreement on India's V-Dem focus indicators has shifted dramatically across eras rather than staying constant. Across the deduplicated `v16` coder archive (`1900–2025`), the four series move in multi-decade plateaus, hit a sharp shared Emergency-era spike in `1975–1977` (peaking at `1.73–1.77` for opposition autonomy and media censorship), and diverge sharply after 2014—with High Court independence climbing near `1.30` and media censorship reaching `1.20–1.40` by `2024–2025`.
+
+---
+
+<!-- WP3_FIGURE_EXPLAINERS_START -->
+## WP3 Fig 1 — Global Retroactive Downward Drift (`v5–v16`, 179 Polities)
+
+![WP3 Fig 1](../../images/wp3/wp3_fig1_global_retroactive_drift.png)
+
+This figure scales White Paper II's longitudinal drift test from India to **all 179 contemporary polities** across 16 official V-Dem Country-Year vintages (`v5`–`v16`). It asks: **did V-Dem revise only India downward across software releases, or did the entire planet shift—and was that shift symmetric across regions?**
+
+### Panel A: Regional Asymmetry in Retroactive Drift (179 Polities)
+
+* **Dark navy bars (`v16 − earliest`, 2000–2024):** Average revision delta between each calendar year's earliest archive release and `v16`, with the share of countries revised net downward in parentheses.
+* **Crimson bars (`v16 − v10` fixed control, 2000–2019):** Removes vintage confounding by holding the baseline strictly at `v10`.
+* **The East–West asymmetry:** **Western Europe & North America** behaves symmetrically under the fixed `v10` control—**50.0%** negative, mean `−0.001` on EDI (and `+0.002` positive on LDI; Switzerland and Denmark recorded `0/20` negative years). By contrast, **Sub-Saharan Africa (88%)**, **MENA (86%)**, and **Eastern Europe & Central Asia (80%)** moved heavily downward.
+
+### Panel B: Fixed-Year Revision Trajectories (Global vs. India)
+
+* **Global averages stay below zero across every calendar year:** Treating nations independently, **153 of 179 countries (85.5%, country-level sign test p = 4.32 × 10⁻²³; fixed `v10`: 136/179, p = 1.91 × 10⁻¹²)** moved net downward, alongside **3,349 of 4,457 country-years (75.1%)** revised downward against earliest release ($p = 8.24 \times 10^{-247}$) and **68.3%** against fixed `v10` ($p = 2.39 \times 10^{-105}$).
+* **India tracks below the global average:** India's `v16 − earliest` curve (crimson triangles) sits negative in **25 of 25 years**, reaching its deepest trough (`−0.1244`) on fixed calendar year `2016` versus `v7.0`.
+
+### Caveats & Summary Explainer
+
+* **Bayesian re-estimation vs. symmetry:** Updating latent-variable models with new bridge coders or priors (`U(-6,6) → N(0,6)`) naturally produces revisions, yet unbiased updating should center near zero globally—not stay symmetric in Western democracies while drifting systematically downward across the Global South and 14 of Earth's 15 most populous states (`93.3%`).
+
+> **What this figure shows:** Retroactive downward drift in V-Dem (`v5`–`v16`) is a **global yet regionally asymmetric** phenomenon. While Western Europe and North America updated symmetrically around zero against fixed `v10`, non-Western regions and mega-populous states shifted predominantly downward—confirming that historical baselines depend materially on which dataset release a researcher downloads.
+
+---
+
+## WP3 Fig 2 — Retroactive Regime Rewriting (`RoW`, `v8–v16`) & Erased Autocracy Majority
+
+![WP3 Fig 2](../../images/wp3/wp3_fig2_row_rewrites_and_india.png)
+
+This chart illustrates what happens when small, silent retroactive score revisions cross V-Dem's crisp **Regimes of the World (`RoW`)** cutoffs: historical democracy/autocracy labels rewrite themselves across editions.
+
+### Panel A: India's Retroactively Rewritten Regime History (`v8–v16`)
+
+* **Rows = fixed calendar years (`2014–2025`); columns = V-Dem dataset releases (`v8` to `v16`).**
+* **Reading across any fixed row shows history moving:** Calendar years `2017` and `2018` were contemporaneously rated solid green **`ED`** (Electoral Democracy) in `v8` and `v9`, then slid into light green **`ED−`**, and finally flipped to amber **`EA+`** (Electoral Autocracy) starting in `v13`. Calendar year `2019` shifted from **`ED−`** (`v10`) → **`EA+`** (`v11–v12`) → solid crimson **`EA`** (`v13–v16`).
+
+### Panel B: The Erased Autocracy Majority (`Autocracies − Democracies`)
+
+* **Values above `0` (pink zone):** Autocracies outnumber democracies globally. **Values below `0` (teal zone):** Democracies outnumber autocracies.
+* **The self-erasing headline:** The solid crimson line shows **contemporaneous** release counts—spiking to **`+5` (`92` Aut vs. `87` Dem)** in `2019` (DR 2020's headline *"first time since 2001"*) and **`+1` (`90` vs. `89`)** in `2021`. The dashed amber (`v15`) and dotted navy (`v16`) lines show how V-Dem retroactively rewrote both years back below zero (`−7` and `−5`), allowing DR 2025 to re-announce `2024` (`91` vs. `88`) as *"the first time in over 20 years."*
+
+### Caveats & Summary Explainer
+
+* **Crisp boundary fragility:** Many retroactive flips happen near borderline `ED− / EA+` thresholds where small posterior shifts cross a binary cutoff without reflecting new historical facts.
+
+> **What this figure shows:** Across `v8`–`v16` (`2000–2023`), **354 country-years (`8.27%`)** flipped `RoW` tier across **82 countries (`45.8%`)**, including **187 binary Democracy ↔ Autocracy flips** across **49 countries (`27.4%`)**. Without vintage freezes or errata logs, landmark global milestones and single-country breakdown dates shift retroactively across editions.
+
+---
+
+## WP3 Fig 3 — Replicating the Four Co-PIs' Dissent on V-Dem `v16`
+
+![WP3 Fig 3](../../images/wp3/wp3_fig3_copi_sensitivity_dashboard.png)
+
+Between 2024 and 2026, **four of V-Dem's five Principal Investigators** (Coppedge, Gerring, Knutsen, & Teorell) published dissenting commentaries in the back of the Democracy Reports. This figure replicates two of their core statistical arguments directly on `v16`.
+
+### Panel A: "The India Effect" on Global Democratic Population Share
+
+* **Solid crimson line (All 179 polities):** Plunges sharply in `2017` when `v16` reclassifies India (~18% of humanity) into Electoral Autocracy—driving a **`−25.74` percentage-point** drop from `52.2%` (`2012`) to `26.4%` (`2025`).
+* **Dashed navy line (Excluding India):** Moves much more gently from `41.7%` to `32.2%` (**`−9.51` pp**)—proving India alone accounts for **`63.1%`** of the headline population-weighted decline.
+
+### Panel B: `68% HPD` (~1 SD) vs. `95% CI` (`1.96 SD`) Significance Counts
+
+* **Crimson bars (V-Dem Report standard, 68% HPD):** Flags `52` LDI declines and `51` EDI declines over `2015→2025`, plus `3` LDI declines in `2024→2025`.
+* **Teal bars (Exact two-sided 95% difference test):** Cuts 10-year LDI declines by **`32.7%`** (`52 → 35`, leaving `133/179` or `74.3%` unchanged), EDI by **`35.3%`** (`51 → 33`), Clean Elections (`23 → 16`), and 1-year LDI (`3 → 2`).
+* **Navy bars (Conservative non-overlapping 95% CIs):** Cuts 10-year LDI declines by **`53.8%`** (`52 → 24`, leaving **`148/179` or `82.7%`** unchanged), cuts 10-year EDI declines by **`56.9%`** (`51 → 22`), and eliminates **`100%`** of 1-year LDI declines (`0/179` in `2024→2025`).
+
+### Caveats & Summary Explainer
+
+* **Neither view is "illegal"—both must be shown:** Population weighting answers *"how many people live in democracies?"* while equal weighting answers *"how is the average country trending?"* Showing only a population-weighted 68% headline without the ex-India sensitivity check and 95% bounds magnifies volatility.
+
+> **What this figure shows:** Two analytical choices—population weighting dominated by India (`63.1%` of the drop) and using a loose `68%` (~1 SD) significance bar instead of the standard `95%` threshold—drive the majority of the headline global collapse reported in V-Dem's annual briefs.
+
+---
+
+## WP3 Fig 4 — Global Effective Sample Collapse (`Kish N_eff`) & Cross-Regional Bridge Silos (`v16`)
+
+![WP3 Fig 4](../../images/wp3/wp3_fig4_global_coder_neff_and_bridges.png)
+
+White Paper I demonstrated that India's 5 High Court coders collapse to `2.83` effective judges under IRT weighting and that India sits inside a regional South Asian bridge silo. Streaming all **824,711 global rows** of `Coder-Level-Dataset-v16.csv` tests whether both defects are worldwide.
+
+### Panel A: Nominal `nr` vs. Effective `Kish N_eff` Across All 179 Countries
+
+* **Grey bars (`Nominal nr < 5`):** Countries visibly below V-Dem's 5-coder assumption (e.g., `48.0%` on High Court Independence).
+* **Amber + Crimson bars (`Kish N_eff < 5` and `≤ 3`):** Once unequal IRT `*_beta` weights are accounted for, **`92.2%`** of all countries fall below `5` effective coders on High Courts (**`30.2%`** breach V-Dem's `≤ 3` "do not use" floor, including Sweden `2.85` and Australia `2.86`), **`86.6%`** on Media Censorship (`17` silent breaches passing nominal `nr ≥ 5` yet collapsing `≤ 3`), and **`83.8%`** on unconverged Transparent Laws. *(Under IRT Fisher-information `β²` weights, High Court Kish N_eff < 5 reaches **`99.4%`** (`178/179`; `64.8% ≤ 3`; India `2.10`).)*
+
+### Panel B: Cross-Regional Active Bridge Coders Across 18 G20 & Populous Polities
+
+* **Horizontal bars:** Share of active `2024–2025` country experts who also code at least one country *outside* their home world region.
+* **Stark calibration divide:** **58 of 179 polities globally (`32.4%`)** have zero cross-regional active bridges—including **India (`0/21`), Vietnam (`0/10`), Canada (`0/7`, zero bridges of any kind), Philippines (`0/8`), and South Korea (`0/14`)**—versus **USA (`52.2%`, `12/23`), France (`36.4%`), Italy (`30.8%`), China (`25.0%`), and Germany (`18.8%`)**.
+
+### Caveats & Summary Explainer
+
+* **Indirect calibration chains:** A `0%` cross-regional bridge rate does not mean a country is completely disconnected from the global IRT network—it means cross-regional comparisons rely entirely on multi-hop indirect chains through neighboring countries rather than direct comparative anchors.
+
+> **What this figure shows:** Nominal coder counts (`*_nr`) hide a worldwide effective-sample collapse affecting 8 to 9 in 10 countries on core judicial and media indicators, while one-third of all ranked polities lack a single active cross-regional bridge coder.
+
+---
+
+## WP3 Fig 5 — Cross-National Coder Polarization (`v16`) & The 6-Year Upstream CSV SD Bug (`v9–v14`)
+
+![WP3 Fig 5](../../images/wp3/wp3_fig5_conf_polarization_and_sd_bug.png)
+
+This dual-panel chart pairs a ten-country benchmark of expert disagreement against an upstream mathematical bug embedded inside V-Dem's official archived CSVs for six consecutive years.
+
+### Panel A: Confidence–Polarization Paradox Across 10 Benchmark Polities (`v16`)
+
+* **Horizontal axis (`*_conf`, 0–1):** Mean self-reported expert confidence clusters tightly between `0.81` and `0.90` for all ten nations.
+* **Vertical axis (`2025` inter-coder SD across 4 core raw indicators):** **India (`1.11`)**, **USA (`0.96`)**, and **Mexico (`0.91`)** sit at the top—meaning India's panel disagreement is **`10.86×` Sweden's (`0.10`)** and **`4.88×` Germany's (`0.23`)** despite virtually identical `~0.89–0.90` self-reported certainty.
+
+### Panel B: Six-Year Corrupted `v2xdl_delib_sd` in Official CSVs (`v9–v16`)
+
+* **Horizontal dashed line (`0.50`):** **Popoviciu's mathematical upper bound**—no variable bounded on `[0, 1]` can ever have a standard deviation above `0.500`.
+* **Crimson bars (`v9`–`v14`, DR 2019–2024):** Official archived CSVs shipped `v2xdl_delib_sd` with a global median of **`0.632–0.633`** (`0.596–0.666` across **`179/179` countries**, `113,523 / 113,523` all-year cells = `100%`, incl. `1,074` terminal-year cells) while LDI SD (navy line) stayed normal at `~0.044`.
+* **Teal bars (`v15`–`v16`):** Silently fixed to `0.103–0.104` (`0/179 > 0.50`) with zero published errata.
+
+### Caveats & Summary Explainer
+
+* **Disagreement vs. quality-control failure:** Panel A reflects polarized expert judgments across contested polities (requiring dispersion disclosure alongside point estimates), whereas Panel B is a strictly objective mathematical violation proving the absence of automated pre-release bounds validation in V-Dem's CSV pipeline.
+
+> **What this figure shows:** Self-reported expert confidence does not separate tight Nordic consensus from 11× higher polarization in India, the USA, and Mexico—while an undetected upstream CSV bug shipped mathematically impossible standard deviations (`> 0.50` on `[0, 1]`) for 100% of countries across six consecutive releases.
+
+---
+
+## WP3 Fig 6 — Rhetorical Escalation, Institutional Distancing & Ten-Year Defect Matrix (`DR 2017–2026`)
+
+![WP3 Fig 6](../../images/wp3/wp3_fig6_rhetoric_and_defect_timeline.png)
+
+This figure summarizes the automated forensic text audit of all **10 V-Dem Annual Democracy Reports** (`2017–2026`; `620` pages, `295,396` words).
+
+### Panel A: Rhetorical Escalation & Four-Stage Disclaimer Distancing
+
+* **Solid crimson line (Alarmist lexicon per 10,000 words):** Climbs **`5.89×`** from `21.3` (`2017`) and `29.5` (`2018`) to **`125.6` (`2025`)** and **`114.2` (`2026`)**.
+* **Dashed navy line (Statistical uncertainty lexicon per 10,000 words):** Stays flat near `9.4–13.1`, pushing the **Alarm-to-Uncertainty Ratio** from `2.25×` (`2017–2018`) to `10.04×` (`2025–2026`).
+* **Dash-dot amber line (Header-stripped evaluative only, ex-`autocratiz*`/`backslid*`):** Isolates evaluative crisis terms after stripping headers/running titles and shows a **`3.09×`** surge.
+* **Shaded background bands:** Mark the four-stage escalation of front-cover disclaimers—from `Stage 0` (none in `2017`) to `Stage 2` (`2025–2026`), which distances the Democracy Report from **the V-Dem Institute itself**.
+
+### Panel B: Ten-Year Forensic Audit Matrix (`DR 2017–2026`)
+
+* **Crimson `×` cells:** Verified recurring defects by edition—including the 6-year corrupted DCI SD (`2019–2024`), 8-year `69 vs. 71` LDI diagram mismatch (`2018–2025`), 3 Indian statutory errors (`2018`, `2021`, `2024`), activist Substack/tracker citations, and DR 2026's deletion of the Methodology section alongside its `0.005%` 100× decimal error and Table 5 copy-paste bug.
+* **Navy `D` cells (`2024–2026`):** Formal back-page dissenting commentaries by four of V-Dem's five Principal Investigators.
+
+### Caveats & Summary Explainer
+
+* **Lexicon counting vs. editorial judgment:** Keyword density is a transparent, reproducible proxy rather than a substitute for close reading; its significance lies in converging with the Co-PIs' own verbatim criticism of *"inflated language"* (DR 2026, p. 42) and verifiable arithmetic/table defects.
+
+> **What this figure shows:** Over ten annual editions, V-Dem's flagship Democracy Reports grew nearly six times more alarmist in vocabulary while uncertainty disclosure stayed flat, editorial QA errors persisted across years, the Methodology section was dropped in 2026, and four of five Principal Investigators broke publicly with the reports' framing.
+<!-- WP3_FIGURE_EXPLAINERS_END -->

@@ -2,7 +2,7 @@
 
 This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.3.4`).
 
-> **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
+> **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/notes/SOURCE_DOCUMENTS.md`](./docs/notes/SOURCE_DOCUMENTS.md).
 
 ---
 
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 ## Step 1 — Assemble the Local Source Archive (`vdem-archive/`)
 
-Raw V-Dem datasets and PDFs are gitignored under `vdem-archive/`. Download the official V-Dem datasets ([V-Dem Dataset Archive](https://www.v-dem.net/data/the-v-dem-dataset/), DOI `10.23696/vdemds26`) and PDFs listed in [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md), then organize them in this exact local layout:
+Raw V-Dem datasets and PDFs are gitignored under `vdem-archive/`. Download the official V-Dem datasets ([V-Dem Dataset Archive](https://www.v-dem.net/data/the-v-dem-dataset/), DOI `10.23696/vdemds26`) and PDFs listed in [`docs/notes/SOURCE_DOCUMENTS.md`](./docs/notes/SOURCE_DOCUMENTS.md), then organize them in this exact local layout:
 
 ```text
 vdem-archive/
@@ -67,7 +67,7 @@ Confirm your local PDFs match the exact editions audited in the trilogy:
 python3 - <<'EOF'
 import csv, hashlib
 from pathlib import Path
-with open("docs/source_documents_manifest.csv", encoding="utf-8") as f:
+with open("docs/notes/source_documents_manifest.csv", encoding="utf-8") as f:
     for r in csv.DictReader(f):
         p = Path(r["relative_archive_path"])
         if not p.exists():
@@ -90,11 +90,11 @@ ln -sf vdem-archive/extracted/V-Dem-CY-FullOthers-v16_csv/V-Dem-CY-Full+Others-v
 ln -sf vdem-archive/extracted/V-Dem-Coder-Level-v16_csv/Coder-Level-Dataset-v16.csv ./Coder-Level-Dataset-v16.csv
 
 # Run all 5 White Paper I audit scripts sequentially
-python3 scripts/audit_vdem_v16.py
-python3 scripts/audit_vdem_v16_deep.py
-python3 scripts/audit_vdem_coder_level.py
-python3 scripts/audit_vdem_coder_cohorts_confidence.py
-python3 scripts/audit_vdem_beta_weights.py
+python3 scripts/wp1_v16_india/audit_vdem_v16.py
+python3 scripts/wp1_v16_india/audit_vdem_v16_deep.py
+python3 scripts/wp1_v16_india/audit_vdem_coder_level.py
+python3 scripts/wp1_v16_india/audit_vdem_coder_cohorts_confidence.py
+python3 scripts/wp1_v16_india/audit_vdem_beta_weights.py
 ```
 
 ### Expected White Paper I Checkpoints
@@ -113,19 +113,19 @@ python3 scripts/audit_vdem_beta_weights.py
 
 ```bash
 # Layer A & C: 36-CSV archive inventory, retroactive drift, anchor matrix & sub-component decomposition
-python3 scripts/audit_vdem_cross_version_india.py \
+python3 scripts/wp2_longitudinal/audit_vdem_cross_version_india.py \
   --archive-dir ./vdem-archive/extracted \
   --v16-csv ./vdem-archive/extracted/V-Dem-CY-FullOthers-v16_csv/V-Dem-CY-Full+Others-v16.csv \
-  --out-dir ./docs/cross_version_outputs
+  --out-dir ./outputs/wp2_longitudinal
 
 # Layer B: Chunked v9–v16 India coder-level panel, *_conf & spread (1789–2025)
-python3 scripts/audit_vdem_coder_level_v9_v16.py \
+python3 scripts/wp2_longitudinal/audit_vdem_coder_level_v9_v16.py \
   --extracted-dir ./vdem-archive/extracted \
   --out-dir ./outputs
 
 # Independent recursive manifest, HPD scoping & v11/v11.1 SHA-256 deduplication check
-python3 scripts/vdem_v5_v16_audit.py --archive-dir ./vdem-archive/extracted --out-dir ./outputs
-python3 scripts/reconcile_audit_nuances.py --outputs-dir ./outputs --readme ./README.md
+python3 scripts/wp2_longitudinal/vdem_v5_v16_audit.py --archive-dir ./vdem-archive/extracted --out-dir ./outputs
+python3 scripts/wp2_longitudinal/reconcile_audit_nuances.py --outputs-dir ./outputs --readme ./README.md
 ```
 
 ### Expected White Paper II Checkpoints
@@ -139,27 +139,27 @@ python3 scripts/reconcile_audit_nuances.py --outputs-dir ./outputs --readme ./RE
 
 ## Step 4 — Replicate White Paper III (179-Country Global & 10-Year Democracy Reports Audit)
 
-All White Paper III scripts resolve paths relative to the repository root and write outputs under `outputs/wp3/`.
+All White Paper III scripts resolve paths relative to the repository root and write outputs under `outputs/wp3_global_reports/`.
 
 ```bash
 # 4A. Global Country-Year Audits (all 179 polities, v5–v16)
-python3 scripts/wp3_global_retroactive_drift.py
-python3 scripts/wp3_row_vintage_flips.py
-python3 scripts/wp3_copi_sensitivity_matrix.py
+python3 scripts/wp3_global_reports/wp3_global_retroactive_drift.py
+python3 scripts/wp3_global_reports/wp3_row_vintage_flips.py
+python3 scripts/wp3_global_reports/wp3_copi_sensitivity_matrix.py
 
 # 4B. Global Coder-Level Forensics (v16 all 824,711 rows + v9–v16 10-polity panel, ~2–4 min)
-python3 scripts/wp3_global_coder_forensics.py
-python3 scripts/wp3_global_coder_forensics_part3.py
+python3 scripts/wp3_global_reports/wp3_global_coder_forensics.py
+python3 scripts/wp3_global_reports/wp3_global_coder_forensics_part3.py
 
 # 4C. Ten-Year Democracy Report PDF-vs.-CSV Forensics & Upstream CSV Popoviciu SD Audit
 #     (automatically reads vdem-archive/democracy-reports/ by default; override with --pdf-dir)
-python3 scripts/wp3_pdf_report_forensics.py
-python3 scripts/wp3_audit_dci_sd_bug_csv.py
+python3 scripts/wp3_global_reports/wp3_pdf_report_forensics.py
+python3 scripts/wp3_global_reports/wp3_audit_dci_sd_bug_csv.py
 ```
 
 ### Expected White Paper III Checkpoints
 
-| Script | Primary Outputs (`outputs/wp3/`) | Verified Checksum |
+| Script | Primary Outputs (`outputs/wp3_global_reports/`) | Verified Checksum |
 | :--- | :--- | :--- |
 | `wp3_global_retroactive_drift.py` | `global_retroactive_drift_by_country.csv`, `*_by_region.csv`, `*_by_year.csv`, `global_hpd_step_breaches_v10_v16.csv` | `3,349/4,457` CYs negative (`75.14%`, $p = 8.24 \times 10^{-247}$); fixed `v16 − v10`: `2,432/3,562` (`68.28%`, $p = 2.39 \times 10^{-105}$); West `50.0%` (`-0.00065`) vs. Africa `88.2%`, MENA `85.7%`, Top-15 pop `93.3%`; global HPD breaches `58/2,148` (`2.70%`). |
 | `wp3_row_vintage_flips.py` | `global_row_flip_events.csv`, `global_row_majority_history.csv`, `india_row_vintage_matrix.csv` | `354/4,278` CYs (`8.27%`) flipped tier across `82/179` nations (`45.8%`); `187` binary flips across `49` nations (`27.4%`; `117` down / `70` up); 2019 `92–87` autocracy majority erased to `86–93` in `v15/v16`; India first post-2013 EA year: `None` (`v8–v10`) → `2019` (`v11–v12`) → `2017` (`v13–v16`). |
@@ -174,7 +174,7 @@ python3 scripts/wp3_audit_dci_sd_bug_csv.py
 ### Optional Cross-Study Synthesis (Tests 1–3, `v1.3.4`)
 
 ```bash
-python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta_cross_audit
+python3 scripts/cross_study/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/cross_study
 ```
 
 ---
@@ -183,15 +183,15 @@ python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta
 
 ```bash
 # White Paper I reproducible figures & Cards #11–#14
-python3 scripts/wp1_make_figures.py
-python3 scripts/wp1_make_flaw_cards_11_14.py
+python3 scripts/wp1_v16_india/wp1_make_figures.py
+python3 scripts/wp1_v16_india/wp1_make_flaw_cards_11_14.py
 
 # White Paper II figures (300 DPI)
-python3 scripts/make_audit_figures.py --repo-dir .
+python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .
 
 # White Paper III figures (6 charts, 300 DPI) & Appendix A infographic plates (8 cards)
-python3 scripts/wp3_make_figures.py
-python3 scripts/wp3_make_appendix_cards.py
+python3 scripts/wp3_global_reports/wp3_make_figures.py
+python3 scripts/wp3_global_reports/wp3_make_appendix_cards.py
 ```
 
 ---

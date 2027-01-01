@@ -3,9 +3,9 @@ __pycache__/
 *.py[cod]
 *.csv
 !outputs/*.csv
-!outputs/wp3/*.csv
-!outputs/meta_cross_audit/*.csv
-!docs/cross_version_outputs/*.csv
+!outputs/wp3_global_reports/*.csv
+!outputs/cross_study/*.csv
+!outputs/wp2_longitudinal/*.csv
 *.zip
 .DS_Store
 # Local V-Dem archives and model audit data (keep checksum manifest tracked)
@@ -15,14 +15,14 @@ vdem-v16-cross-model-audit-Qwen4-35B-A3B-MLX/
 vdem-archive/extracted/
 docs/model-comparison.md
 docs/qwen4-run-log.md
-releases/
+/releases/
 grok-scripts/
 archive/
 *.pyc
 ._*
-outputs/wp3/*.txt
+outputs/wp3_global_reports/*.txt
 local_build/
 
-!docs/source_documents_manifest.csv
+!docs/notes/source_documents_manifest.csv
 .venv_dr_audit/
-outputs/dr_audit/dr_corpus_pages.jsonl
+outputs/dr_forensics/dr_corpus_pages.jsonl

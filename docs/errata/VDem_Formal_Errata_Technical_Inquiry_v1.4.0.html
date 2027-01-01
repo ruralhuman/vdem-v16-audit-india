@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Formal Technical Errata &amp; Pre-DR 2027 Quality-Control Inquiry (V-Dem DR 2017–2026)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 11mm 13mm;
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8.3pt;
+    line-height: 1.32;
+    color: #1a202c;
+    margin: 0;
+  }
+  .kicker {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9e1b32;
+    margin-bottom: 2pt;
+  }
+  h1 {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 13.5pt;
+    line-height: 1.18;
+    color: #1b365d;
+    margin: 0 0 5pt 0;
+    border-bottom: 1.6pt solid #1b365d;
+    padding-bottom: 4pt;
+  }
+  .memo-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 6pt 0;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 7.4pt;
+    line-height: 1.28;
+  }
+  .memo-grid td {
+    padding: 2pt 4pt;
+    border-bottom: 0.4pt solid #cbd5e1;
+    vertical-align: top;
+  }
+  .memo-grid td.lbl {
+    width: 13%;
+    font-weight: 700;
+    color: #1b365d;
+    background: #f1f5f9;
+  }
+  p { margin: 0 0 5pt 0; text-align: justify; }
+  h2 {
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 9.2pt;
+    color: #1b365d;
+    border-bottom: 0.9pt solid #1b365d;
+    padding-bottom: 1.5pt;
+    margin: 6pt 0 4pt 0;
+  }
+  table.errata {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 3pt 0 6pt 0;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 6.9pt;
+    line-height: 1.24;
+  }
+  table.errata th {
+    background: #1b365d;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 3pt 3.5pt;
+    border: 0.4pt solid #1b365d;
+  }
+  table.errata td {
+    padding: 2.8pt 3.5pt;
+    border-bottom: 0.45pt solid #cbd5e1;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  table.errata tbody tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: #eef2f7;
+    padding: 0 1.5pt;
+    border-radius: 1.5pt;
+  }
+  ol.inquiries {
+    margin: 2pt 0 6pt 0;
+    padding-left: 14pt;
+    font-size: 7.9pt;
+    line-height: 1.3;
+  }
+  ol.inquiries li { margin-bottom: 2.5pt; text-align: justify; }
+  .footer-box {
+    background: #f4f7fb;
+    border: 0.6pt solid #cbd5e1;
+    border-left: 3pt solid #1b365d;
+    padding: 4.5pt 7pt;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 7.2pt;
+    line-height: 1.3;
+    margin-top: 4pt;
+  }
+  .signoff {
+    margin-top: 5pt;
+    font-size: 8pt;
+    display: flex;
+    justify-content: space-between;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+  <div class="kicker">Open-Science Technical Communication &middot; Release v1.4.0 &middot; Pre-DR 2027 Quality-Control Notice</div>
+  <h1>Formal Technical Errata &amp; Quality-Control Inquiry: V-Dem Annual Democracy Reports (2017–2026)</h1>
+
+  <table class="memo-grid">
+    <tr><td class="lbl">To:</td><td>V-Dem Annual Democracy Report Editorial Team; V-Dem Co-Principal Investigators (Prof. Michael Coppedge, Prof. John Gerring, Prof. Carl Henrik Knutsen, Prof. Jan Teorell)</td></tr>
+    <tr><td class="lbl">From:</td><td>Ajay Kumar, Independent Researcher, M&uuml;nster, Germany (<i>mutursprache</i>, ISSN 3056-6541) &nbsp;|&nbsp; <b>Date:</b> January 1, 2027</td></tr>
+    <tr><td class="lbl">Archive:</td><td><code>https://github.com/ruralhuman/vdem-v16-audit-india</code> (Release <code>v1.4.0</code>; CC BY-SA 4.0; 10 hashed PDFs, 620 pp., 43 rules / 71 verified hits)</td></tr>
+  </table>
+
+  <p>In appreciation of V-Dem's open-access research infrastructure&mdash;and echoing the methodological cautions published by four Co-Principal Investigators in <i>Democracy Reports 2024&ndash;2026</i>&mdash;I respectfully submit eight strictly objective, machine-verifiable publication and pipeline defects identified across <i>Democracy Reports 2017&ndash;2026</i> and archived CSVs (<code>v5</code>&ndash;<code>v16</code>) for consideration prior to the upcoming <i>Democracy Report 2027</i> (<code>v17</code>) release.</p>
+
+  <h2>1. Machine-Verifiable Errata Ledger (DR 2017–DR 2026 &amp; Archived CSVs v9–v16)</h2>
+  <table class="errata">
+    <colgroup><col style="width:4%;" /><col style="width:18%;" /><col style="width:19%;" /><col style="width:59%;" /></colgroup>
+    <thead><tr><th>#</th><th>Defect Category</th><th>Edition &amp; Location</th><th>Verifiable Empirical / Documentary Discrepancy</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><b>Popoviciu SD Bound Violation</b></td><td>CSVs <code>v9</code>&ndash;<code>v14</code>; DR 2019&ndash;2024 Appendices</td><td><code>v2xdl_delib_sd</code> prints <code>0.596&ndash;0.666</code> for 179/179 polities (<code>113,523</code> all-year cells)&mdash;exceeding the strict Popoviciu (1935) ceiling of <code>0.500</code> on <code>[0,1]</code> indices (up to <code>0.74</code> across 6 tables in DR 2019)&mdash;before dropping silently to <code>0.103</code> in <code>v15</code>/DR 2025 with zero errata.</td></tr>
+      <tr><td><b>2</b></td><td><b>100&times; Decimal-Scaling Errors</b></td><td>DR 2026 pp. 19, 28; DR 2021 p. 16 fn. 32</td><td>DR 2026 twice states 40M people in stand-alone democratizers equal <code>"0.005%"</code> of world population (actual: <code>40M/8B = 0.005 = 0.5%</code>). DR 2021 reports a <code>0.011</code> <code>[0,1]</code> LDI shift (Timor-Leste <code>0.4636&rarr;0.4746</code>) as <code>"0.01%"</code> (likewise off by 100&times;).</td></tr>
+      <tr><td><b>3</b></td><td><b>Table 4&rarr;5 Column Copy-Paste</b></td><td>DR 2026 Table 5 (p. 24 vs. p. 23)</td><td>All ten dates in Table 5's <i>"Start of Reversal"</i> column (<code>2009, 2009, 2008, 2023, 2019, 2020, 2019, 2022, 2023, 2023</code>) verbatim duplicate Table 4's <i>"Episode Start"</i> column for unrelated polities (misdating Burkina Faso <code>2009</code> vs. <code>2017</code>, Myanmar <code>2022</code> vs. Feb 2021 coup, Libya <code>2023</code> vs. <code>2013</code>).</td></tr>
+      <tr><td><b>4</b></td><td><b>Table Format &amp; Truncation</b></td><td>DR 2026 pp. 48&ndash;49; DR 2018 p. 81; DR 2019 p. 59</td><td>DR 2026 Table A2 uses comma decimals on p. 48 (Denmark <code>0,037</code>) vs. period decimals on p. 49 (India <code>0.119</code>) and misprints Algeria (Rank 131) as Row 1 above Rank 91; DR 2018 Table A3 drops Ranks 176&ndash;178 (Syria, Eritrea, North Korea); DR 2019 Table A2 misprints Zanzibar (Rank 138) as Row 1.</td></tr>
+      <tr><td><b>5</b></td><td><b>Wrong-Country Citations</b></td><td>DR 2025 p. 34 fn. 29; DR 2026 p. 31 fn. 31; DR 2018 p. 70</td><td>Two consecutive reports cite <code>freedomhouse.org/country/thailand/freedom-world/2024</code> (<b>Thailand</b>) as evidence for <b>Lesotho's</b> 2022 elections. DR 2018 p. 70 misdates an April 24, 2014 <i>New York Times</i> article as <code>"2017"</code>.</td></tr>
+      <tr><td><b>6</b></td><td><b>Statutory Misattributions (India)</b></td><td>DR 2018 pp. 33, 70; DR 2021 p. 20; DR 2024 p. 25</td><td>DR 2018 cites <code>"The Constitution of India 2017, &sect; 124A"</code> (sedition was IPC 1860, not the Constitution); DR 2021 splices sedition life-imprisonment text onto criminal defamation (IPC &sect;&sect;499&ndash;500); DR 2024 attributes a secularism claim to the 2019 anti-terror statute UAPA rather than the CAA.</td></tr>
+      <tr><td><b>7</b></td><td><b>Diagram, Caption &amp; Count Clashes</b></td><td>DR 2018&ndash;2025; DR 2022 pp. 15, 37; DR 2023 p. 42; DR 2024 p. 35; DR 2026 pp. 2, 40</td><td>Eight editions state <code>"71 indicators"</code> above a diagram summing to <code>69</code>; DR 2022 p. 15 prints <code>"downgrade to electoral democracy in 2020"</code> &amp; p. 37 defines disinformation as party hate speech; DR 2023 Fig. 1 pastes DR 2022 counts (<code>15/33</code> vs. <code>14/42</code>); DR 2024 Fig. 20 ("Improving Indicators") defines <code>"declining"</code>; DR 2026 prints <code>"over 32 million"</code> (p. 2) vs. <code>"31,000,000"</code> (p. 40).</td></tr>
+      <tr><td><b>8</b></td><td><b>Methodology Omission &amp; Typos</b></td><td>DR 2025 p. 49; DR 2026 pp. 27, 35, 37</td><td>DR 2026 omitted the Methodology section entirely while printing <code>"APEARING"</code>, <code>"BELITTERING THE RULE OF LAW"</code>, and <code>"Reporters without Boarders"</code>; DR 2025 prints <code>"6w8 percent"</code> and <code>"Imran Kahan"</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Four Technical Inquiries Ahead of Democracy Report 2027 (v17)</h2>
+  <ol class="inquiries">
+    <li><b>Formal Errata Notice:</b> Will the V-Dem editorial team publish a formal errata note for <i>Democracy Report 2026</i> (correcting Table 5, the <code>0.005%</code> share, Table A2 decimal/row defects, and footnote 31) and retroactively log the <code>v9</code>&ndash;<code>v14</code> <code>v2xdl_delib_sd</code> fix?</li>
+    <li><b>Automated CI/CD Sanity Gates:</b> Will automated pre-release bounds assertions (Popoviciu <code>SD &le; 0.500</code> on <code>[0,1]</code> indices, uniform decimal separators, percentage-scaling bounds, and cross-table column-duplication checks) be enforced before <code>v17</code> / DR 2027?</li>
+    <li><b>Methodology &amp; Uncertainty Standards:</b> Will DR 2027 reinstate the Methodology section and report 95% uncertainty benchmarks alongside Kish effective coder counts (<i>N</i><sub>eff</sub>) and cross-regional bridge shares, in alignment with the Co-PIs' commentaries?</li>
+    <li><b>Machine-Readable Version-Diff Logs:</b> Will future dataset vintages include an official changelog disclosing retroactive <code>RoW</code> regime flips and historical score revisions across consecutive releases?</li>
+  </ol>
+
+  <div class="footer-box">
+    <b>Open-Science Reproducibility &amp; Verification:</b> Every item above is independently reproducible from the ten SHA-256 hashed PDFs via <code>scripts/dr_forensics/01_index_reports.py</code>&ndash;<code>06_build_manuscript_pdf_weasyprint.py</code>, with verbatim PDF excerpts logged in <code>outputs/dr_forensics/forensic_pattern_hits.csv</code> (43 rules / 71 hits) and full analysis in <i>White Paper III</i> and the <i>16-Page Forensic Companion</i> (<code>v1.4.0</code>). Any factual corrections or technical clarifications are warmly welcomed for inclusion in the public replication log.
+  </div>
+
+  <div class="signoff">
+    <span><b>Ajay Kumar</b> &middot; Independent Researcher, M&uuml;nster, Germany</span>
+    <span>mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0 &middot; January 1, 2027</span>
+  </div>
+</body>
+</html>

@@ -70,7 +70,7 @@ Run each prompt in order. After executing the generated Python script locally, p
 ## 4. Script Edge Cases & Comparison Rubric
 
 ### Known Script Edge Cases to Flag for Testers
-* In `audit_vdem_v16_deep.py`, baseline lookups for `2013` and `2014` are guarded via `get_india_year_row()` (see `docs/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
+* In `audit_vdem_v16_deep.py`, baseline lookups for `2013` and `2014` are guarded via `get_india_year_row()` (see `docs/notes/NOTES.md`), returning `NaN` with a warning on truncated extracts instead of raising an `IndexError`.
 * In `audit_vdem_beta_weights.py`, election-related `v2el*` indicators (except annual EMB metrics `v2elembaut` and `v2elembcap`) default to `yr = 2024`, whereas `v2elembaut`/`v2elembcap` use `2025`.
 
 ### Scoring Agreement vs. Divergence Across Models
@@ -80,4 +80,4 @@ Run each prompt in order. After executing the generated Python script locally, p
 
 ## Visual Caveat Reference
 
-When grading model responses on chart interpretation, check against [`docs/figure-explainers.md`](./docs/figure-explainers.md) and `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf` (dual y-axes, `nr < 5` thin-panel flags, raw coder means vs. IRT scores, and 68% HPD overlap).
+When grading model responses on chart interpretation, check against [`docs/explainers/figure-explainers.md`](./docs/explainers/figure-explainers.md) and `releases/VDem_WP1-WP2_Figure_Explainers_India_mutursprache-v1.0-clean.pdf` (dual y-axes, `nr < 5` thin-panel flags, raw coder means vs. IRT scores, and 68% HPD overlap).
