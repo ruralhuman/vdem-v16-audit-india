@@ -12,7 +12,7 @@ url: "https://github.com/ruralhuman/vdem-v16-audit-india"
 license: CC-BY-SA-4.0
 version: "1.4.1"
 date-released: 2027-01-02
-doi: "10.5281/zenodo.25901731"
+doi: "10.5281/zenodo.25901730"
 keywords:
   - V-Dem
   - democracy measurement
@@ -22,3 +22,16 @@ keywords:
   - open science
   - reproducibility
   - Democracy Reports
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25901730"
+    description: "Zenodo concept DOI for software/repo (all versions, resolves to latest)"
+  - type: doi
+    value: "10.5281/zenodo.25901731"
+    description: "Zenodo version DOI for software/repo (v1.4.1)"
+  - type: doi
+    value: "10.5281/zenodo.25901894"
+    description: "Zenodo concept DOI for compiled PDF package (all versions, resolves to latest)"
+  - type: doi
+    value: "10.5281/zenodo.25901895"
+    description: "Zenodo version DOI for compiled PDF package (v1.4.1)"

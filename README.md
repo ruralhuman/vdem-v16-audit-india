@@ -3,7 +3,7 @@
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/)
 [![Release](https://img.shields.io/badge/Release-v1.4.0-1b365d.svg)](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25901731.svg)](https://doi.org/10.5281/zenodo.25901731)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25901730.svg)](https://doi.org/10.5281/zenodo.25901730) [![PDF Bundle DOI](https://img.shields.io/badge/PDF%20Bundle%20DOI-10.5281%2Fzenodo.25901894-2f5d46.svg)](https://doi.org/10.5281/zenodo.25901894)
 
 Open-science replication repository for the methodological audit of the **Varieties of Democracy (V-Dem)** measurement pipeline (`v5–v16`, DOI: `10.23696/vdemds26`) and **all ten V-Dem Annual Democracy Reports (`2017–2026`)**, moving from a single-vintage stress test on the **Republic of India (`country_id == 39`, `IND`)** (White Paper I) to a twelve-release longitudinal archive audit (White Paper II), a 179-country global and publication-layer audit (White Paper III), and a standalone **Ten-Year Democracy Reports Forensic Companion**. Also includes a cross-study sovereign-credit synthesis and a gated prompt workflow for cross-model LLM benchmarking against **Google Gemini**.
 
@@ -29,6 +29,7 @@ All 10 compiled publication PDFs and their cryptographic checksum manifest (`REL
 | **Full Visual Explainer Guide** | Non-expert illustrated synthesis of White Papers I–III (17 pages, 14 charts, analogies & glossary) | [`VDem_India_Trilogy_Visual_Explainer_Full.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.4.0/VDem_India_Trilogy_Visual_Explainer_Full.pdf) | [`docs/explainers/figure-explainers.md`](docs/explainers/figure-explainers.md) |
 
 * **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.4.0/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`docs/releases/RELEASE_NOTES_v1.4.0.md`](docs/releases/RELEASE_NOTES_v1.4.0.md) and [`docs/releases/PATCH_ERRATA_VDEM_v1.3.4.md`](docs/releases/PATCH_ERRATA_VDEM_v1.3.4.md) for full release notes and errata).
+* **Zenodo Archives (v1.4.1):** Software/repo concept DOI [`10.5281/zenodo.25901730`](https://doi.org/10.5281/zenodo.25901730) (all versions; v1.4.1 version DOI [`10.5281/zenodo.25901731`](https://doi.org/10.5281/zenodo.25901731)); compiled PDF package concept DOI [`10.5281/zenodo.25901894`](https://doi.org/10.5281/zenodo.25901894) (all versions; v1.4.1 version DOI [`10.5281/zenodo.25901895`](https://doi.org/10.5281/zenodo.25901895)).
 
 ---
 
