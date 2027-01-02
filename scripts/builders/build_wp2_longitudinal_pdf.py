@@ -281,7 +281,7 @@ def build_html() -> str:
 <h2>2. What Changed Compared to White Paper I (v16-Only Snapshot)</h2>
 <p>To give researchers and peer reviewers complete transparency on how this Second White Paper extends and differs from White Paper I, Table 2.1 maps every substantive shift across data scope, analytical questions, empirical findings, coder-level reliability metrics, archive forensics, and visual deliverables.</p>
 
-<div class="tbl-cap">Table 2.1: Comprehensive Comparison — White Paper I (v16-Only Snapshot) vs. White Paper II (v5–v16 Longitudinal Audit · v1.3.6)</div>
+<div class="tbl-cap">Table 2.1: Comprehensive Comparison — White Paper I (v16-Only Snapshot) vs. White Paper II (v5–v16 Longitudinal Audit · v1.4.0)</div>
 <table>
   <thead>
     <tr><th style="width:19%;">Audit Dimension</th><th style="width:39%;">White Paper I (v16-Only Snapshot, Dec 23, 2026)</th><th style="width:42%;">White Paper II (v5–v16 Longitudinal Audit, Dec 24 / v1.4.0)</th></tr>
@@ -512,7 +512,7 @@ python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .</pre>
   institution = {{mutursprache}},
   issn        = {{3056-6541}},
   date        = {{2026-12-24}},
-  version     = {{1.3.6}},
+  version     = {{1.4.0}},
   url         = {{https://github.com/ruralhuman/vdem-v16-audit-india}},
   note        = {{Companion to White Papers I and III; CC BY-SA 4.0; archival baseline d797f50}}
 }}</pre>

@@ -1148,7 +1148,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
     background: {CARD_BG};
     border: 1px solid {BORDER};
     border-radius: 8px;
-    padding: 18px 22px 15px 22px;
+    padding: 15px 22px 13px 22px;
     page-break-after: always;
     break-after: page;
   }}
@@ -1329,13 +1329,13 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
     background: {NAVY};
     color: #ffffff;
     text-align: left;
-    padding: 7px 9px;
+    padding: 6px 9px;
     font-size: 9.8px;
     letter-spacing: 0.03em;
     text-transform: uppercase;
   }}
   table.data td {{
-    padding: 6.5px 9px;
+    padding: 5px 9px;
     border-bottom: 1px solid {BORDER};
     vertical-align: top;
   }}

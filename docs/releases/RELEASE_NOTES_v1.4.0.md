@@ -6,7 +6,7 @@
 
 ## What Is New in `v1.4.0`
 
-1. **New 16-Page Standalone Publication-Layer Forensic Companion (`scripts/dr_forensics/`):**
+1. **New 34-Page Standalone Publication-Layer Forensic Companion (`scripts/dr_forensics/`):**
    * Added portable, SHA-256 verified 6-script pipeline (`scripts/dr_forensics/01_index_reports.py` through `06_build_manuscript_pdf_weasyprint.py`) auditing all 10 V-Dem Annual Democracy Reports (`DR 2017–DR 2026`; `620` pages, `372,110` PDF tokens / `303,083` alphabetic words).
    * Committed 6 verified evidence CSVs (`outputs/dr_forensics/*.csv`, `outputs/dr_forensics/*.csv`), 5 publication-grade 300-DPI figures (`fig1`–`fig5`, PDF + PNG), LaTeX tables, `@techreport` BibTeX, standalone HTML, and the 16-page PDF (`VDem_10Yr_Democracy_Reports_2017-2026_Forensic_Companion_mutursprache-v1.4.0-clean.pdf`).
    * Appendix A documents all **71 verbatim forensic hits across 43 distinct rules** with exact 1-indexed PDF page coordinates.

@@ -86,7 +86,7 @@ Streaming all 824,711 global rows of `Coder-Level-Dataset-v16.csv` confirms that
 
 Extending Section 8 via our standalone portable pipeline (`scripts/dr_forensics/01`–`06`; companion 34-page PDF `VDem_10Yr_Democracy_Reports_2017-2026_Forensic_Companion_mutursprache-v1.4.0-clean.pdf`), automated 43-rule verification across all 620 indexed pages (372,110 PDF tokens / 303,083 alphabetic words; 71 verbatim hits in `outputs/dr_forensics/forensic_pattern_hits.csv`) documents **15 additional publication-layer failures** beyond `v1.3.6`:
 
-> **Tokenizer Reconciliation:** WP3 Section 8.1 (`wp3_pdf_report_forensics.py`) filters to `295,396` body words (`5.89×` headline / `3.09×` evaluative-only), while the `v1.4.0` standalone Forensic Companion (`scripts/dr_forensics/`) indexes all `372,110` PDF tokens / `303,083` alphabetic words (`6.11×` headline / `1.78×` evaluative-only; `43` rules, `71` hits) on the same 10 SHA-256 verified PDFs.
+> **Tokenizer Reconciliation:** WP3 Section 8 (Table 8.1b) (`wp3_pdf_report_forensics.py`) filters to `295,396` body words (`5.89×` headline / `3.09×` evaluative-only), while the `v1.4.0` standalone Forensic Companion (`scripts/dr_forensics/`) indexes all `372,110` PDF tokens / `303,083` alphabetic words (`6.11×` headline / `1.78×` evaluative-only; `43` rules, `71` hits) on the same 10 SHA-256 verified PDFs.
 
 | Category | Edition & PDF Page | Newly Verified Publication-Layer Failure | Pipeline / QA Implication |
 | :--- | :--- | :--- | :--- |

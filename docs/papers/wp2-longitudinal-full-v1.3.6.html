@@ -224,7 +224,7 @@ figcaption {
 <h2>2. What Changed Compared to White Paper I (v16-Only Snapshot)</h2>
 <p>To give researchers and peer reviewers complete transparency on how this Second White Paper extends and differs from White Paper I, Table 2.1 maps every substantive shift across data scope, analytical questions, empirical findings, coder-level reliability metrics, archive forensics, and visual deliverables.</p>
 
-<div class="tbl-cap">Table 2.1: Comprehensive Comparison — White Paper I (v16-Only Snapshot) vs. White Paper II (v5–v16 Longitudinal Audit · v1.3.6)</div>
+<div class="tbl-cap">Table 2.1: Comprehensive Comparison — White Paper I (v16-Only Snapshot) vs. White Paper II (v5–v16 Longitudinal Audit · v1.4.0)</div>
 <table>
   <thead>
     <tr><th style="width:19%;">Audit Dimension</th><th style="width:39%;">White Paper I (v16-Only Snapshot, Dec 23, 2026)</th><th style="width:42%;">White Paper II (v5–v16 Longitudinal Audit, Dec 24 / v1.4.0)</th></tr>
@@ -312,7 +312,7 @@ figcaption {
 <p>Because <code>earliest_v</code> varies across calendar years (from <code>v5.0</code> for 2000–2012 up to <code>v15.0</code> for 2024), we also evaluated a strict fixed-vintage benchmark comparing <code>v16</code> against <code>v10</code> across all 20 common years (2000–2019, <code>v16_minus_v10</code>). Eliminating vintage confounding preserves the asymmetry intact: <b>19 of 20 years revised downward</b> (mean <b>&minus;0.0401</b>; deepest drop &minus;0.0770 in 2019), with only 2011 registering a negligible +0.0020 uptick (Figure 1).</p>
 
 <figure>
-  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig1_india_country_year_drift.png" alt="WP2 Figure 1">
+  <img src="../../images/wp2/wp2_fig1_india_country_year_drift.png" alt="WP2 Figure 1">
   <figcaption><b>Figure 1: V-Dem India Country-Year Retroactive Drift (v5–v16, Fixed Calendar Years 2000–2024; 300 DPI).</b> Plots release-to-release revision deltas in <code>v2x_polyarchy</code>: <code>v16 &minus; earliest</code> (solid crimson, 25/25 overlapping years negative, mean &minus;0.0453, deepest trough &minus;0.1244 on 2016 vs. <code>v7.0</code>) and fixed-vintage <code>v16 &minus; v10</code> control (dashed navy, 19/20 years negative, mean &minus;0.0401). Source: Layer A audit (<code>outputs/wp2_longitudinal/india_retroactive_drift.csv</code>).</figcaption>
 </figure>
 
@@ -351,7 +351,7 @@ figcaption {
 </table>
 
 <figure>
-  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig2_india_component_decomp.png" alt="WP2 Figure 2">
+  <img src="../../images/wp2/wp2_fig2_india_component_decomp.png" alt="WP2 Figure 2">
   <figcaption><b>Figure 2: Mean Sub-Component Revision Across Major India Transitions (v11.1–v16; 300 DPI).</b> Objective institutional anchors (<code>v2x_suffr</code>, <code>v2x_elecoff</code>) remain strictly invariant (0.0000), proving that all release-to-release drift stems from subjective expert-coded pillars led by Media/Expression (<code>v2x_freexp_altinf</code>) and Clean Elections (<code>v2xel_frefair</code>). Source: Layer A audit (<code>outputs/wp2_longitudinal/india_component_decomp.csv</code>).</figcaption>
 </figure>
 
@@ -381,7 +381,7 @@ figcaption {
 <p><b>Rising Individual Confidence Amid Surging Collective Polarization:</b> Across all nine releases, India experts’ all-year mean self-reported confidence climbed monotonically from 0.7848 (<code>v9</code>) to 0.8005 (<code>v16</code>; median locked at 0.80, P10 at 0.60–0.65; reaching ~0.89 across the terminal 2025 4-indicator panel benchmarked in White Paper III). Yet plotting longitudinal inter-coder standard deviation in the deduplicated <code>v16</code> coder archive across 1900–2025 (Figure 3) reveals that post-2014 disagreement on High Court Independence (<code>v2juhcind</code>, climbing near <b>1.30</b>) and Media Censorship (<code>v2mecenefm</code>, reaching <b>1.20–1.40</b> by 2024–2025) surged toward levels last seen during the 1975–1977 Emergency (1.73–1.77). High individual certainty coupled with high collective dispersion is the empirical signature of polarized subjective judgment, not converging institutional fact.</p>
 
 <figure>
-  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig3_india_coder_spread.png" alt="WP2 Figure 3">
+  <img src="../../images/wp2/wp2_fig3_india_coder_spread.png" alt="WP2 Figure 3">
   <figcaption><b>Figure 3: India Inter-Coder Standard Deviation Over Time (v16 Deduplicated, 1900–2025; 300 DPI).</b> Tracks per-year raw 0–4 inter-coder dispersion on <code>v2csprtcpt</code>, <code>v2juhcind</code>, <code>v2mecenefm</code>, and <code>v2psoppaut</code>. Multi-decade plateaus give way to a sharp 1975–1977 Emergency spike (1.73–1.77) and renewed post-2014 divergence (<code>v2juhcind</code> ~1.30; <code>v2mecenefm</code> 1.20–1.40) even as coder confidence stays high. Source: Layer B chunked audit (<code>outputs/wp2_longitudinal/india_coder_level_indicator_spread.csv</code>).</figcaption>
 </figure>
 
@@ -452,7 +452,7 @@ python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .</pre>
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-24},
-  version     = {1.3.6},
+  version     = {1.4.0},
   url         = {https://github.com/ruralhuman/vdem-v16-audit-india},
   note        = {Companion to White Papers I and III; CC BY-SA 4.0; archival baseline d797f50}
 }</pre>
@@ -470,7 +470,7 @@ python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .</pre>
 
 <div class="page-break"></div>
 <figure class="poster-fig">
-  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_flaws_six_panel_20261224.jpeg" alt="WP2 Six-Panel Companion Poster">
+  <img src="../../images/wp2/wp2_flaws_six_panel_20261224.jpeg" alt="WP2 Six-Panel Companion Poster">
   <figcaption><b>Figure A.1 (Editorial Companion, Release v1.4.0):</b> Six-panel visual summary of V-Dem’s cross-version longitudinal behavior for India (<code>v5–v16</code>), pairing everyday metaphors with hardened Layer A, B, and C metrics.</figcaption>
 </figure>
 
