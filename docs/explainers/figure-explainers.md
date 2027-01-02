@@ -410,7 +410,7 @@ This dual-panel chart pairs a ten-country benchmark of expert disagreement again
 
 ![WP3 Fig 6](../../images/wp3/wp3_fig6_rhetoric_and_defect_timeline.png)
 
-This figure summarizes the automated forensic text audit of all **10 V-Dem Annual Democracy Reports** (`2017–2026`; `620` pages, `295,396` words).
+This figure summarizes the automated forensic text audit of all **10 V-Dem Annual Democracy Reports** (`2017–2026`; `620` pages, `295,396` words in WP3 text miner; `372,110` PDF tokens / `303,083` alphabetic words (`6.11×` headline / `1.78×` evaluative-only; `43` rules, `71` hits) in the `v1.4.0` Forensic Companion).
 
 ### Panel A: Rhetorical Escalation & Four-Stage Disclaimer Distancing
 

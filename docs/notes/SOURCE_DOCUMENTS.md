@@ -34,7 +34,7 @@ In addition to the standalone methodology PDFs above, V-Dem's official `v16` dat
 
 Official source portal: **[V-Dem Democracy Reports Archive](https://www.v-dem.net/publications/democracy-reports/)**.
 
-Across all **10 annual editions**, the audited corpus spans **620 pages** and **295,396 words**, cross-examined programmatically against V-Dem's archived Country-Year CSVs (`v7–v16`) via `scripts/wp3_global_reports/wp3_pdf_report_forensics.py` and `scripts/wp3_global_reports/wp3_audit_dci_sd_bug_csv.py`.
+Across all **10 annual editions**, the audited corpus spans **620 pages** and **372,110 PDF tokens / 303,083 alpha words in `scripts/dr_forensics/`; 295,396 body words in WP3 text miner**, cross-examined programmatically against V-Dem's archived Country-Year CSVs (`v7–v16`) via `scripts/wp3_global_reports/wp3_pdf_report_forensics.py` and `scripts/wp3_global_reports/wp3_audit_dci_sd_bug_csv.py`.
 
 | Edition | Paired CSV | Filename | Pages | Words | Size (MB) | SHA-256 (first 16 hex) |
 | :--- | :---: | :--- | ---: | ---: | ---: | :--- |

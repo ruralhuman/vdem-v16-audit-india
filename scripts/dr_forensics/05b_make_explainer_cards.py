@@ -18,7 +18,7 @@ IMG_DIR = REPO_ROOT / "images" / "dr_forensics"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
 CARD_CSS = """
-@page { size: 960px 1000px; margin: 0; }
+@page { size: 960px 1060px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 960px;
@@ -118,9 +118,9 @@ table.banner-tbl td { vertical-align: middle; }
   border-bottom: 4px solid #13294b;
   background: #ffffff;
 }
-table.foot-tbl { width: 100%; border-collapse: collapse; font-size: 8.8px; color: #475569; table-layout: fixed; }
-table.foot-tbl td.foot-left { width: 76%; padding-right: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-table.foot-tbl td.foot-right { width: 24%; text-align: right; white-space: nowrap; }
+table.foot-tbl { width: 100%; border-collapse: collapse; font-size: 8.2px; color: #475569; table-layout: fixed; }
+table.foot-tbl td.foot-left { width: 81%; padding-right: 10px; white-space: normal; overflow: visible; line-height: 1.26; vertical-align: middle; }
+table.foot-tbl td.foot-right { width: 19%; text-align: right; white-space: nowrap; vertical-align: middle; }
 .foot-tbl strong { color: #1b365d; }
 """
 
@@ -437,7 +437,7 @@ def main() -> None:
         pil_img = doc[0].render(scale=2.0).to_pil()
         arr = np.array(pil_img)
         non_white = np.where((arr < 252).any(axis=2).any(axis=1))[0]
-        crop_h = int(non_white[-1]) + 1 if len(non_white) else pil_img.height
+        crop_h = min(pil_img.height, int(non_white[-1]) + 2) if len(non_white) else pil_img.height
         pil_img = pil_img.crop((0, 0, pil_img.width, crop_h))
         out_p = IMG_DIR / f"dr_card_{c['num']}.png"
         pil_img.save(str(out_p))

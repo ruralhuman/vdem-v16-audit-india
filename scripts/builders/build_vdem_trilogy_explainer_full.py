@@ -31,8 +31,9 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
 
-OUT_HTML = Path("VDem_India_Trilogy_Visual_Explainer_Full.html")
-OUT_PDF = Path("VDem_India_Trilogy_Visual_Explainer_Full.pdf")
+REPO = Path(__file__).resolve().parents[2]
+OUT_HTML = REPO / "releases" / "VDem_India_Trilogy_Visual_Explainer_Full.html"
+OUT_PDF = REPO / "releases" / "VDem_India_Trilogy_Visual_Explainer_Full.pdf"
 
 # Warm-cream editorial palette
 CREAM = "#f8f5ee"
@@ -767,7 +768,7 @@ def fig11_india_history_rewritten() -> str:
 
 
 def fig12_copi_dissent_and_rhetoric() -> str:
-    """Page 13 (Content 12): 4-of-5 Co-PI Dissent (68% vs 95%) & 5.9x Alarmism Surge."""
+    """Page 13 (Content 12): 4-of-5 Co-PI Dissent (68% vs 95%) & 6.11x Alarmism Surge (v1.4.0)."""
     fig, (ax1, ax2) = plt.subplots(
         2, 1, figsize=(9.2, 5.95), facecolor=CARD_BG,
         gridspec_kw={"height_ratios": [1.05, 1.1]}
@@ -803,28 +804,28 @@ def fig12_copi_dissent_and_rhetoric() -> str:
 
     style_ax(ax2, "y")
     dr_yrs = np.arange(2017, 2027)
-    alarm = [21.3, 29.5, 60.2, 87.3, 57.1, 93.9, 83.1, 56.8, 125.6, 114.2]
-    uncert = [9.4, 13.3, 10.7, 25.0, 14.6, 8.5, 11.6, 10.9, 13.1, 10.9]
+    alarm = [18.4, 21.3, 34.9, 66.2, 49.2, 80.4, 68.6, 69.2, 112.3, 97.9]
+    uncert = [7.6, 8.2, 7.6, 15.3, 11.1, 6.9, 8.8, 12.5, 10.2, 8.3]
 
     ax2.plot(dr_yrs, alarm, color=CRIMSON, marker="o", linewidth=2.7, markersize=5.8,
              label="Alarmist Rhetoric (terms per 10,000 words)", zorder=4)
     ax2.plot(dr_yrs, uncert, color=NAVY, linestyle="--", marker="s", linewidth=2.2, markersize=5.0,
              label="Uncertainty / Caveat Language (terms per 10,000 words)", zorder=4)
     ax2.axvspan(2024.5, 2026.45, color=PALE_TERRA, alpha=0.65, zorder=1)
-    ax2.text(2025.45, 168, "Stage 2 Institutional Split\n(All-caps DISCLAIMER\ndistances V-Dem Institute)",
+    ax2.text(2025.45, 154, "Stage 2 Institutional Split\n(All-caps DISCLAIMER\ndistances V-Dem Institute)",
              ha="center", va="center", fontsize=7.6, color=CRIMSON, fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.25", facecolor=CARD_BG, edgecolor=CRIMSON, lw=0.7, alpha=0.95))
-    ax2.annotate("5.9x surge\n(21.3 -> 125.6)", xy=(2024.92, 125.6), xytext=(2021.35, 125),
+    ax2.annotate("6.11x surge\n(18.4 -> 112.3)", xy=(2024.92, 112.3), xytext=(2021.25, 116),
                  fontsize=8.3, fontweight="bold", color=CRIMSON,
                  bbox=dict(boxstyle="round,pad=0.28", facecolor=CARD_BG, edgecolor=CRIMSON, lw=0.8),
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.2))
     ax2.set_xticks(dr_yrs)
     ax2.set_xticklabels([f"DR {y}" for y in dr_yrs], fontsize=8.4)
     ax2.set_xlim(2016.6, 2026.55)
-    ax2.set_ylim(0, 202)
+    ax2.set_ylim(0, 186)
     ax2.set_yticks([0, 40, 80, 120, 160])
     ax2.set_ylabel("Terms per 10,000 Words", fontsize=8.8, color=MUTED)
-    ax2.set_title("B. ADVOCACY DRIFT (295,396 Words Audited): Alarmist Language Surged 5.9x\nWhile Uncertainty Language Stayed Flat",
+    ax2.set_title("B. ADVOCACY DRIFT (372,110 Tokens / 303,083 Alpha Words): Alarmist Language Surged 6.11x\nWhile Uncertainty Language Stayed Flat",
                   fontsize=9.3, fontweight="bold", color=NAVY, loc="left", pad=8)
     ax2.legend(loc="upper left", frameon=True, facecolor=CARD_BG, edgecolor=BORDER, fontsize=8.1)
 
@@ -1378,7 +1379,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   <div class="cover-top">
     <table class="cover-kicker-bar"><tr>
       <td>V-Dem Audit Trilogy &middot; Plain-English Visual Guide</td>
-      <td style="text-align:right; color:{NAVY};">Release v1.3.6 &middot; January 2027</td>
+      <td style="text-align:right; color:{NAVY};">Release v1.4.0 &middot; January 2027</td>
     </tr></table>
 
     <h1 class="cover-title">Is India Really an “Autocracy”?</h1>
@@ -1408,7 +1409,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
   </tr></table>
 
   <h1>Why V-Dem’s “#106 Autocracy” Tag for India Should Be Questioned</h1>
-  <p class="lead">Media headlines treat V-Dem’s ranking of India (#106 of 179; “Electoral Autocracy”) as a settled scientific verdict. We audited every official V-Dem dataset from 2016–2026 (36 files, 23.9 GB), 824,711 raw expert records, and all 10 Annual Democracy Reports (295,396 words). Every page ahead explains one key finding—visually and in plain English.</p>
+  <p class="lead">Media headlines treat V-Dem’s ranking of India (#106 of 179; “Electoral Autocracy”) as a settled scientific verdict. We audited every official V-Dem dataset from 2016–2026 (36 files, 23.9 GB), 824,711 raw expert records, and all 10 Annual Democracy Reports (372,110 PDF tokens / 303,083 alpha words; 43 rules, 71 verified QA hits). Every page ahead explains one key finding—visually and in plain English.</p>
 
   <table class="cols"><tr>
     <td class="kpi terra">
@@ -1445,7 +1446,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
     </td>
     <td class="card forest-top">
       <div class="ctitle">White Paper III &middot; 179 Nations</div>
-      Scaled globally across 179 polities &amp; 10 Democracy Reports. Found regional drift asymmetry (West 50% vs. Global South 68–93%), 92% judicial <i>N</i><sub>eff</sub> collapse, 5.9&times; alarmism surge &amp; a 6-year math bug.
+      Scaled globally across 179 polities &amp; 10 Democracy Reports. Found regional drift asymmetry (West 50% vs. Global South 68–93%), 92% judicial <i>N</i><sub>eff</sub> collapse, 6.11&times; alarmism surge &amp; a 6-year math bug.
     </td>
   </tr></table>
 
@@ -1456,7 +1457,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.6)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.4.0)</td>
   </tr></table>
 </section>
 
@@ -1901,13 +1902,13 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <div class="chart-wrap">
     <img src="data:image/png;base64,{charts['f12']}" alt="Co-PI Dissent and Rhetoric Surge">
-    <div class="caption"><b>Figure 12:</b> Top: Replicating the Co-PI methodological critique—switching from V-Dem’s loose 68% (~1 SD) report rule to the standard 95% academic threshold cuts 10-year declines by 53.8% and reduces 1-year Liberal Democracy declines to 0 of 179 nations. Bottom: Automated text audit of all 10 Democracy Reports (2017–2026; 620 pages; 295,396 words).</div>
+    <div class="caption"><b>Figure 12:</b> Top: Replicating the Co-PI methodological critique—switching from V-Dem’s loose 68% (~1 SD) report rule to the standard 95% academic threshold cuts 10-year declines by 53.8% and reduces 1-year Liberal Democracy declines to 0 of 179 nations. Bottom: Automated text audit of all 10 Democracy Reports (2017–2026; 620 pages; 372,110 tokens / 303,083 alpha words in <code>v1.4.0</code> <code>dr_forensics</code>; 295,396 body words in WP3).</div>
   </div>
 
   <table class="cols"><tr>
     <td class="card forest-top">
       <div class="ctitle">What Standard Science Shows</div>
-      Under exact 95% diff tests, 10-yr LDI declines fall 52 &rarr; 35 (<b>74.3%</b> flat; 1-yr = 2); under non-overlapping 95% CIs, 52 &rarr; 24 (<b>82.7%</b> flat; 1-yr = 0/179). Header-stripped evaluative alarmism (ex-<code>autocratiz*</code>): <b>3.09&times;</b>. Continuous countries above 0.50 LDI dipped just <b>-1.5%</b> (66 &rarr; 65), and average Clean Elections across electoral regimes actually <b>rose +0.0044</b>!
+      Under exact 95% diff tests, 10-yr LDI declines fall 52 &rarr; 35 (<b>74.3%</b> flat; 1-yr = 2); under non-overlapping 95% CIs, 52 &rarr; 24 (<b>82.7%</b> flat; 1-yr = 0/179). Evaluative-only alarmism (ex-<code>autocratiz*</code>): <b>1.78&times;</b> in <code>v1.4.0</code> full-corpus scan (<b>3.09&times;</b> in WP3 body-word scan). Continuous countries above 0.50 LDI dipped just <b>-1.5%</b> (66 &rarr; 65), and average Clean Elections across electoral regimes actually <b>rose +0.0044</b>!
     </td>
     <td class="card terra-top">
       <div class="ctitle">Escalating Institutional Distancing</div>
@@ -1995,7 +1996,7 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; V-Dem Audit Trilogy Reader Playbook &middot; mutursprache.de</td>
-    <td style="text-align:right;">CC BY-SA 4.0 &middot; December 2026</td>
+    <td style="text-align:right;">CC BY-SA 4.0 &middot; January 2027</td>
   </tr></table>
 </section>
 
@@ -2073,20 +2074,20 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       </tr>
       <tr>
         <td><b>White Paper III</b><br>(Global 179-Polity Audit)</td>
-        <td>179 nations, 14.9 GB v9–v16 coder archives, 10 Annual Democracy Reports (620 pp, 295,396 words)</td>
-        <td>Regional drift asymmetry (50% West vs. 68–93% Global South), 92.2% court <i>N</i><sub>eff</sub> failure, 4/5 Co-PI dissent, 5.9&times; rhetoric surge &amp; 6-yr Popoviciu bug</td>
+        <td>179 nations, 14.9 GB v9–v16 coder archives, 10 Annual Democracy Reports (620 pp, 372,110 tokens / 303,083 alpha words; 43 rules, 71 hits)</td>
+        <td>Regional drift asymmetry (50% West vs. 68–93% Global South), 92.2% court <i>N</i><sub>eff</sub> failure, 4/5 Co-PI dissent, 6.11&times; rhetoric surge (5.89&times; WP3 body-word) &amp; 6-yr Popoviciu bug</td>
       </tr>
     </tbody>
   </table>
 
   <div class="callout navy" style="margin-top:12px;">
-    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.6</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
+    <strong>100% Open Science &mdash; Verify Every Number Yourself:</strong> All three White Papers, Figure Explainers, Python replication scripts, and cryptographic SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.4.0</b>) are publicly archived under <b>CC BY-SA 4.0</b> at:<br>
     <b>Repository:</b> <code>github.com/ruralhuman/vdem-v16-audit-india</code> &nbsp;&middot;&nbsp; <b>Publication:</b> <code>mutursprache.de</code> (ISSN 3056-6541)
   </div>
 
   <table class="footer"><tr>
     <td>Ajay Kumar (Münster, Germany) &middot; V-Dem Audit Trilogy Full Visual Companion</td>
-    <td style="text-align:right;">December 2026 &middot; CC BY-SA 4.0</td>
+    <td style="text-align:right;">January 2027 &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
 
@@ -2106,11 +2107,11 @@ def build_html(charts: dict[str, str], front_cover_uri: str, back_cover_uri: str
       </td>
       <td class="back-meta-card terra">
         <div class="k">Open-Science Archive</div>
-        <div class="v"><b>GitHub (v1.3.6)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
+        <div class="v"><b>GitHub (v1.4.0)</b><br>github.com/ruralhuman/<br>vdem-v16-audit-india<br>SHA-256 Verified</div>
       </td>
       <td class="back-meta-card forest">
         <div class="k">Edition &amp; License</div>
-        <div class="v"><b>Full Visual Guide</b><br>December 2026<br>Creative Commons<br>CC BY-SA 4.0</div>
+        <div class="v"><b>Full Visual Guide</b><br>January 2027<br>Creative Commons<br>CC BY-SA 4.0</div>
       </td>
     </tr></table>
   </div>

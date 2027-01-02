@@ -18,8 +18,8 @@ import weasyprint
 import pypdfium2 as pdfium
 
 REPO = Path(__file__).resolve().parents[2]
-OUT_DIR = REPO / "outputs"
-IMG_DIR = REPO / "images"
+OUT_DIR = REPO / "outputs" / "wp1_v16_india"
+IMG_DIR = REPO / "images" / "wp1"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
 CARD_CSS = """
@@ -44,9 +44,9 @@ body {
 .title { font-size: 31px; font-weight: 800; line-height: 1.14; margin-bottom: 8px; letter-spacing: -0.3px; }
 .title .accent { color: #f87171; }
 .subtitle { font-size: 13.8px; line-height: 1.40; color: #cbd5e1; }
-.content { padding: 20px 36px 14px 36px; }
-.sec { margin-bottom: 16px; }
-.step-row { margin-bottom: 8px; }
+.content { padding: 16px 36px 12px 36px; }
+.sec { margin-bottom: 12px; }
+.step-row { margin-bottom: 6px; }
 .step-badge {
   display: inline-block; background: #1b365d; color: #ffffff;
   font-size: 10px; font-weight: 800; letter-spacing: 0.7px;
@@ -62,12 +62,12 @@ table.grid2 td.spacer { width: 2%; }
 table.grid3 { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 table.grid3 td { width: 32%; vertical-align: top; }
 table.grid3 td.spacer { width: 2%; }
-.box { background: #ffffff; border: 1.2px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; }
+.box { background: #ffffff; border: 1.2px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
 .box-top-green { border-top: 4px solid #15803d; }
 .box-top-red { border-top: 4px solid #9e2a2b; }
 .box-top-navy { border-top: 4px solid #1b365d; }
 .box-top-amber { border-top: 4px solid #d97706; }
-table.box-head { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+table.box-head { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
 table.box-head td { vertical-align: middle; }
 .pill {
   display: inline-block; font-size: 9.6px; font-weight: 800; letter-spacing: 0.5px;
@@ -82,14 +82,14 @@ table.box-head td { vertical-align: middle; }
 .tag-red { color: #9e2a2b; }
 .tag-navy { color: #1b365d; }
 .tag-amber { color: #b45309; }
-.box-text { font-size: 11.7px; line-height: 1.44; color: #334155; }
+.box-text { font-size: 11.2px; line-height: 1.38; color: #334155; }
 .box-text code {
   font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
   font-size: 10.5px; color: #1b365d; background: #f1f5f9; padding: 1px 4px; border-radius: 3px;
 }
 .small-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; color: #64748b; text-transform: uppercase; }
 .small-sub { font-size: 12.2px; font-weight: 700; color: #1e293b; margin-top: 2px; }
-.big-num { font-size: 22px; font-weight: 800; margin: 5px 0 6px 0; line-height: 1.12; }
+.big-num { font-size: 20px; font-weight: 800; margin: 4px 0 5px 0; line-height: 1.12; }
 .big-red { color: #9e2a2b; }
 .big-navy { color: #1b365d; }
 .big-green { color: #15803d; }
@@ -99,7 +99,7 @@ table.data-tbl th {
   font-size: 9.8px; font-weight: 800; color: #475569; text-transform: uppercase;
   letter-spacing: 0.5px; text-align: left; padding: 0 6px 8px 6px; border-bottom: 1.4px solid #cbd5e1;
 }
-table.data-tbl td { padding: 7.5px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-size: 11.5px; }
+table.data-tbl td { padding: 5.5px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-size: 11.2px; }
 table.data-tbl tr:last-child td { border-bottom: none; }
 .bar-wrap { position: relative; width: 100%; height: 22px; background: #f1f5f9; border-radius: 4px; }
 .bar-fill { height: 22px; border-radius: 4px; display: inline-block; vertical-align: middle; }
@@ -110,10 +110,10 @@ table.data-tbl tr:last-child td { border-bottom: none; }
   display: inline-block; font-size: 9.4px; font-weight: 800; letter-spacing: 0.4px;
   padding: 3px 8px; border-radius: 4px; text-transform: uppercase; white-space: nowrap;
 }
-.subnote { font-size: 10.3px; color: #475569; margin-top: 9px; padding-top: 7px; border-top: 1px solid #e2e8f0; }
+.subnote { font-size: 10.0px; color: #475569; margin-top: 7px; padding-top: 6px; border-top: 1px solid #e2e8f0; }
 .bottom-banner {
   background: #13294b; color: #f1f5f9; border-radius: 8px;
-  padding: 13px 16px; border-left: 5px solid #f59e0b;
+  padding: 11px 16px; border-left: 5px solid #f59e0b;
 }
 table.banner-tbl { width: 100%; border-collapse: collapse; }
 table.banner-tbl td { vertical-align: middle; }
@@ -123,7 +123,7 @@ table.banner-tbl td { vertical-align: middle; }
   padding: 5px 10px; border-radius: 4px; white-space: nowrap; text-transform: uppercase;
 }
 .banner-badge.green { background: #15803d; }
-.banner-text { font-size: 12.1px; line-height: 1.42; color: #e2e8f0; padding-left: 14px; }
+.banner-text { font-size: 11.8px; line-height: 1.38; color: #e2e8f0; padding-left: 14px; }
 .footer {
   position: absolute; bottom: 0; left: 0; right: 0;
   padding: 10px 36px 12px 36px; border-top: 1px solid #cbd5e1; background: #ffffff;
@@ -142,6 +142,7 @@ table.foot-tbl { width: 100%; border-collapse: collapse; font-size: 9.7px; color
 def render_html_to_png(html: str, out_path: Path) -> None:
     pdf_bytes = weasyprint.HTML(string=html).write_pdf()
     doc = pdfium.PdfDocument(pdf_bytes)
+    assert len(doc) == 1, f'{out_path.name} overflowed to {len(doc)} pages!'
     img = doc[0].render(scale=2.0).to_pil()
     img.save(out_path)
     print(f"Saved {out_path.name} ({img.size[0]}x{img.size[1]} px)")
@@ -161,7 +162,7 @@ def card_shell(num: str, kicker_extra: str, title_html: str, subtitle: str, body
 <div class="footer">
   <table class="foot-tbl"><tr>
     <td><strong>Ajay Kumar</strong> (mutursprache.de) &bull; Source: {source_txt}</td>
-    <td style="text-align:right;"><strong>Slide {num} / 14 &bull; v1.3.4 &bull; CC BY-SA 4.0</strong></td>
+    <td style="text-align:right;"><strong>Slide {num} / 14 &bull; v1.4.0 &bull; CC BY-SA 4.0</strong></td>
   </tr></table>
 </div>
 </body></html>"""
@@ -208,12 +209,12 @@ def build_card_11() -> None:
     <div class="sec">
       <div class="step-row"><span class="step-badge">STEP 1</span><span class="step-heading">WHY WORDING MATTERS: RAW HEADCOUNTS VS. PER-CAPITA RATES</span></div>
       <table class="grid2"><tr>
-        <td><div class="box box-top-red" style="height:132px;">
+        <td><div class="box box-top-red" style="min-height:148px;">
           <table class="box-head"><tr><td><span class="pill pill-red">ABSOLUTE-COUNT RUBRIC (V2ELPEACE)</span></td><td class="tag-right tag-red">Penalizes Scale</td></tr></table>
           <div class="box-text">V-Dem's election-violence question requires <strong>&ldquo;no one died&rdquo;</strong> for Score 3. Across ~970M Indian voters, isolated local clashes are near-certain&mdash;capping giant federations by sheer headcount.</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-green" style="height:132px;">
+        <td><div class="box box-top-green" style="min-height:148px;">
           <table class="box-head"><tr><td><span class="pill pill-green">PROPORTIONAL RUBRIC (V2ELVOTBUY)</span></td><td class="tag-right tag-green">Natural Placebo</td></tr></table>
           <div class="box-text">Right inside the <em>same</em> Clean Elections index, vote-buying asks about <strong>&ldquo;% of voters affected.&rdquo;</strong> When V-Dem uses proportional wording, the 5% population penalty disappears in competitive regimes.</div>
         </div></td>
@@ -349,21 +350,21 @@ def build_card_12() -> None:
     <div class="sec">
       <div class="step-row"><span class="step-badge">STEP 3</span><span class="step-heading">THREE HIDDEN FORMULA CHOICES THAT AMPLIFY THE PLUNGE</span></div>
       <table class="grid3"><tr>
-        <td><div class="box box-top-navy" style="height:132px;">
+        <td><div class="box box-top-navy" style="min-height:148px;">
           <div class="small-kicker">DOWN-WEIGHTED FACTS</div>
           <div class="small-sub">Facts Get Half Weight</div>
           <div class="big-num big-navy">1/8 vs. 1/4</div>
           <div class="box-text">Hard facts&mdash;universal voting (<strong>1.000</strong>) &amp; elected office (<strong>0.996</strong>)&mdash;get half the additive weight of subjective coder pillars (1/4 each).</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-red" style="height:132px;">
+        <td><div class="box box-top-red" style="min-height:148px;">
           <div class="small-kicker">CASCADING EXPONENT</div>
           <div class="small-sub">The Arbitrary ^1.585</div>
           <div class="big-num big-red">&minus;37% &rarr; &minus;52%</div>
           <div class="box-text">Raising EDI to <code>1.585</code> turns a 36.7% EDI drop into a <strong>&minus;51.6%</strong> drop inside Liberal, Participatory, Deliberative &amp; Egalitarian indices.</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-amber" style="height:132px;">
+        <td><div class="box box-top-amber" style="min-height:148px;">
           <div class="small-kicker">REGIMES OF THE WORLD</div>
           <div class="small-sub">Distorted *_osp Cliffs</div>
           <div class="big-num big-amber">&ldquo;No Theory&rdquo;</div>
@@ -511,12 +512,12 @@ def build_card_14() -> None:
     <div class="sec">
       <div class="step-row"><span class="step-badge">STEP 1</span><span class="step-heading">THE LONE BROKEN THERMOMETER (INDIA, 2013 &rarr; 2024)</span></div>
       <table class="grid2"><tr>
-        <td><div class="box box-top-green" style="height:122px;">
+        <td><div class="box box-top-green" style="min-height:112px;">
           <table class="box-head"><tr><td><span class="pill pill-green">INDEPENDENT GLOBAL BENCHMARKS</span></td><td class="tag-right tag-green">Up or Steady</td></tr></table>
           <div class="box-text">Embedded legacy World Bank governance, Transparency Int'l CPI, Freedom House Political Rights, and the Lexical Index all show India <strong>improving or holding steady</strong> over 2013&ndash;2024.</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-red" style="height:122px;">
+        <td><div class="box box-top-red" style="min-height:112px;">
           <table class="box-head"><tr><td><span class="pill pill-red">V-DEM'S OWN INDICES</span></td><td class="tag-right tag-red">Steep Plunge</td></tr></table>
           <div class="box-text">Inside the <em>exact same CSV file</em>, V-Dem records a massive collapse (&minus;31.8% to &minus;41.4%)&mdash;while the only falling WGI metric (<code>e_wbgi_vae</code>, &minus;0.381) explicitly ingests V-Dem!</div>
         </div></td>
@@ -544,21 +545,21 @@ def build_card_14() -> None:
     <div class="sec">
       <div class="step-row"><span class="step-badge">STEP 3</span><span class="step-heading">REALITY CHECK: 11 OF 21 NATIONS RANKED ABOVE INDIA (#85&ndash;#105) HAVE WORSE CLEAN ELECTIONS</span></div>
       <table class="grid3"><tr>
-        <td><div class="box box-top-red" style="height:132px;">
+        <td><div class="box box-top-red" style="min-height:148px;">
           <div class="small-kicker">RANK #86 &bull; LABELED &ldquo;DEMOCRACY&rdquo;</div>
           <div class="small-sub">Nigeria Beats India</div>
           <div class="big-num big-red">0.355 vs. 0.495</div>
           <div class="box-text">Nigeria is crowned an Electoral Democracy despite lower Clean Elections (<code>v2xel_frefair</code>: 0.355 vs. 0.495) &amp; weaker liberal checks (0.539 vs. 0.575).</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-amber" style="height:132px;">
+        <td><div class="box box-top-amber" style="min-height:148px;">
           <div class="small-kicker">RANKS #97 &amp; #103 &bull; THIN JURIES</div>
           <div class="small-sub">Singapore &amp; Ivory Coast</div>
           <div class="big-num big-amber">nr = 3 Coders!</div>
           <div class="box-text">Singapore (#97) &amp; Ivory Coast (#103, Clean Elections 0.333) outrank India despite breaching V-Dem's &le; 3 election-coder floor (while PNG #94 scores just 0.270 on Clean Elections).</div>
         </div></td>
         <td class="spacer"></td>
-        <td><div class="box box-top-navy" style="height:132px;">
+        <td><div class="box box-top-navy" style="min-height:148px;">
           <div class="small-kicker">RANK #105 &bull; MARTIAL LAW</div>
           <div class="small-sub">Ukraine Outranks India</div>
           <div class="big-num big-navy">2019 Score Frozen</div>
@@ -586,7 +587,7 @@ def build_card_14() -> None:
 
 def main() -> None:
     print("=" * 78)
-    print("WP1 APPENDIX A: RENDERING REPRODUCIBLE PLATES 11–14 (v1.3.4)")
+    print("WP1 APPENDIX A: RENDERING REPRODUCIBLE PLATES 11–14 (v1.4.0)")
     print("=" * 78)
     build_card_11()
     build_card_12()

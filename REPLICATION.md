@@ -1,6 +1,6 @@
 # End-to-End Replication & Verification Guide (White Papers I, II & III)
 
-This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.3.4`).
+This runbook provides sequential, copy-paste instructions for developers, methodologists, and peer reviewers to reproduce every CSV table, statistical test, figure, and Appendix A infographic card across the **V-Dem Forensic Methodological Audit Trilogy** (`v1.4.0`).
 
 > **Scope note:** For cross-model LLM benchmarking prompts (comparing Claude, GPT, or open-weight models against the Google Gemini baseline), see [`PromptGuide.md`](./PromptGuide.md). For cryptographic hashes and URLs of every audited V-Dem PDF, see [`docs/notes/SOURCE_DOCUMENTS.md`](./docs/notes/SOURCE_DOCUMENTS.md).
 
@@ -166,12 +166,12 @@ python3 scripts/wp3_global_reports/wp3_audit_dci_sd_bug_csv.py
 | `wp3_copi_sensitivity_matrix.py` | `copi_pop_weighted_trends.csv`, `copi_hpd_68_vs_95_audit.csv`, `copi_row_anomalies_2025.csv` | Global democratic pop drop `2012→2025`: `-25.74 pp` all vs. `-9.51 pp` ex-India (**India = `63.1%`**); `LDI > 0.50` `-1.5%` (`66→65`) vs. RoW LD `-29.5%` (`44→31`); Exact 95% diff cuts 10-yr LDI declines `-32.7%` (`52→35`, `74.3%` unchanged; 1-yr = `2`), while non-overlapping 95% CIs cut `-53.8%` (`52→24`, `82.7%` unchanged; 1-yr = `0/179`); `elecreg=1` Clean Elections `2015→2025` = **`+0.0044`**. |
 | `wp3_global_coder_forensics.py` | `global_v16_bridge_isolation_by_country.csv`, `global_v16_kish_neff_by_indicator.csv`, `g20_top15_v16_coder_spotlight.csv` | `v2juhcind` Kish `N_eff < 5 = 92.2%` (`30.2% ≤ 3`, med `3.54`, incl. Sweden `2.85`, Australia `2.86`); `v2mecenefm` `86.6% < 5` (`17` silent breaches); Local > Bridge `*_beta` = `60.3%` on courts; `58/179` (`32.4%`) have `0` cross-regional active bridges (incl. India `0/21`, Canada `0/7`, S. Korea `0/14`). |
 | `wp3_global_coder_forensics_part3.py` | `focal10_v9_v16_conf_polarization.csv`, `focal10_v9_vs_v16_conf_sd_delta.csv` | India 2025 SD `1.1085` (`+0.1048` vs. `v9`) = **`10.86×`** Sweden (`0.1021`) & **`4.88×`** Germany (`0.2271`) at identical `~0.89` confidence; USA `0.9570`; Mexico `0.9121`. |
-| `wp3_pdf_report_forensics.py` | `dr_2017_2026_rhetoric_and_structure.csv`, `dr_2017_2026_defect_matrix.csv`, `dr_2017_2026_forensic_quotes.json` | 10 PDFs = `620` pages, `295,396` words; alarmism `21.33 → 125.56/10k` (`5.89×`; ratio `2.25× → 10.04×`); 4-stage disclaimer split; Methodology deleted in DR 2026; `0.005%` 100× decimal bug (`pp. 19, 28`). |
+| `wp3_pdf_report_forensics.py` | `dr_2017_2026_rhetoric_and_structure.csv`, `dr_2017_2026_defect_matrix.csv`, `dr_2017_2026_forensic_quotes.json` | 10 PDFs = `620` pages, `295,396` body words (`5.89×` headline / `3.09×` evaluative-only; ratio `2.25× → 10.04×`); standalone `v1.4.0` `scripts/dr_forensics/` pipeline = `372,110` tokens / `303,083` alpha words (`6.11×` / `1.78×`, `43` rules / `71` hits); 4-stage disclaimer split; Methodology deleted in DR 2026; `0.005%` 100× decimal bug (`pp. 19, 28`). |
 | `wp3_audit_dci_sd_bug_csv.py` | `global_v2xdl_delib_sd_bug_v8_v16.csv` | Official `v9–v14` CSVs shipped `v2xdl_delib_sd` = `0.596–0.666` (`> 0.50` Popoviciu bound) for **`179/179` countries (`1,074` terminal-year cells; `113,523 / 113,523` all-year cells = `100.0%`)**; silently fixed in `v15–v16` (`0.103–0.104`, `0/179`). |
 
 ---
 
-### Optional Cross-Study Synthesis (Tests 1–3, `v1.3.4`)
+### Optional Cross-Study Synthesis (Tests 1–3, `v1.4.0`)
 
 ```bash
 python3 scripts/cross_study/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/cross_study
@@ -204,7 +204,7 @@ Verify all tracked CSVs, JSONs, figures, cards, documentation, and scripts again
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If you downloaded the compiled PDF bundle from [GitHub Release `v1.3.6`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.3.6) into `./releases/`, verify all seven PDFs with:
+If you downloaded the compiled PDF bundle from [GitHub Release `v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0) into `./releases/`, verify all release deliverables with:
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt

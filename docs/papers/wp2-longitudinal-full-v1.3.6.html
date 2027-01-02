@@ -4,7 +4,7 @@
     size: A4 portrait;
     margin: 15mm 14mm 16mm 14mm;
     @bottom-left {
-        content: "mutursprache.de (ISSN 3056-6541) · Open-Science White Paper II (V-Dem v5–v16 Longitudinal Audit · v1.3.6)";
+        content: "mutursprache.de (ISSN 3056-6541) · Open-Science White Paper II (V-Dem v5–v16 Longitudinal Audit · v1.4.0)";
         font-family: "DejaVu Sans", Arial, sans-serif;
         font-size: 7.0pt;
         color: #5A6778;
@@ -185,7 +185,7 @@ figcaption {
 .page-break { page-break-before: always; break-before: page; }
 </style></head><body>
 
-<div class="kicker">Comparative Political Methodology &middot; Open-Science Audit White Paper II &middot; Release v1.3.6 (Full Edition)</div>
+<div class="kicker">Comparative Political Methodology &middot; Open-Science Audit White Paper II &middot; Release v1.4.0 (Full Edition)</div>
 <h1>When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)</h1>
 <div class="subtitle">Second White Paper: What Changed Beyond the v16 Snapshot — Retroactive Revision Drift, Sub-Component Decomposition, Multi-Release Coder Forensics (v9–v16), Archive Schema Integrity, and Evaluation Methodology Using India as a Stress Test</div>
 <div class="byline">By Ajay Kumar &nbsp;&middot;&nbsp; Independent Researcher, Münster, Germany &nbsp;&middot;&nbsp; mutursprache.de (ISSN 3056-6541) &nbsp;&middot;&nbsp; CC BY-SA 4.0</div>
@@ -193,10 +193,10 @@ figcaption {
 <table class="meta-tbl">
   <tbody>
     <tr><th>Author:</th><td>Ajay Kumar (Independent Researcher, Münster, Germany — <i>mutursprache</i>, ISSN 3056-6541)</td></tr>
-    <tr><th>Series &amp; Release Date:</th><td>Second White Paper (White Paper II) — December 24, 2026 (Companion to White Paper I, <code>v16</code> Single-Release Audit, Dec 23, 2026; hardened full rebuild: <b>Release v1.3.6</b>, January 1, 2027)</td></tr>
+    <tr><th>Series &amp; Release Date:</th><td>Second White Paper (White Paper II) — December 24, 2026 (Companion to White Paper I, <code>v16</code> Single-Release Audit, Dec 23, 2026; hardened full rebuild: <b>Release v1.4.0</b>, January 2027)</td></tr>
     <tr><th>Audited Archive Scope:</th><td>Complete official multi-version V-Dem archive <code>v5</code> through <code>v16</code> (2015–2026): 36 CSV files (23,889.2 MB / ~23.9 GB) across Core (8), Full+Others (9), Legacy/Other (10), and Coder-Level <code>v9–v16</code> (9) releases</td></tr>
     <tr><th>Focal Empirical Case:</th><td>Republic of India (V-Dem <code>country_id = 39</code>, <code>country_text_id = IND</code>; fixed historical calendar years 2000–2025 across 12 annual V-Dem vintages)</td></tr>
-    <tr><th>Replication Repository:</th><td>https://github.com/ruralhuman/vdem-v16-audit-india (Release <b><code>v1.3.6</code></b>; archival baseline commit <code>d797f50</code>; verified via <code>SHA256SUMS.txt</code>)</td></tr>
+    <tr><th>Replication Repository:</th><td>https://github.com/ruralhuman/vdem-v16-audit-india (Release <b><code>v1.4.0</code></b>; archival baseline commit <code>d797f50</code>; verified via <code>SHA256SUMS.txt</code>)</td></tr>
     <tr><th>Open License:</th><td>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) — matching and respecting the V-Dem Institute’s dataset license</td></tr>
   </tbody>
 </table>
@@ -227,7 +227,7 @@ figcaption {
 <div class="tbl-cap">Table 2.1: Comprehensive Comparison — White Paper I (v16-Only Snapshot) vs. White Paper II (v5–v16 Longitudinal Audit · v1.3.6)</div>
 <table>
   <thead>
-    <tr><th style="width:19%;">Audit Dimension</th><th style="width:39%;">White Paper I (v16-Only Snapshot, Dec 23, 2026)</th><th style="width:42%;">White Paper II (v5–v16 Longitudinal Audit, Dec 24 / v1.3.6)</th></tr>
+    <tr><th style="width:19%;">Audit Dimension</th><th style="width:39%;">White Paper I (v16-Only Snapshot, Dec 23, 2026)</th><th style="width:42%;">White Paper II (v5–v16 Longitudinal Audit, Dec 24 / v1.4.0)</th></tr>
   </thead>
   <tbody>
     <tr><td><b>Dataset Scope &amp; Volume</b></td><td>2 primary CSVs from a single release: <code>V-Dem-CY-Full+Others-v16.csv</code> (406 MB) and <code>Coder-Level-Dataset-v16.csv</code> (~1.78 GB), plus 7 <code>v16</code> PDF manuals.</td><td>36 official CSVs totaling 23,889.2 MB (~23.9 GB) across 12 releases (<code>v5–v16</code>): 9 Coder-Level (14.9 GB), 8 Core (1.7 GB), 9 Full+Others (3.2 GB), and 10 Legacy/Other (4.1 GB), 100% SHA-256 verified.</td></tr>
@@ -248,12 +248,12 @@ figcaption {
 </div>
 
 <h2>3. Master Inventory of Longitudinal Findings &amp; Structural Flaws (v5–v16)</h2>
-<p>While White Paper I cataloged fourteen cross-sectional <code>v16</code> flaws, our multi-version audit organizes its empirical evidence across three analytical layers (Layers A, B, and C). For clarity and public communication, Table 3.1 synthesizes the six core longitudinal patterns uncovered across <code>v5–v16</code> and maps each to its exact analytical layer and verified hardened <code>v1.3.6</code> evidence.</p>
+<p>While White Paper I cataloged fourteen cross-sectional <code>v16</code> flaws, our multi-version audit organizes its empirical evidence across three analytical layers (Layers A, B, and C). For clarity and public communication, Table 3.1 synthesizes the six core longitudinal patterns uncovered across <code>v5–v16</code> and maps each to its exact analytical layer and verified hardened <code>v1.4.0</code> evidence.</p>
 
 <div class="tbl-cap">Table 3.1: Master Inventory of Longitudinal Findings &amp; Structural Vulnerabilities (V-Dem v5–v16)</div>
 <table>
   <thead>
-    <tr><th style="width:4%;">#</th><th style="width:20%;">Longitudinal Pattern / Flaw</th><th style="width:9%;">Layer</th><th style="width:37%;">Verified Empirical Evidence (v5–v16 · v1.3.6)</th><th style="width:30%;">Direct Impact on India’s Historical Record</th></tr>
+    <tr><th style="width:4%;">#</th><th style="width:20%;">Longitudinal Pattern / Flaw</th><th style="width:9%;">Layer</th><th style="width:37%;">Verified Empirical Evidence (v5–v16 · v1.4.0)</th><th style="width:30%;">Direct Impact on India’s Historical Record</th></tr>
   </thead>
   <tbody>
     <tr><td><b>1</b></td><td><b>Unidirectional Retroactive Downward Drift</b></td><td>Layer A</td><td>25 of 25 overlapping years (2000–2024) revised downward between earliest release and <code>v16</code> (mean &minus;0.0453; trough &minus;0.1244 in 2016 vs. <code>v7.0</code>). Fixed-vintage <code>v10</code> control: 19/20 negative (mean &minus;0.0401).</td><td>Historical baselines shrink across releases; longitudinal “backsliding” slopes depend heavily on which V-Dem vintage a researcher downloads.</td></tr>
@@ -312,7 +312,7 @@ figcaption {
 <p>Because <code>earliest_v</code> varies across calendar years (from <code>v5.0</code> for 2000–2012 up to <code>v15.0</code> for 2024), we also evaluated a strict fixed-vintage benchmark comparing <code>v16</code> against <code>v10</code> across all 20 common years (2000–2019, <code>v16_minus_v10</code>). Eliminating vintage confounding preserves the asymmetry intact: <b>19 of 20 years revised downward</b> (mean <b>&minus;0.0401</b>; deepest drop &minus;0.0770 in 2019), with only 2011 registering a negligible +0.0020 uptick (Figure 1).</p>
 
 <figure>
-  <img src="../../images/wp2/wp2_fig1_india_country_year_drift.png" alt="WP2 Figure 1">
+  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig1_india_country_year_drift.png" alt="WP2 Figure 1">
   <figcaption><b>Figure 1: V-Dem India Country-Year Retroactive Drift (v5–v16, Fixed Calendar Years 2000–2024; 300 DPI).</b> Plots release-to-release revision deltas in <code>v2x_polyarchy</code>: <code>v16 &minus; earliest</code> (solid crimson, 25/25 overlapping years negative, mean &minus;0.0453, deepest trough &minus;0.1244 on 2016 vs. <code>v7.0</code>) and fixed-vintage <code>v16 &minus; v10</code> control (dashed navy, 19/20 years negative, mean &minus;0.0401). Source: Layer A audit (<code>outputs/wp2_longitudinal/india_retroactive_drift.csv</code>).</figcaption>
 </figure>
 
@@ -351,7 +351,7 @@ figcaption {
 </table>
 
 <figure>
-  <img src="../../images/wp2/wp2_fig2_india_component_decomp.png" alt="WP2 Figure 2">
+  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig2_india_component_decomp.png" alt="WP2 Figure 2">
   <figcaption><b>Figure 2: Mean Sub-Component Revision Across Major India Transitions (v11.1–v16; 300 DPI).</b> Objective institutional anchors (<code>v2x_suffr</code>, <code>v2x_elecoff</code>) remain strictly invariant (0.0000), proving that all release-to-release drift stems from subjective expert-coded pillars led by Media/Expression (<code>v2x_freexp_altinf</code>) and Clean Elections (<code>v2xel_frefair</code>). Source: Layer A audit (<code>outputs/wp2_longitudinal/india_component_decomp.csv</code>).</figcaption>
 </figure>
 
@@ -381,7 +381,7 @@ figcaption {
 <p><b>Rising Individual Confidence Amid Surging Collective Polarization:</b> Across all nine releases, India experts’ all-year mean self-reported confidence climbed monotonically from 0.7848 (<code>v9</code>) to 0.8005 (<code>v16</code>; median locked at 0.80, P10 at 0.60–0.65; reaching ~0.89 across the terminal 2025 4-indicator panel benchmarked in White Paper III). Yet plotting longitudinal inter-coder standard deviation in the deduplicated <code>v16</code> coder archive across 1900–2025 (Figure 3) reveals that post-2014 disagreement on High Court Independence (<code>v2juhcind</code>, climbing near <b>1.30</b>) and Media Censorship (<code>v2mecenefm</code>, reaching <b>1.20–1.40</b> by 2024–2025) surged toward levels last seen during the 1975–1977 Emergency (1.73–1.77). High individual certainty coupled with high collective dispersion is the empirical signature of polarized subjective judgment, not converging institutional fact.</p>
 
 <figure>
-  <img src="../../images/wp2/wp2_fig3_india_coder_spread.png" alt="WP2 Figure 3">
+  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_fig3_india_coder_spread.png" alt="WP2 Figure 3">
   <figcaption><b>Figure 3: India Inter-Coder Standard Deviation Over Time (v16 Deduplicated, 1900–2025; 300 DPI).</b> Tracks per-year raw 0–4 inter-coder dispersion on <code>v2csprtcpt</code>, <code>v2juhcind</code>, <code>v2mecenefm</code>, and <code>v2psoppaut</code>. Multi-decade plateaus give way to a sharp 1975–1977 Emergency spike (1.73–1.77) and renewed post-2014 divergence (<code>v2juhcind</code> ~1.30; <code>v2mecenefm</code> 1.20–1.40) even as coder confidence stays high. Source: Layer B chunked audit (<code>outputs/wp2_longitudinal/india_coder_level_indicator_spread.csv</code>).</figcaption>
 </figure>
 
@@ -394,7 +394,7 @@ figcaption {
 </ol>
 
 <h2>9. Addressing Likely Methodological Defenses (Inoculation Matrix)</h2>
-<div class="tbl-cap">Table 9.1: Longitudinal Counterargument Inoculation Matrix (White Paper II · Hardened v1.3.6)</div>
+<div class="tbl-cap">Table 9.1: Longitudinal Counterargument Inoculation Matrix (White Paper II · Hardened v1.4.0)</div>
 <table>
   <thead>
     <tr><th style="width:34%;">Likely Methodological Defense</th><th style="width:66%;">Empirical Rebuttal From White Paper II (v5–v16 Audit)</th></tr>
@@ -438,7 +438,7 @@ python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .</pre>
 
 <h2>12. Complete Academic References &amp; Recommended Citations</h2>
 <ol>
-  <li>Kumar, A. (2026b, December 24; rev. January 1, 2027). <i>When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)</i> (Open-Science Audit White Paper II, Release v1.3.6). mutursprache (ISSN 3056-6541). Repository: https://github.com/ruralhuman/vdem-v16-audit-india.</li>
+  <li>Kumar, A. (2026b, December 24; rev. January 1, 2027). <i>When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)</i> (Open-Science Audit White Paper II, Release v1.4.0). mutursprache (ISSN 3056-6541). Repository: https://github.com/ruralhuman/vdem-v16-audit-india.</li>
   <li>Kumar, A. (2026a, December 23). <i>Measuring Democracy at Scale or Modeling Expert Consensus? A Forensic Methodological Audit of the Varieties of Democracy (V-Dem) v16 Dataset, Measurement Model, and Expert-Coding Pipeline Using India as a Stress Test</i> (White Paper I). mutursprache (ISSN 3056-6541).</li>
   <li>Kumar, A. (2026c, December 26). <i>From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem’s Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities</i> (White Paper III). mutursprache (ISSN 3056-6541).</li>
   <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2015–2026). <i>V-Dem [Country-Year/Coder-Level] Datasets v5–v16</i>. Varieties of Democracy (V-Dem) Project. v16 DOI: 10.23696/vdemds26 (CC BY-SA 4.0).</li>
@@ -470,8 +470,8 @@ python3 scripts/wp2_longitudinal/make_audit_figures.py --repo-dir .</pre>
 
 <div class="page-break"></div>
 <figure class="poster-fig">
-  <img src="../../images/wp2/wp2_flaws_six_panel_20261224.jpeg" alt="WP2 Six-Panel Companion Poster">
-  <figcaption><b>Figure A.1 (Editorial Companion, Release v1.3.6):</b> Six-panel visual summary of V-Dem’s cross-version longitudinal behavior for India (<code>v5–v16</code>), pairing everyday metaphors with hardened Layer A, B, and C metrics.</figcaption>
+  <img src="file:///Volumes/4tbSuperDrive/v-dem-workspace/vdem-github-repo/images/wp2/wp2_flaws_six_panel_20261224.jpeg" alt="WP2 Six-Panel Companion Poster">
+  <figcaption><b>Figure A.1 (Editorial Companion, Release v1.4.0):</b> Six-panel visual summary of V-Dem’s cross-version longitudinal behavior for India (<code>v5–v16</code>), pairing everyday metaphors with hardened Layer A, B, and C metrics.</figcaption>
 </figure>
 
 <div class="page-break"></div>

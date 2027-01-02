@@ -22,8 +22,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUT_HTML = Path("VDem_India_Trilogy_Visual_Explainer_8pp.html")
-OUT_PDF = Path("VDem_India_Trilogy_Visual_Explainer_8pp.pdf")
+REPO = Path(__file__).resolve().parents[2]
+OUT_HTML = REPO / "releases" / "VDem_India_Trilogy_Visual_Explainer_8pp.html"
+OUT_PDF = REPO / "releases" / "VDem_India_Trilogy_Visual_Explainer_8pp.pdf"
 
 # Warm-cream editorial palette
 CREAM = "#f8f5ee"
@@ -43,7 +44,7 @@ MUTED = "#4b5563"
 
 def encode_fig(fig) -> str:
     buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=175, bbox_inches="tight", facecolor=CARD_BG)
+    fig.savefig(buf, format="png", dpi=175, bbox_inches="tight", facecolor=CARD_BG, pad_inches=0.18)
     plt.close(fig)
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
@@ -316,7 +317,7 @@ def chart_p5_scale_and_benchmarks() -> str:
     ax1.invert_yaxis()
     ax1.set_xlim(0, 0.88)
     ax1.set_xlabel("Strength of Negative Population Penalty |partial r|", fontsize=8.2, color=MUTED)
-    ax1.set_title("A. Placebo Proof: Absolute Wording Penalizes Scale", fontsize=9.3, fontweight="bold", color=NAVY, loc="left", pad=8)
+    ax1.set_title("A. Placebo Proof: Absolute Wording Penalizes Scale", fontsize=8.9, fontweight="bold", color=NAVY, loc="left", pad=10)
 
     b_lbls = [
         "WB Gov. Effectiveness\n(+0.464 surged)",
@@ -342,7 +343,7 @@ def chart_p5_scale_and_benchmarks() -> str:
     ax2.invert_yaxis()
     ax2.set_xlim(-36, 18)
     ax2.set_xlabel("2013→2024 Shift as % of Each Index's Full Scale", fontsize=8.2, color=MUTED)
-    ax2.set_title("B. Same CSV, Opposite Direction (India 2013–24)", fontsize=9.3, fontweight="bold", color=NAVY, loc="left", pad=8)
+    ax2.set_title("B. Same CSV, Opposite Direction (India 2013–24)", fontsize=8.6, fontweight="bold", color=NAVY, loc="left", pad=10)
 
     fig.tight_layout(w_pad=1.8)
     return encode_fig(fig)
@@ -400,7 +401,7 @@ def chart_p6_drift_and_rewrites() -> str:
 
 
 def chart_p7_copi_and_qa() -> str:
-    """Page 7: Co-PI Dissent Replication (68% vs 95%) & 5.9x Alarmism Surge."""
+    """Page 7: Co-PI Dissent Replication (68% vs 95%) & 6.11x Alarmism Surge (v1.4.0)."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.35), facecolor=CARD_BG,
                                    gridspec_kw={"width_ratios": [1.05, 1.1]})
     style_ax(ax1)
@@ -420,25 +421,25 @@ def chart_p7_copi_and_qa() -> str:
     ax1.set_xticklabels(cats, fontsize=8.2)
     ax1.set_ylim(0, 62)
     ax1.set_ylabel("Declining Nations (of 179)", fontsize=8.3, color=MUTED)
-    ax1.set_title("A. Co-PI Check: 95% Standard Halves Declines", fontsize=9.4, fontweight="bold", color=NAVY, loc="left", pad=8)
+    ax1.set_title("A. Co-PI Check: 95% Standard Halves Declines", fontsize=8.9, fontweight="bold", color=NAVY, loc="left", pad=10)
     ax1.legend(loc="upper right", frameon=True, facecolor=CARD_BG, edgecolor=BORDER, fontsize=7.6)
 
     dr_yrs = np.arange(2017, 2027)
-    alarm = [21.3, 29.5, 60.2, 87.3, 57.1, 93.9, 83.1, 56.8, 125.6, 114.2]
-    uncert = [9.4, 13.3, 10.7, 25.0, 14.6, 8.5, 11.6, 10.9, 13.1, 10.9]
+    alarm = [18.4, 21.3, 34.9, 66.2, 49.2, 80.4, 68.6, 69.2, 112.3, 97.9]
+    uncert = [7.6, 8.2, 7.6, 15.3, 11.1, 6.9, 8.8, 12.5, 10.2, 8.3]
     ax2.plot(dr_yrs, alarm, color=CRIMSON, marker="o", linewidth=2.4, markersize=5.0, label="Alarmist words / 10k")
     ax2.plot(dr_yrs, uncert, color=NAVY, linestyle="--", marker="s", linewidth=2.0, markersize=4.4, label="Uncertainty words / 10k")
     ax2.axvspan(2024.5, 2026.3, color=LIGHT_TERRA, alpha=0.4)
-    ax2.text(2025.4, 136, "Stage 2 Split\n(Distanced from\nV-Dem Institute)", ha="center", fontsize=7.3, color=CRIMSON, fontweight="bold")
-    ax2.annotate("5.9× surge", xy=(2025, 125.6), xytext=(2021.0, 128),
+    ax2.text(2025.4, 126, "Stage 2 Split\n(Distanced from\nV-Dem Institute)", ha="center", fontsize=7.3, color=CRIMSON, fontweight="bold")
+    ax2.annotate("6.11× surge", xy=(2025, 112.3), xytext=(2020.8, 118),
                  fontsize=8.2, fontweight="bold", color=CRIMSON,
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.1))
     ax2.set_xticks(dr_yrs)
     ax2.set_xticklabels([f"'{str(y)[2:]}" for y in dr_yrs], fontsize=8.1)
-    ax2.set_ylim(0, 158)
+    ax2.set_ylim(0, 148)
     ax2.set_ylabel("Terms per 10,000 Words", fontsize=8.3, color=MUTED)
     ax2.set_xlabel("V-Dem Annual Democracy Report Edition", fontsize=8.2, color=MUTED)
-    ax2.set_title("B. Rhetoric Surged 5.9× While Uncertainty Stayed Flat", fontsize=9.4, fontweight="bold", color=NAVY, loc="left", pad=8)
+    ax2.set_title("B. Rhetoric Surged 6.11× While Uncertainty Stayed Flat", fontsize=8.8, fontweight="bold", color=NAVY, loc="left", pad=10)
     ax2.legend(loc="upper left", frameon=True, facecolor=CARD_BG, edgecolor=BORDER, fontsize=7.5)
 
     fig.tight_layout(w_pad=1.8)
@@ -741,7 +742,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card forest-top">
       <div class="ctitle">White Paper III (179 Polities)</div>
-      Scaled globally across 179 nations &amp; 10 Democracy Reports (295k words). Found regional drift asymmetry, 92% judicial N_eff collapse &amp; 5.9&times; alarmism surge.
+      Scaled globally across 179 nations &amp; 10 Democracy Reports (372k tokens / 303k alpha words; 43 rules, 71 QA hits). Found regional drift asymmetry, 92% judicial N_eff collapse &amp; 6.11&times; alarmism surge.
     </td>
   </tr></table>
 
@@ -752,7 +753,7 @@ def build_html(charts: dict[str, str]) -> str:
 
   <table class="footer"><tr>
     <td>Ajay Kumar &middot; mutursprache.de (ISSN 3056-6541) &middot; CC BY-SA 4.0</td>
-    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.3.6)</td>
+    <td style="text-align:right;">Open Code &amp; Hashes: github.com/ruralhuman/vdem-v16-audit-india (v1.4.0)</td>
   </tr></table>
 </section>
 
@@ -997,7 +998,7 @@ def build_html(charts: dict[str, str]) -> str:
     </td>
     <td class="card forest-top">
       <div class="ctitle">95% Science vs. 68% Headlines</div>
-      Reports use a loose 68% (~1 SD) alarm. Under exact <b>95% diff tests</b>, 10-yr LDI drops fall 52 &rarr; 35 (74.3% flat; 1-yr = 2); under non-overlapping <b>95% CIs</b>, 10-yr drops fall 52 &rarr; 24 (82.7% flat; 1-yr = 0/179). Header-stripped evaluative alarmism: <b>3.09&times;</b>. Continuous LDI &gt; 0.50 fell just <b>-1.5%</b> (66 &rarr; 65), and Clean Elections in electoral regimes <b>rose +0.0044</b>!
+      Reports use a loose 68% (~1 SD) alarm. Under exact <b>95% diff tests</b>, 10-yr LDI drops fall 52 &rarr; 35 (74.3% flat; 1-yr = 2); under non-overlapping <b>95% CIs</b>, 10-yr drops fall 52 &rarr; 24 (82.7% flat; 1-yr = 0/179). Evaluative-only alarmism (ex-<code>autocratiz*</code>): <b>1.78&times;</b> in <code>v1.4.0</code> full-corpus scan (<b>3.09&times;</b> in WP3 body-word scan). Continuous LDI &gt; 0.50 fell just <b>-1.5%</b> (66 &rarr; 65), and Clean Elections in electoral regimes <b>rose +0.0044</b>!
     </td>
     <td class="card terra-top">
       <div class="ctitle">Institutional Distancing (Stage 2)</div>
@@ -1006,7 +1007,7 @@ def build_html(charts: dict[str, str]) -> str:
   </tr></table>
 
   <div class="callout">
-    <strong>Objective Quality-Control Smoking Guns (10 Reports, 620 Pages, 295,396 Words):</strong>
+    <strong>Objective Quality-Control Smoking Guns (10 Reports, 620 Pages, 372,110 Tokens / 303,083 Alpha Words; 43 Rules, 71 Hits):</strong>
     (1) <b>6-Year Impossible Math Bug (v9–v14):</b> Official CSVs shipped Deliberative SDs of <b>0.60–0.67</b> for 179/179 nations (113,523 all-year cells; 1,074 terminal-year)—violating Popoviciu’s strict <b>0.50 mathematical ceiling</b> on [0,1]—then silently fixed them in v15 (0.103) with zero errata.
     (2) <b>DR 2026 Editorial Breakdown:</b> Deleted the Methodology section entirely, printed a <b>100&times; decimal error twice</b> (calling 40M people “0.005%” instead of 0.5%), verbatim copy-pasted Table 4 into Table 5, cited partisan Substacks/trackers, and across earlier editions printed 3 Indian statutory errors (citing IPC &sect;124A to “Constitution 2017,” mixing up defamation/sedition &amp; UAPA/CAA).
   </div>
@@ -1076,12 +1077,12 @@ def build_html(charts: dict[str, str]) -> str:
   </tr></table>
 
   <div class="callout navy">
-    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.3.6</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
+    <strong>Verify Everything Yourself (100% Open Science):</strong> All three White Papers, Figure Explainers, Python replication scripts, and SHA-256 checksums (<code>RELEASE_SHA256SUMS.txt</code>, frozen release <b>v1.4.0</b>) are publicly archived under <b>CC BY-SA 4.0</b> at <b>github.com/ruralhuman/vdem-v16-audit-india</b> and <b>mutursprache.de</b> (ISSN 3056-6541).
   </div>
 
   <table class="footer"><tr>
     <td>Ajay Kumar (Münster, Germany) &middot; Open-Science V-Dem Audit Trilogy Companion</td>
-    <td style="text-align:right;">December 2026 &middot; CC BY-SA 4.0</td>
+    <td style="text-align:right;">January 2027 &middot; CC BY-SA 4.0</td>
   </tr></table>
 </section>
 

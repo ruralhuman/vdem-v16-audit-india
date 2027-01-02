@@ -3,8 +3,8 @@
 **Repository:** `ruralhuman/vdem-v16-audit-india`  
 **Release:** `v1.3.6` (January 1, 2027)  
 **Archived Automation Scripts:**
-1. [`scripts/maintenance/cleanup_audit_v136.py`](../scripts/maintenance/cleanup_audit_v136.py) — Phase 1 forensic cleanup, bug-fix, rebuild, and checksum verification patcher
-2. [`scripts/maintenance/finalize_v136_release.py`](../scripts/maintenance/finalize_v136_release.py) — Phase 2 release documentation, uniform `v1.3.6` edition-stamp polish, HTML/PDF rebuild, leak audit, and manifest packager
+1. [`scripts/maintenance/cleanup_audit_v136.py`](../../scripts/maintenance/cleanup_audit_v136.py) — Phase 1 forensic cleanup, bug-fix, rebuild, and checksum verification patcher
+2. [`scripts/maintenance/finalize_v136_release.py`](../../scripts/maintenance/finalize_v136_release.py) — Phase 2 release documentation, uniform `v1.3.6` edition-stamp polish, HTML/PDF rebuild, leak audit, and manifest packager
 
 ---
 
@@ -48,7 +48,7 @@ python3 scripts/maintenance/finalize_v136_release.py --apply --repo-dir .
 * **Deleted corrupted `.md` file:** Removed `docs/wp2-longitudinal-full-v1.3.5.md`, which contained an older Python builder script accidentally saved with a `.md` extension.
 * **Deleted stale `v1.0` overwriter:** Removed `scripts/update_repo_and_appendices.py` to prevent accidental overwrites of reconciled appendices with obsolete `v1.0` counts.
 * **Repaired legacy `v6` CSV schema dump:** Parsed Row 6 (`V-Dem-DS-CY+Others-v6.csv`) in `outputs/wp2_longitudinal/layer_c_other_check.csv` with semicolon-delimiter splitting, fixing `cols = 1` / `has_country_name = False` and shrinking the CSV from `75.8 KB` to `1,510` bytes.
-* **Eliminated HTML local path leaks & stale skeleton rendering:** Patched `scripts/builders/build_wp2_longitudinal_pdf.py` and `scripts/builders/build_wp3_global_audit_pdf.py` to emit relative `../images/...` URIs (removing `file:///Volumes/...` leaks), format calendar years cleanly, and map double-underscore `wp3_global_v16_kish_ne__*` predictors to readable publication labels.
+* **Eliminated HTML local path leaks & stale skeleton rendering:** Patched `scripts/builders/build_wp2_longitudinal_pdf.py` and `scripts/builders/build_wp3_global_audit_pdf.py` to emit relative `../images/...` URIs (removing `file://<local-volume>` leaks), format calendar years cleanly, and map double-underscore `wp3_global_v16_kish_ne__*` predictors to readable publication labels.
 * **Fixed `README.md` formatting & repo tree:** Repaired broken LaTeX `\ne` newline escape in WP2 Fig 3 caveats and removed the nonexistent `docs/cross_model_checks/grok/` tree entry.
 * **Verified cryptographic manifest:** Committed derived WP3 and Cross-Study CSVs and refreshed `SHA256SUMS.txt` so fresh clones pass `shasum -a 256 -c SHA256SUMS.txt` with zero missing files.
 
