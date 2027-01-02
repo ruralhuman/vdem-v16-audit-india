@@ -1,60 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this audit repository, scripts, white papers, or prompt guide, please cite it as below."
+message: "If you use this audit repository, code, or companion reports, please cite both Ajay Kumar (2026-2027) and the underlying V-Dem Institute dataset (Coppedge et al., 2015-2026; DOI: 10.23696/vdemds26)."
+title: "V-Dem Forensic Methodological Audit Trilogy (v5-v16 & 2017-2026 Democracy Reports)"
 type: software
-title: "V-Dem Forensic Methodological Audit Trilogy (v5–v16 & 2017–2026 Democracy Reports)"
-version: "1.4.0"
-date-released: "2027-01-01"
-license: "CC-BY-SA-4.0"
-repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"
-url: "https://mutursprache.de/2026/from-academic-index-to-advocacy-megaphone-completing-the-v-dem-audit-trilogy-across-179-polities-and-ten-democracy-reports/"
-abstract: "Open-science methodological audit scripts, cross-model LLM replication prompt guide, derived verification tables, and three companion white papers auditing V-Dem v5–v16 across India (country_id = 39), all 179 contemporary polities, and all ten V-Dem Annual Democracy Reports (2017–2026)."
 authors:
-  - family-names: "Kumar"
-    given-names: "Ajay"
-    address: "Münster"
-    country: "DE"
-identifiers:
-  - type: other
-    value: "ISSN 3056-6541"
-    description: "mutursprache publication ISSN"
-references:
-  - type: report
-    title: "From Academic Index to Advocacy Megaphone? A Ten-Year Forensic Audit of V-Dem's Annual Democracy Reports (2017–2026) and Global Measurement Validity Across 179 Polities"
-    authors:
-      - family-names: "Kumar"
-        given-names: "Ajay"
-    year: 2026
-    url: "https://mutursprache.de/2026/from-academic-index-to-advocacy-megaphone-completing-the-v-dem-audit-trilogy-across-179-polities-and-ten-democracy-reports/"
-    license: "CC-BY-SA-4.0"
-  - type: report
-    title: "When History Keeps Moving Downward: A Cross-Version Longitudinal Audit of V-Dem (v5–v16)"
-    authors:
-      - family-names: "Kumar"
-        given-names: "Ajay"
-    year: 2026
-    url: "https://mutursprache.de/2026/when-history-keeps-moving-downward-a-cross-version-longitudinal-audit-of-v-dem-v5-v16/"
-    license: "CC-BY-SA-4.0"
-  - type: report
-    title: "Measuring Democracy at Scale or Modeling Expert Consensus? A Forensic Methodological Audit of the Varieties of Democracy (V-Dem) v16 Dataset, Measurement Model, and Expert-Coding Pipeline Using India as a Stress Test"
-    authors:
-      - family-names: "Kumar"
-        given-names: "Ajay"
-    year: 2026
-    url: "https://mutursprache.de/2026/india-ranked-106-why-v-dems-democracy-score-fails-basic-measurement-science/"
-    license: "CC-BY-SA-4.0"
-  - type: dataset
-    title: "V-Dem [Country-Year/Country-Date/Coder-Level] Datasets v5–v16"
-    authors:
-      - family-names: "Coppedge"
-        given-names: "Michael"
-      - family-names: "Gerring"
-        given-names: "John"
-      - family-names: "Knutsen"
-        given-names: "Carl Henrik"
-      - family-names: "Lindberg"
-        given-names: "Staffan I."
-      - family-names: "Teorell"
-        given-names: "Jan"
-    year: 2026
-    doi: "10.23696/vdemds26"
-    license: "CC-BY-SA-4.0"
+  - family-names: Kumar
+    given-names: Ajay
+    affiliation: "mutursprache (Independent Researcher, Münster, Germany)"
+    website: "https://mutursprache.de"
+repository-code: "https://github.com/ruralhuman/vdem-v16-audit-india"
+url: "https://github.com/ruralhuman/vdem-v16-audit-india"
+license: CC-BY-SA-4.0
+version: "1.4.1"
+date-released: 2027-01-02
+keywords:
+  - V-Dem
+  - democracy measurement
+  - forensic audit
+  - India
+  - Bayesian IRT
+  - open science
+  - reproducibility
+  - Democracy Reports
