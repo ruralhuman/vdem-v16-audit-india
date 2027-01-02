@@ -53,7 +53,7 @@ Across all **10 annual editions**, the audited corpus spans **620 pages** and **
 
 ## 3. Complete SHA-256 Verification Block (Source PDFs)
 
-After placing the downloaded V-Dem PDFs in the canonical paths listed in [`REPLICATION.md`](../REPLICATION.md), verify your local copies from the repository root with:
+After placing the downloaded V-Dem PDFs in the canonical paths listed in [`REPLICATION.md`](../../REPLICATION.md), verify your local copies from the repository root with:
 
 ```bash
 python3 - <<'EOF'

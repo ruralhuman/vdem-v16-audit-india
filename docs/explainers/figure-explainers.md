@@ -4,6 +4,8 @@ Non-expert, publication-ready walkthroughs for all fifteen quantitative figures 
 
 > **Notation & Scope:** Mathematical and statistical symbols use LaTeX formatting (e.g., $n$, $r$, $p$, $\Delta_0$). All entries reflect the underlying audit charts and distinguish raw coder summaries from IRT-calibrated indices.
 
+> **10-Year Democracy Reports Forensic Companion (`v1.4.0`):** For plain-English walkthroughs of the **6 additional forensic companion charts** (`DR Figs 1–6`) and **all 8 pattern infographic cards** (`Cards 01–08`), see **[`dr-forensic-companion-explainers.md`](./dr-forensic-companion-explainers.md)**.
+
 ## Quick Index
 
 * [WP1 Fig 1: Multiplicative Drag & Coder Attrition](#wp1-fig-1--multiplicative-drag--coder-attrition)

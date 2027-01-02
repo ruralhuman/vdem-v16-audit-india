@@ -8,7 +8,7 @@ Open-science replication repository for the three-part methodological audit of t
 
 ## Published White Papers & Companion Releases (`v1.4.0`)
 
-All compiled publication PDFs (six primary editions plus the 8-page Visual Explainer summary, 10 PDFs total) and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0)** (PDF binaries are kept out of Git history via `.gitignore`):
+All compiled publication PDFs (10 PDFs total spanning White Papers I–III, the 34-page 10-Year Forensic Companion, Plain-English Visual Explainers, and the 1-page V-Dem Errata Memo) and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0)** (PDF binaries are kept out of Git history via `.gitignore`):
 
 | Document | Scope | Release PDF (`v1.4.0`) | Markdown / HTML Companion |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +93,11 @@ python3 scripts/dr_forensics/03_india_and_rhetoric_audit.py
 python3 scripts/dr_forensics/04_compile_paper_assets.py
 python3 scripts/dr_forensics/05_build_figures_and_manuscript.py
 DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_FALLBACK_LIBRARY_PATH:-}" \
+  python3 scripts/dr_forensics/05b_make_explainer_cards.py
+DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_FALLBACK_LIBRARY_PATH:-}" \
   python3 scripts/dr_forensics/06_build_manuscript_pdf_weasyprint.py
+DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_FALLBACK_LIBRARY_PATH:-}" \
+  python3 scripts/builders/build_dr_forensics_explainer_pdf.py
 ```
 
 ## Cross-Model LLM Benchmarking
@@ -145,7 +149,7 @@ vdem-github-repo/
 
 ## Figure Explainers
 
-Non-expert walkthroughs for all 15 quantitative figures across White Papers I, II, and III (also available as standalone PDFs under [`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0) and in [`docs/explainers/figure-explainers.md`](./docs/explainers/figure-explainers.md)).
+Non-expert walkthroughs for all **21 quantitative figures** across White Papers I–III (`15` charts) and the **10-Year Democracy Reports Forensic Companion** (`6` charts)—also available as standalone PDFs under [`v1.4.0`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/tag/v1.4.0), in [`docs/explainers/figure-explainers.md`](./docs/explainers/figure-explainers.md), and in [`docs/explainers/dr-forensic-companion-explainers.md`](./docs/explainers/dr-forensic-companion-explainers.md).
 
 ### WP1 Fig 1 — Multiplicative Drag & Coder Attrition
 
@@ -559,48 +563,70 @@ This figure summarizes the automated forensic text audit of all **10 V-Dem Annua
 
 > **What this figure shows:** Over ten annual editions, V-Dem's flagship Democracy Reports grew nearly six times more alarmist in vocabulary while uncertainty disclosure stayed flat, editorial QA errors persisted across years, the Methodology section was dropped in 2026, and four of five Principal Investigators broke publicly with the reports' framing.
 
-### 10-Year Democracy Reports Forensic Companion (DR 2017–2026)
+### 10-Year Democracy Reports Forensic Companion (`DR 2017–2026`)
 
-#### DR Fig 1 — Rhetorical Escalation, India Focus & Verified QA Defect Density
+> Full standalone guide (with all 8 infographic pattern cards): [`docs/explainers/dr-forensic-companion-explainers.md`](./docs/explainers/dr-forensic-companion-explainers.md) · PDF: [`VDem_10Yr_Democracy_Reports_Figure_Explainers_mutursprache-v1.4.0-clean.pdf`](https://github.com/ruralhuman/vdem-v16-audit-india/releases/download/v1.4.0/VDem_10Yr_Democracy_Reports_Figure_Explainers_mutursprache-v1.4.0-clean.pdf)
+
+#### DR Fig 1 — Ten-Year Rhetorical Escalation, India Focus, & Verified QA Defect Density (`DR 2017–2026`)
 
 ![DR Fig 1](images/dr_forensics/fig1_rhetoric_and_defects.png)
 
-* **Panel A:** Tracks headline alarmist lexicon density (dark navy bars, `18.4 → 112.3` per 10k words in DR 2025; `97.9` in DR 2026), header-stripped evaluative-only density excluding `autocratiz*`/`backslid*` (dashed amber), and the Alarmism-to-Uncertainty ratio (crimson diamonds, up to `11.83×`) across the 2024–2026 Co-PI dissent era, with the Lindberg exit callout shifted clear of the legend.
-* **Panel B:** Pairs India/Indian mentions (`328` total) against programmatically verified QA defect hits (`71` across `43` rules, peaking at `15` hits in DR 2026).
+* **Everyday Analogy — The Smoke Alarm Sensitivity Knob:** Imagine a building whose fire alarm goes off six times louder every year—not because six times as many rooms caught fire, but because someone kept turning the sensitivity dial higher while skipping the annual battery and wiring inspection. Panel A tracks how loud the siren got; Panel B tracks the wiring errors piling up in the manual.
+* **How to Read This Chart:** Panel A tracks three series across ten annual reports (`2017–2026`): dark navy bars measure headline crisis vocabulary per 10,000 words, the dashed amber line strips out running headers and technical stems (`autocratiz*`/`backslid*`) to isolate pure evaluative drama, and the crimson diamond line shows the ratio of crisis words to statistical uncertainty words. The shaded gray zone marks `2024–2026`, when four of V-Dem's five Principal Investigators began publishing formal dissenting notes (with the Lindberg exit callout clear of the legend). Panel B pairs India/Indian mentions (`328` total) against programmatically verified QA defect hits (`71` hits across `43` rules).
+* **What It Really Means & Why It Matters:** In `2017`, V-Dem's own report warned that alarmist claims of democratic collapse were unwarranted (`18.4` crisis words per 10k; ratio `2.43×`). By `2025–2026`, crisis density surged more than sixfold (`112.3` and `97.9` per 10k; ratio `11.83×`)—pure evaluative drama still jumped `1.78×`—at the exact moment verified QA failures peaked in DR 2026 (`15` hits).
 
-#### DR Fig 2 — Six-Year Popoviciu Bound Violation & Mixed Separators
+---
+
+#### DR Fig 2 — Six-Year Popoviciu Bound Violation & Mixed Separators in Master Tables (`DR 2017–2026`)
 
 ![DR Fig 2](images/dr_forensics/fig2_popoviciu_six_year_bug.png)
 
-* **Mathematical ceiling (`σ = 0.50`):** Traces printed Deliberative Component Index SDs (`DCI SD`) for Denmark and India across DR 2017–2026, highlighting the 6-year impossible window (DR 2019–2024; `179/179` polities, `113,523` CSV cells, `0` errata), the silent DR 2025 fix, and mixed comma/period separators in DR 2026 Table A2 (`0,037` on p. 48 vs. `0.119` on p. 49).
+* **Everyday Analogy — The 125% Rain Forecast:** By Popoviciu's inequality (1935), any score locked between `0.00` and `1.00` can never have a standard deviation larger than `0.500`. Printing `0.648` on a `[0, 1]` index is like a national weather service forecasting a 125% chance of rain every single day for six straight years.
+* **How to Read This Chart:** The horizontal dashed crimson line at `0.50` marks the mathematical ceiling; the pink shaded region above it is mathematically impossible. Navy (Denmark) and amber (India) lines trace the exact Deliberative Component Index standard deviations (`DCI SD`) printed in V-Dem's master appendix tables from DR 2017 through DR 2026.
+* **What It Really Means & Why It Matters:** Normal SDs in DR 2017–2018 (`0.016–0.150`) jumped into the impossible zone across DR 2019–2024 (`0.603–0.648`; `179/179` polities and `113,523` historical CSV cells), dropped overnight in DR 2025 (`0.034–0.114`) with zero errata, and DR 2026 Table A2 mixed European commas (`0,037`, p. 48) with periods (`0.119`, p. 49) inside the same table.
 
-#### DR Fig 3 — The Shrinking Tape Measure (India Revisions vs. Report Dates)
+---
+
+#### DR Fig 3 — The Shrinking Tape Measure: Dataset Revisions vs. Report Narratives for India
 
 ![DR Fig 3](images/dr_forensics/fig3_india_shrinking_tape_measure.png)
 
-* **Cross-study synthesis:** Contrasts retroactive `v5–v16` dataset drift (Panel A, `25/25` years down) against published report EDI/LDI trajectories and shifting breakdown/onset dates (Panel B).
+* **Everyday Analogy — The Shrinking Tape Measure:** Imagine writing down your height from ten years ago, trimming a quarter-inch off your tape measure every spring, and quietly overwriting the old notebook—so every year your history shrinks and threshold dates march backward.
+* **How to Read This Chart:** Panel A holds fixed past calendar years (`2000–2025`) steady and compares India's Electoral Democracy score as originally published (dashed teal) against `v16` (solid navy), showing all `25` overlapping years revised downward. Panel B plots the printed report EDI/LDI scores alongside the shifting breakdown and onset dates printed in each edition.
+* **What It Really Means & Why It Matters:** Unlogged retroactive re-estimation handed readers four contradictory India breakdown dates (`2019` in DR 2021, misprinted `'ED in 2020'` in DR 2022, `2018` in DR 2024, `2017` in DR 2025–2026) while pushing episode onset back to `2008/2009` (5–6 years before Modi took office) without updating the narrative.
 
-#### DR Fig 4 — Ten-Year Forensic Audit Matrix (12 Defect & Governance Categories)
+---
+
+#### DR Fig 4 — Ten-Year Forensic Audit Matrix Across 12 Defect & Governance Categories (`DR 2017–2026`)
 
 ![DR Fig 4](images/dr_forensics/fig4_forensic_matrix_10yr.png)
 
-* **Edition-by-edition heatmap:** Maps verified defects (`×`) and formal 4-of-5 Co-PI dissent commentaries (`D`) across DR 2017–2026.
+* **Everyday Analogy — The Restaurant Health-Inspection Scorecard:** One smudge on a menu is an honest typo; finding red inspection flags across every kitchen station for ten consecutive years demonstrates a systemic pipeline gap.
+* **How to Read This Chart:** Columns span `DR '17` through `DR '26`; rows map 12 verified defect and governance categories. Crimson `×` marks programmatically or documentarily verified defects; dark navy `D` marks formal dissenting commentaries by four of V-Dem's five Principal Investigators.
+* **What It Really Means & Why It Matters:** The 69-vs.-71 indicator diagram mismatch ran for 8 straight years, impossible Popoviciu SDs ran for 6 straight years, copy-editing typos appeared in all 10 editions, and DR 2026 hit peak failure density—deleting the Methodology section, printing two 100× decimal errors, and copy-pasting Table 4 into Table 5.
 
-#### DR Fig 5 — Statistical Photo-Finish Around India (Ranks #85–#115, `v16`)
+---
+
+#### DR Fig 5 — Statistical Photo-Finish Around India (EDI Ranks `#85–#115`, `V-Dem v16 / 2025`)
 
 ![DR Fig 5](images/dr_forensics/fig5_india_peers_uncertainty_band.png)
 
-* **Uncertainty band overlap:** Plots 2025 Electoral Democracy point estimates and 68% HPD whiskers around India (`#106`, `[0.333, 0.422]`) against the `0.50` RoW cutoff.
+* **Everyday Analogy — The Blurry Marathon Finish-Line Camera:** Imagine 26 runners crossing a finish line in a tight cluster while the camera is badly out of focus, yet organizers blast out exact integer places down to the single digit.
+* **How to Read This Chart:** Each bar shows a country's 2025 Electoral Democracy estimate (dot) and 68% HPD whisker across Ranks `#85–#115`. Any bar touching India's pink vertical band (`[0.333, 0.422]`) is statistically tied with India under V-Dem's own math; the dashed navy line marks the `0.50` RoW cutoff.
+* **What It Really Means & Why It Matters:** India (`#106`) overlaps `25` peer nations from `#92` Sierra Leone to `#119` Serbia, while twelve nations straddle the `0.50` regime cliff—showing why deterministic integer league tables manufacture false precision.
 
-#### DR Fig 6 — Downstream Sovereign Credit-Rating Blur Propagation (`n = 171`)
+---
+
+#### DR Fig 6 — Downstream Propagation: V-Dem Coder Fragility Predicts Sovereign Credit Blur (`n = 171`)
 
 ![DR Fig 6](images/dr_forensics/fig6_downstream_credit_noise_propagation.png)
 
-* **Capital-market linkage:** Displays FDR-corrected correlations between upstream V-Dem coder fragility (`v2x_polyarchy_sd` `ρ = +0.461`, `raw_sd` `ρ = +0.262`, `max_min_beta_ratio` `ρ = +0.255`, `neff_ratio` `ρ = -0.182`) and Fitch SRM 90% empirical rating blur.
-
+* **Everyday Analogy — The Wobbly Ruler Wired Into a Bank's Mortgage Calculator:** Measurement wobble inside five arguing expert ratings does not stay in an academic notebook—it propagates through World Bank WGI straight into bond-market spreadsheets that price national borrowing risk.
+* **How to Read This Chart:** Horizontal bars show FDR-corrected correlations across `171` sovereigns between upstream V-Dem measurement-fragility metrics and Fitch's Sovereign Rating Model (SRM) 90% empirical credit-rating blur.
+* **What It Really Means & Why It Matters:** Higher V-Dem posterior SD (`+0.461`, `q < 0.001`), raw inter-coder SD (`+0.262`, `q < 0.001`), IRT weight inequality (`+0.255`, `q < 0.001`), and collapsing Kish effective sample ratios (`−0.182`, `q = 0.014`) all significantly predict noisier sovereign credit evaluations even after controlling for GDP per capita, population, and world region.
 ## Visual Gallery (Appendix A Public-Explainer Plates)
 
-For detailed walkthroughs of all 15 quantitative charts (`WP1 Figs 1–6`, `WP2 Figs 1–3`, and `WP3 Figs 1–6`), see [Figure Explainers](#figure-explainers) above. The table below collects every Appendix A infographic plate across the trilogy.
+For detailed walkthroughs of all **21 quantitative charts** (`WP1 Figs 1–6`, `WP2 Figs 1–3`, `WP3 Figs 1–6`, and `DR Companion Figs 1–6`), see [Figure Explainers](#figure-explainers) above. The table below collects all **31 Appendix A infographic plates** across White Papers I–III and the 10-Year Forensic Companion.
 
 | Figure | Paper | Caption |
 | :--- | :--- | :--- |
@@ -627,6 +653,15 @@ For detailed walkthroughs of all 15 quantitative charts (`WP1 Figs 1–6`, `WP2 
 | ![WP3 Card 06](images/wp3/wp3_card_06.png) | WP3 (Appendix A) | **Pattern #6 — Calibration Walls Around the World (Bridge Silos):** `58/179` countries (`32.4%`) have zero active cross-regional bridges (including India `0/21`, Canada `0/7`, South Korea `0/14`); India's 2025 coder SD (`1.1085`) is `10.86×` Sweden (`0.1021`) at identical `~0.89` confidence. |
 | ![WP3 Card 07](images/wp3/wp3_card_07.png) | WP3 (Appendix A) | **Pattern #7 — The Six-Year Impossible Error Bar (`v9–v14`):** Official archived CSVs violated Popoviciu's `0.500` ceiling on `[0, 1]` by shipping `v2xdl_delib_sd` of `0.596–0.666` for `179/179` nations (`113,523` all-year cells; `1,074` terminal-year) across six releases before silent remediation in `v15` (`0.103`). |
 | ![WP3 Card 08](images/wp3/wp3_card_08.png) | WP3 (Appendix A) | **Pattern #8 — From Academic Index to Advocacy Megaphone (`DR 2017–2026`):** `5.89×` surge in alarmist lexicon (`21.3 → 125.6` per 10k words), 8-year `69 vs. 71` diagram bug, 3 Indian statutory errors, activist trackers, deleted Methodology section, `0.005%` `100×` error, and Table 5 copy-paste. |
+
+| ![DR Card 01](images/dr_forensics/dr_card_01.png) | DR Companion (Appendix A) | **Pattern #1 — The 100× Decimal & Bounds Failures:** Two independent 100× arithmetic errors (DR 2021 fn. 32 & DR 2026 pp. 19, 28), 6-year Popoviciu SD violations (`0.596–0.74 > 0.50`), and mixed comma/period decimals (`0,037` vs. `0.119`) inside DR 2026 Table A2. |
+| ![DR Card 02](images/dr_forensics/dr_card_02.png) | DR Companion (Appendix A) | **Pattern #2 — Corrupted Tables, Missing Countries & Copy-Paste Bugs:** Wholesale Table 4→5 date copy-paste (DR 2026 p. 24), DR 2018 Table A3 truncating Syria/Eritrea/North Korea, misplaced Row-1 countries (Zanzibar & Algeria), and 8-year 69-vs.-71 diagram mismatch. |
+| ![DR Card 03](images/dr_forensics/dr_card_03.png) | DR Companion (Appendix A) | **Pattern #3 — Five Verified Indian Legal & Source Errors:** Nonexistent `'Constitution of India 2017 §124A'`, pre-2014 articles misdated `'2017'`, unsubstantiated `'ethnic cleansing'` claim, defamation/sedition splice, UAPA/CAA conflation, plus Thailand's URL cited for Lesotho (DR 2025–2026). |
+| ![DR Card 04](images/dr_forensics/dr_card_04.png) | DR Companion (Appendix A) | **Pattern #4 — The Uncertainty Cushion Double Standard:** Protective caution notes for Western `ED+` downgrades vs. zero caveats for symmetric India `EA+`, asymmetric electoral resilience (USA Jan 6 & Chad vs. India 2024), and absurd DR 2026 Table A2 placements. |
+| ![DR Card 05](images/dr_forensics/dr_card_05.png) | DR Companion (Appendix A) | **Pattern #5 — Goalpost Shifting & Moving History (`2017–2026`):** Three shifting autocratizer definitions, four contradictory India breakdown dates (`2019`, `'2020'`, `2018`, `2017`), and pre-2014 `2008/2009` ERT onset paired with static post-2014 partisan attribution. |
+| ![DR Card 06](images/dr_forensics/dr_card_06.png) | DR Companion (Appendix A) | **Pattern #6 — The Circular Validation & Pessimism Loop:** Citing IDEA, Article 19, and WGI as `'consensus'` despite direct V-Dem ingestion, 88% coder pessimism baseline (V-Dem WP 154), and 100% subjective drift while global Clean Elections rose `+0.0044`. |
+| ![DR Card 07](images/dr_forensics/dr_card_07.png) | DR Companion (Appendix A) | **Pattern #7 — The Governance Rupture & Co-PI Revolt:** Four-stage disclaimer escalation excluding the V-Dem Institute itself (DR 2025–2026), Staffan Lindberg's exit as Director, and three consecutive 4-of-5 Co-PI dissenting commentaries rebuking `'inflated language'`. |
+| ![DR Card 08](images/dr_forensics/dr_card_08.png) | DR Companion (Appendix A) | **Pattern #8 — From Broken QA to Sovereign Bond Markets:** Cross-study propagation into Fitch SRM (`-0.9560` notches/100× pop; `v2x_polyarchy_sd` `ρ = +0.461` credit blur) and causal SCM (`p = 0.158 → #1/19`), plus three foundational institutional safeguards. |
 
 <!-- VDEM_BASELINE_POLICY_START -->
 ## Baseline & Slice Policy
@@ -675,6 +710,18 @@ This audit pipeline and white papers were directed, executed locally against off
   date        = {2026-12-26},
   url         = {https://mutursprache.de/2026/from-academic-index-to-advocacy-megaphone-completing-the-v-dem-audit-trilogy-across-179-polities-and-ten-democracy-reports/},
   note        = {Open-Science Audit White Paper III; completes the V-Dem Audit Trilogy alongside White Papers I and II; licensed under CC BY-SA 4.0}
+}
+
+@report{Kumar2027VDemForensicCompanion,
+  author      = {Kumar, Ajay},
+  title       = {From Academic Bulletin to Advocacy Flagship: A Ten-Year Forensic Audit of V-Dem Annual Democracy Reports (2017--2026)},
+  type        = {techreport},
+  institution = {mutursprache},
+  issn        = {3056-6541},
+  date        = {2027-01-01},
+  version     = {1.4.0},
+  url         = {https://github.com/ruralhuman/vdem-v16-audit-india},
+  note        = {Ten-Year Forensic Companion to the V-Dem Audit Trilogy (Release v1.4.0; 43 rules / 71 verified hits; licensed under CC BY-SA 4.0)}
 }
 ```
 

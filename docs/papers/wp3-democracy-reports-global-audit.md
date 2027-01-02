@@ -54,33 +54,33 @@ This Third White Paper removes any remaining single-country ambiguity by extendi
 
 Across all 4,457 overlapping country-years (2000–2024), 3,349 (75.14%) revised downward between earliest release and `v16` (mean `-0.02586`, exact CY sign test $p = 8.24 \times 10^{-247}$), and **153 of 179 countries (85.5%)** moved net downward (exact country-level sign test $p = 4.32 \times 10^{-23}$). Against fixed `v10` (2000–2019), **136 of 179 countries (76.0%, $p = 1.91 \times 10^{-12}$)** and 2,432 of 3,562 country-years (68.28%, $p = 2.39 \times 10^{-105}$) shifted downward. Western Europe & North America remained symmetric (`50.0%` negative vs. `v10`, mean `-0.00065` EDI, `+0.00199` LDI), whereas Sub-Saharan Africa (`88.2%`), MENA (`85.7%`), Eastern Europe & Central Asia (`80.0%`), and Top-15 populous nations (`93.3%`) drifted sharply downward.
 
-![WP3 Figure 1](images/wp3/wp3_fig1_global_retroactive_drift.png)
+![WP3 Figure 1](../../images/wp3/wp3_fig1_global_retroactive_drift.png)
 
 ## 5. Retroactive Regime Rewriting (`RoW`, `v8–v16`) & The Erased Autocracy Majority
 
 Across `v8–v16` (4,278 country-years, 2000–2023), 354 country-years (8.27%) flipped `RoW` tier across 82 countries (45.8%), and 187 crossed the binary Democracy $\leftrightarrow$ Autocracy boundary across 49 countries (27.4%; 117 downgrades vs. 70 upgrades). In the balanced $n = 178$ panel, 2019 shifted from `86 Dem / 92 Aut` contemporaneously to `92 Dem / 86 Aut` in `v15` and `v16`, erasing DR 2020’s headline before DR 2025 re-announced `91 Aut / 88 Dem`.
 
-![WP3 Figure 2](images/wp3/wp3_fig2_row_rewrites_and_india.png)
+![WP3 Figure 2](../../images/wp3/wp3_fig2_row_rewrites_and_india.png)
 
 ## 6. The Internal Institutional Schism: Replicating the Four Co-PIs’ Dissent (DR 2024–2026)
 
 Front-cover disclaimers escalated across four stages—Stage 0 (DR 2017: none), Stage 1a (DR 2018–2022: *"do not necessarily reflect"*), Stage 1b (DR 2023–2024: dropped *"necessarily"*), and Stage 2 (DR 2025–2026: all-caps disclaimer distancing the report from the V-Dem Institute itself). Under the hardened post-`.bfill()` global population series, India accounts for **63.1%** of the 2012–2025 democratic population drop (`-25.74 pp` all vs. `-9.51 pp` ex-India). Replacing 68% HPD with exact two-sided 95% difference tests (`35` LDI / `33` EDI / `16` Clean Elections over 10 yrs; `2` / `2` / `2` over 1 yr) or conservative non-overlapping 95% CIs (`24` / `22` / `12`; `0` / `2` / `2`) removes one-third to over half of reported declines.
 
-![WP3 Figure 3](images/wp3/wp3_fig3_copi_sensitivity_dashboard.png)
+![WP3 Figure 3](../../images/wp3/wp3_fig3_copi_sensitivity_dashboard.png)
 
 ## 7. Globalizing Coder-Level Forensics (`v16` All 179 Polities & `v9–v16` Panel)
 
 Streaming all 824,711 global rows of `Coder-Level-Dataset-v16.csv` confirms that Kish $N_{\text{eff}}$ collapse is worldwide: on High Court Independence (`v2juhcind`), `92.2%` of nations fall below `5` under linear `*_beta` (`30.2% <= 3`, median `3.54`), and **99.4% (178/179; 64.8% <= 3; India `2.10`)** under IRT Fisher-information **$\beta^2$** weights. Globally, `58/179` polities (32.4%) have zero cross-regional active bridges, and India’s 2025 polarization (`1.1085`) is `10.86x` Sweden’s (`0.1021`) at identical ~`0.89` confidence.
 
-![WP3 Figure 4](images/wp3/wp3_fig4_global_coder_neff_and_bridges.png)
+![WP3 Figure 4](../../images/wp3/wp3_fig4_global_coder_neff_and_bridges.png)
 
 ## 8. Forensic Quality-Control & Rhetoric Audit of Ten Flagship Democracy Reports (2017–2026)
 
 * **All-Years Popoviciu Violation (`v9–v14`):** Official archived CSVs violated Popoviciu’s `0.500` ceiling on `[0, 1]` across **113,523 / 113,523 all-year cells (100.0%)**, including `1,074` terminal-year cells (`0.596–0.666`), before silent remediation in `v15` (`0.103`).
 * **Rhetoric & Verbatim Defects:** Headline alarmist density rose **5.89x** (`21.3 -> 125.6/10k`; header-stripped evaluative-only ex-`autocratiz*`/`backslid*`: **3.09x**). Additional `v1.3.4` deep-audit findings include `DR 2022` p. 15’s literal typo (*“downgrade to electoral democracy in 2020”*), `DR 2026` pp. 23–24’s onset contradictions (`India 2008` Table 4 vs. `2009` prose; `Peru 2020` Table 4 vs. `2021` prose), and `DR 2026`’s external URLs (`4/5` pointing to `bylinetimes.com`, `steadystate1.substack.com`, `courtwatch.news`, and `trumpactiontracker.info`).
 
-![WP3 Figure 5](images/wp3/wp3_fig5_conf_polarization_and_sd_bug.png)
-![WP3 Figure 6](images/wp3/wp3_fig6_rhetoric_and_defect_timeline.png)
+![WP3 Figure 5](../../images/wp3/wp3_fig5_conf_polarization_and_sd_bug.png)
+![WP3 Figure 6](../../images/wp3/wp3_fig6_rhetoric_and_defect_timeline.png)
 
 ### 8.1 Expanded Publication-Layer Forensic Addendum (`v1.4.0`: 15 Newly Verified Defects; 43 Rules / 71 Hits)
 
